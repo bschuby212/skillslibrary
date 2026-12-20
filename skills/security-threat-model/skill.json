@@ -1,0 +1,110 @@
+{
+  "slug": "security-threat-model",
+  "name": "security-threat-model",
+  "description": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work.",
+  "summary": "Repository-grounded threat modeling: trust boundaries, assets, attacker capabilities, abuse paths and mitigations, written as a concise Markdown threat model with every claim tied to evidence in the repo.",
+  "category": "security",
+  "tags": [
+    "threat-model",
+    "appsec"
+  ],
+  "kind": "skill",
+  "agents": [
+    "codex"
+  ],
+  "author": {
+    "name": "OpenAI",
+    "url": "https://github.com/openai"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model",
+    "repo": "openai/skills",
+    "path": "skills/.curated/security-threat-model",
+    "ref": "49f948f"
+  },
+  "whenToUse": [
+    "Before launching an app that handles user data or uploads",
+    "Reviewing a new feature that crosses a trust boundary"
+  ],
+  "install": [
+    {
+      "label": "Codex",
+      "agent": "codex",
+      "command": "$skill-installer security-threat-model"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add openai/skills --skill security-threat-model"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions and references."
+  ],
+  "examples": [
+    "Threat model the skill import flow in this repo"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-11-24",
+    "repoUpdatedAt": "2026-06-23",
+    "repoCommits": 114,
+    "repoContributors": 36,
+    "skillFirstCommit": "2026-02-02",
+    "skillUpdatedAt": "2026-02-02",
+    "skillCommits": 1,
+    "skillContributors": 1,
+    "commit": "49f948f"
+  },
+  "alternatives": [
+    "differential-review",
+    "sharp-edges"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Insists on repo evidence and explicit assumptions, which avoids the generic checklist output typical of security prompts. It also only triggers when explicitly asked.",
+    "pros": [
+      {
+        "text": "Evidence-anchored, not a generic checklist"
+      },
+      {
+        "text": "Explicit trigger rules avoid unwanted activation"
+      },
+      {
+        "text": "Short core with reference templates"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Written for Codex; works elsewhere as plain markdown"
+      },
+      {
+        "text": "Single commit since February 2026"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

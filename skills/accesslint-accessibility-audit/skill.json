@@ -1,0 +1,110 @@
+{
+  "slug": "accesslint-accessibility-audit",
+  "name": "accessibility-audit",
+  "description": "Whole site or product \u2014 a full web accessibility (a11y) audit against WCAG 2.2, following the WCAG-EM methodology. Defines scope, samples representative pages and flows, runs the automated tier (`accessibility-scan`) and the hands-on manual tier (`accessibility-inspect`), and produces one conformance report. Grades each finding by severity and evidence basis, and states per-criterion conformance as pass, fail, or undetermined (needs a human). Use it for 'audit my site for accessibility', 'is this product accessible', 'a11y audit', 'WCAG or Section 508 conformance report', or any multi-page assessment. Assesses; does not fix (use `accessibility-fix`) or diff (use `accessibility-diff`). For a single page use `accessibility-scan`; for hands-on keyboard and screen-reader checks use `accessibility-inspect`.",
+  "summary": "A full WCAG 2.2 audit following the W3C WCAG-EM methodology: define scope, sample pages and flows, run an automated tier and a manual tier (keyboard, focus, reflow), then produce one conformance report graded by severity and evidence.",
+  "category": "ux-design",
+  "tags": [
+    "accessibility",
+    "wcag",
+    "audit"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code"
+  ],
+  "author": {
+    "name": "AccessLint (Cameron Cundiff)",
+    "url": "https://github.com/AccessLint"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/AccessLint/skills/tree/main/plugins/accesslint/skills/accessibility-audit",
+    "repo": "AccessLint/skills",
+    "path": "plugins/accesslint/skills/accessibility-audit",
+    "ref": "54ba6a6"
+  },
+  "whenToUse": [
+    "Auditing a whole site or product for WCAG 2.2 AA",
+    "Producing a conformance report rather than a list of lint errors"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "claude plugin marketplace add AccessLint/skills\nclaude plugin install accesslint@accesslint"
+    }
+  ],
+  "dependencies": [
+    "The AccessLint plugin and its MCP server (bundled in the plugin)",
+    "Sibling skills accessibility-scan and accessibility-inspect"
+  ],
+  "examples": [
+    "Run an accessibility audit of the checkout flow at AA"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Allowed tools include Bash and the AccessLint MCP server. Assess-only: it delegates fixes to a separate skill."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-31",
+    "repoUpdatedAt": "2026-12-19",
+    "repoCommits": 133,
+    "repoContributors": 1,
+    "skillFirstCommit": "2026-08-02",
+    "skillUpdatedAt": "2026-08-02",
+    "skillCommits": 3,
+    "skillContributors": 1,
+    "commit": "54ba6a6"
+  },
+  "alternatives": [
+    "accessibility-engineering"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Follows the actual W3C evaluation methodology and separates what automation can decide from what needs manual checks, which is the right approach for accessibility claims.",
+    "pros": [
+      {
+        "text": "Methodology-based (WCAG-EM), not ad-hoc"
+      },
+      {
+        "text": "Keeps automated and manual findings separate and labels evidence"
+      },
+      {
+        "text": "Assess-only scope prevents surprise edits"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Requires the full plugin and its MCP server"
+      },
+      {
+        "text": "Small maintainer base (one main contributor)"
+      },
+      {
+        "text": "Not executed here: needs the plugin's MCP server"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

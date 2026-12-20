@@ -1,0 +1,119 @@
+{
+  "slug": "emil-design-eng",
+  "name": "emil-design-eng",
+  "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
+  "summary": "Emil Kowalski's design-engineering philosophy as an agent playbook: when to animate at all, easing and duration choices, press and hover states, popover origins, clip-path techniques and the small interaction details that make UI feel right. Reviews come back as a Before / After / Why table.",
+  "category": "motion",
+  "tags": [
+    "animation",
+    "interaction",
+    "polish",
+    "design-engineering"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Emil Kowalski",
+    "url": "https://github.com/emilkowalski"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng",
+    "repo": "emilkowalski/skills",
+    "path": "skills/emil-design-eng",
+    "ref": "82d613b"
+  },
+  "whenToUse": [
+    "Building or reviewing a component's interactions and motion",
+    "Deciding whether something should animate at all",
+    "Polishing hover, press, tooltip and popover behaviour"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add emilkowalski/skills\n/plugin install emil@emilkowalski"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add emilkowalski/skills --skill emil-design-eng"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions."
+  ],
+  "examples": [
+    "Review the motion in this dropdown and popover",
+    "Make this button press feel responsive without overdoing it"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only: no scripts or network access."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-03-16",
+    "repoUpdatedAt": "2026-12-17",
+    "repoCommits": 94,
+    "repoContributors": 5,
+    "skillFirstCommit": "2026-03-16",
+    "skillUpdatedAt": "2026-12-13",
+    "skillCommits": 10,
+    "skillContributors": 2,
+    "commit": "82d613b"
+  },
+  "alternatives": [
+    "review-animations",
+    "vercel-react-view-transitions"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Concrete, opinionated rules with specific values (curves, durations, scale) that an agent can apply and a reviewer can check. Untested here, but the guidance is far more specific than typical motion advice.",
+    "pros": [
+      {
+        "text": "Gives concrete values and a decision order instead of vague 'add delight' advice"
+      },
+      {
+        "text": "Before / After / Why review format is easy to act on"
+      },
+      {
+        "text": "Strong bias against unnecessary animation, which suits product UI"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Long (678 lines), so it costs a lot of context when loaded"
+      },
+      {
+        "text": "Web/CSS-centric; native motion lives in separate skills"
+      },
+      {
+        "text": "Opinionated: may conflict with an existing motion system"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

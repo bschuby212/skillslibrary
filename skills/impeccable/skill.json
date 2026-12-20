@@ -1,0 +1,135 @@
+{
+  "slug": "impeccable",
+  "name": "impeccable",
+  "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+  "summary": "A design-direction skill with 24 sub-commands (critique, audit, polish, bolder, quieter, typeset, layout, animate and more) plus a deterministic 'slop detector' with 63 rules. Strongest when pointed at an existing page or component and iterated on.",
+  "category": "ui-visual-design",
+  "tags": [
+    "design-review",
+    "polish",
+    "anti-slop",
+    "accessibility"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "copilot"
+  ],
+  "author": {
+    "name": "Paul Bakaus",
+    "url": "https://github.com/pbakaus"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/pbakaus/impeccable/tree/main/.claude/skills/impeccable",
+    "repo": "pbakaus/impeccable",
+    "path": ".claude/skills/impeccable",
+    "ref": "0c75515e9"
+  },
+  "whenToUse": [
+    "Reviewing and polishing an interface that already exists",
+    "Getting a ranked list of design problems before a launch",
+    "Giving the agent precise vocabulary ('quieter the hero', 'typeset the docs') instead of 'make it pop'"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add pbakaus/impeccable"
+    },
+    {
+      "label": "Any agent (project install)",
+      "command": "npx impeccable install"
+    }
+  ],
+  "dependencies": [
+    "Node 22.18+ for the CLI and detector",
+    "The detector downloads a platform binary (@impeccable/cli-<platform>) on first run"
+  ],
+  "examples": [
+    "/impeccable critique the pricing cards",
+    "/impeccable polish settings",
+    "npx impeccable detect src/"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Runs a local launcher script and, for detection, a downloaded native binary. The repo pins SHA-256 checksums for each release; the checksum matched in testing.",
+      "Scripts write PRODUCT.md and DESIGN.md into your project."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-11-15",
+    "repoUpdatedAt": "2026-12-19",
+    "repoCommits": 5822,
+    "repoContributors": 83,
+    "skillFirstCommit": "2026-03-30",
+    "skillUpdatedAt": "2026-12-14",
+    "skillCommits": 615,
+    "skillContributors": 9,
+    "commit": "0c75515e9"
+  },
+  "alternatives": [
+    "frontend-design",
+    "hallmark",
+    "design-taste-frontend"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "tested",
+    "recommendation": "recommended",
+    "rationale": "The detector ran cleanly and its one finding was accurate, and the playbooks are specific and well organised. The agent-side critique and polish commands were not executed, so the core claim (better UI) is still unverified here.",
+    "pros": [
+      {
+        "text": "Precise sub-commands map to real design moves instead of vague prompts"
+      },
+      {
+        "text": "Deterministic detector needs no LLM or API key and was honest about what source-only scans miss"
+      },
+      {
+        "text": "Explicitly preserves existing identity during refinement (\"refinement preserves; redesign replaces\")"
+      },
+      {
+        "text": "Very actively maintained: last commit 2026-12-19"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Large surface (24 commands, 40+ reference files) and a learning curve"
+      },
+      {
+        "text": "Detector needs a downloaded native binary; offline installs need the npm platform package"
+      },
+      {
+        "text": "Agent playbooks were not tested end-to-end here"
+      },
+      {
+        "text": "Overlaps heavily with frontend-design and hallmark"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": true,
+      "summary": "Partial execution. The skill's deterministic detector (the `npx impeccable detect` engine, binary v0.1.51 verified against the checksum pinned in the repo) was run in an isolated sandbox with an empty environment against a copy of Quiver's own source. The agent-facing playbooks (critique, polish, audit and so on) were not executed, and no with/without comparison of generated UI was run.",
+      "scenarios": [
+        "Scanned 40 .css/.ts/.tsx files of Quiver's source: 0 anti-patterns, 1 advisory (a decorative two-axis hairline grid background, flagged as a common generated-UI tell). The finding was accurate: the grid was decorative.",
+        "The tool states that source-only scans skip rules needing a parsed page (contrast, tiny text), so a clean result is an undercount. It was honest about this in its own output.",
+        "The CLI tried to download its native binary at first run; with no network it failed with a clear message naming the npm package to install instead."
+      ],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

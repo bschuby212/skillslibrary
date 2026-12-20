@@ -1,0 +1,114 @@
+{
+  "slug": "planning-with-files",
+  "name": "planning-with-files",
+  "description": "Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.md, and progress.md on disk; lifecycle hooks inject selected project planning context. Automatic recovery reads project planning files only. Explicit local history modes inspect project identity and parse matching sessions. --metadata gives counts, --replay gives bounded excerpts. Only an authorized verify-plan.py check launches the supplied command with caller privileges. Optional gated mode can request continuation only when the host supports it and never runs commands declared in Markdown. The skill has no network upload path. Use for research, saved plans, multi-step work, verification and handoffs.",
+  "summary": "Keeps task_plan.md, findings.md and progress.md on disk so long agent tasks survive context resets, with lifecycle hooks that re-inject the plan before tool calls and check completion at stop.",
+  "category": "ai-agents",
+  "tags": [
+    "planning",
+    "context",
+    "hooks"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "OthmanAdi",
+    "url": "https://github.com/OthmanAdi"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/OthmanAdi/planning-with-files/tree/master/skills/planning-with-files",
+    "repo": "OthmanAdi/planning-with-files",
+    "path": "skills/planning-with-files",
+    "ref": "3cc19df"
+  },
+  "whenToUse": [
+    "Long, multi-session tasks where the agent loses track after compaction"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add OthmanAdi/planning-with-files\n/plugin install planning-with-files@planning-with-files"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files"
+    }
+  ],
+  "dependencies": [
+    "Bash (or PowerShell on Windows)",
+    "Python for some hook scripts"
+  ],
+  "examples": [
+    "/planning-with-files rebuild the import flow"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Registers five hook types (UserPromptSubmit, PreToolUse, PostToolUse, Stop, PreCompact) that run bundled shell scripts on nearly every agent action.",
+      "Sentry's skill-scanner flagged shell-config modification patterns; review the scripts before installing."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-03",
+    "repoUpdatedAt": "2026-12-19",
+    "repoCommits": 788,
+    "repoContributors": 92,
+    "skillFirstCommit": "2026-01-08",
+    "skillUpdatedAt": "2026-12-19",
+    "skillCommits": 322,
+    "skillContributors": 39,
+    "commit": "3cc19df"
+  },
+  "alternatives": [
+    "writing-plans"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Solves a real problem, but runs scripts on almost every tool call. Claude Code's own task lists and memory cover much of the same need with less machinery.",
+    "pros": [
+      {
+        "text": "Plans persist on disk and survive compaction"
+      },
+      {
+        "text": "Very actively maintained with evals in the repo"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Hooks on almost every action add overhead and risk"
+      },
+      {
+        "text": "Overlaps with built-in task tracking and writing-plans"
+      },
+      {
+        "text": "Large script surface to audit"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

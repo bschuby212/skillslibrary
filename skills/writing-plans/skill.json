@@ -71,7 +71,9 @@
     "commit": "522986d"
   },
   "alternatives": [
-    "brainstorming"
+    "brainstorming",
+    "planning-with-files",
+    "spec-driven-development"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

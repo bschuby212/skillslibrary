@@ -1,0 +1,111 @@
+{
+  "slug": "figma-design-to-code",
+  "name": "figma-design-to-code",
+  "description": "**MANDATORY prerequisite** \u2014 you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped.",
+  "summary": "Figma's official workflow for implementing a Figma frame as code through the Figma MCP server: open a session, read design context, then adapt the reference to your project's existing components and tokens rather than pasting generated code.",
+  "category": "design-engineering",
+  "tags": [
+    "figma",
+    "mcp",
+    "design-to-code"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Figma",
+    "url": "https://github.com/figma"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/figma/mcp-server-guide/tree/main/skills/figma-design-to-code",
+    "repo": "figma/mcp-server-guide",
+    "path": "skills/figma-design-to-code",
+    "ref": "e72fb1f"
+  },
+  "whenToUse": [
+    "Implementing a screen or component from a Figma link",
+    "Keeping generated code aligned with your existing design system"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "claude plugin install figma@claude-plugins-official"
+    }
+  ],
+  "dependencies": [
+    "Figma MCP server connected to your agent",
+    "A Figma account with access to the file"
+  ],
+  "examples": [
+    "Implement this Figma frame using our existing Button and Card components"
+  ],
+  "license": {
+    "spdx": "UNKNOWN",
+    "contentIncluded": false,
+    "note": "The repository declares no license, so the skill's content is not mirrored here. Read it at the source."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Reads Figma files through your authenticated MCP connection."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-08-05",
+    "repoUpdatedAt": "2026-12-17",
+    "repoCommits": 105,
+    "repoContributors": 25,
+    "skillFirstCommit": "2026-07-09",
+    "skillUpdatedAt": "2026-12-15",
+    "skillCommits": 8,
+    "skillContributors": 5,
+    "commit": "e72fb1f"
+  },
+  "alternatives": [],
+  "flags": [
+    "unlicensed"
+  ],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "The official, maintained workflow for Figma MCP. It treats generated code as a reference to adapt, which is the right mental model.",
+    "pros": [
+      {
+        "text": "Official and current (updated 2026-12-15)"
+      },
+      {
+        "text": "Short (30 lines)"
+      },
+      {
+        "text": "Explicitly reuses your components and tokens"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Useless without the Figma MCP server"
+      },
+      {
+        "text": "The repository declares no license, so content is not mirrored here"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

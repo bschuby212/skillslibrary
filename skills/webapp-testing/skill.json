@@ -74,7 +74,9 @@
     "commit": "c82f95b"
   },
   "alternatives": [
-    "verification-before-completion"
+    "verification-before-completion",
+    "agent-browser",
+    "playwright-cli"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

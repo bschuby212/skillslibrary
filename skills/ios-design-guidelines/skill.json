@@ -1,0 +1,107 @@
+{
+  "slug": "ios-design-guidelines",
+  "name": "ios-design-guidelines",
+  "description": "Apple Human Interface Guidelines for iPhone. Use when building, reviewing, or refactoring SwiftUI/UIKit interfaces for iOS. Triggers on tasks involving iPhone UI, iOS components, accessibility, Dynamic Type, Dark Mode, or HIG compliance.",
+  "summary": "Apple Human Interface Guidelines for iPhone condensed into rules with impact levels and correct/incorrect examples: touch targets, safe areas, Dynamic Type, dark mode and navigation patterns.",
+  "category": "ux-design",
+  "tags": [
+    "ios",
+    "hig",
+    "accessibility"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "ehmo",
+    "url": "https://github.com/ehmo"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/ehmo/platform-design-skills/tree/main/skills/ios",
+    "repo": "ehmo/platform-design-skills",
+    "path": "skills/ios",
+    "ref": "38dad6e"
+  },
+  "whenToUse": [
+    "Reviewing an iPhone UI for HIG compliance",
+    "Pairing with a SwiftUI skill for design-level checks"
+  ],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add ehmo/platform-design-skills"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions."
+  ],
+  "examples": [
+    "Check this settings screen against the HIG"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-03-03",
+    "repoUpdatedAt": "2026-11-29",
+    "repoCommits": 93,
+    "repoContributors": 1,
+    "skillFirstCommit": "2026-03-03",
+    "skillUpdatedAt": "2026-03-18",
+    "skillCommits": 11,
+    "skillContributors": 1,
+    "commit": "38dad6e"
+  },
+  "alternatives": [
+    "swiftui-expert-skill"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Useful checklist, but it's a paraphrase of Apple's guidelines at 1,083 lines and hasn't been updated since March 2026, so recent HIG changes may be missing.",
+    "pros": [
+      {
+        "text": "Concrete rules with impact levels and code examples"
+      },
+      {
+        "text": "Sibling skills cover iPadOS, macOS, watchOS, visionOS and Android"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Very long for what it does"
+      },
+      {
+        "text": "Last updated 2026-03-18; may predate newer HIG changes"
+      },
+      {
+        "text": "Derived from Apple docs rather than adding new expertise"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

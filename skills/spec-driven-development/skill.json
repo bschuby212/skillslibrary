@@ -1,0 +1,112 @@
+{
+  "slug": "spec-driven-development",
+  "name": "spec-driven-development",
+  "description": "Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exists yet. Use when drafting a PRD or requirements document with objectives and scope, or when requirements are unclear, ambiguous, or only exist as a vague idea. Use when a single requirement spans several independently testable capabilities and needs decomposing into a capability map of modules before specifying. Use when evolving a shipped spec \u2014 scoping a V1, deferring ideas to a V2 backlog, or writing a follow-up spec for a change to an existing feature.",
+  "summary": "Writes a structured specification before any code: objectives, scope, acceptance criteria and decomposition of large requirements into independently testable capabilities.",
+  "category": "product-strategy",
+  "tags": [
+    "prd",
+    "spec",
+    "requirements"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Addy Osmani",
+    "url": "https://github.com/addyosmani"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/spec-driven-development",
+    "ref": "6d9652e"
+  },
+  "whenToUse": [
+    "Starting a feature from a vague idea",
+    "Turning a PRD into testable, ordered work"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add addyosmani/agent-skills\n/plugin install agent-skills@addy-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add addyosmani/agent-skills --skill spec-driven-development"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions."
+  ],
+  "examples": [
+    "Write a spec for collections in Quiver before we build it"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-02-15",
+    "repoUpdatedAt": "2026-12-19",
+    "repoCommits": 998,
+    "repoContributors": 126,
+    "skillFirstCommit": "2026-02-15",
+    "skillUpdatedAt": "2026-11-15",
+    "skillCommits": 21,
+    "skillContributors": 9,
+    "commit": "6d9652e"
+  },
+  "alternatives": [
+    "brainstorming",
+    "writing-plans",
+    "grilling"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Clear and practical, but overlaps with Superpowers brainstorming and writing-plans; pick one planning stack rather than installing both.",
+    "pros": [
+      {
+        "text": "Strong acceptance-criteria and decomposition guidance"
+      },
+      {
+        "text": "Maintainer is a well-known web engineering author"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Long (307 lines)"
+      },
+      {
+        "text": "Redundant if you already use the Superpowers planning skills"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

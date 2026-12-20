@@ -1,0 +1,112 @@
+{
+  "slug": "grilling",
+  "name": "grilling",
+  "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+  "summary": "Interviews you relentlessly about a plan as a decision tree, asking every question whose prerequisites are settled in one round, each with a recommended answer, until the plan has no open branches.",
+  "category": "product-strategy",
+  "tags": [
+    "planning",
+    "interview",
+    "requirements"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "author": {
+    "name": "Matt Pocock",
+    "url": "https://github.com/mattpocock"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/grilling",
+    "ref": "6634aff"
+  },
+  "whenToUse": [
+    "Stress-testing a product or technical plan before building",
+    "Turning a fuzzy idea into decisions"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "claude plugin install mattpocock-skills@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add mattpocock/skills --skill grilling"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions."
+  ],
+  "examples": [
+    "Grill me on the plan for the discovery queue"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-02-03",
+    "repoUpdatedAt": "2026-12-19",
+    "repoCommits": 620,
+    "repoContributors": 8,
+    "skillFirstCommit": "2026-06-12",
+    "skillUpdatedAt": "2026-12-09",
+    "skillCommits": 19,
+    "skillContributors": 2,
+    "commit": "6634aff"
+  },
+  "alternatives": [
+    "brainstorming",
+    "spec-driven-development"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Thirty lines with a clever structure (frontier rounds with recommended answers) that keeps interviews efficient. Low cost, clear purpose.",
+    "pros": [
+      {
+        "text": "Very short"
+      },
+      {
+        "text": "Batches questions by dependency, so fewer back-and-forth turns"
+      },
+      {
+        "text": "Always proposes an answer, so you can just confirm"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Can feel relentless by design"
+      },
+      {
+        "text": "Overlaps with Superpowers brainstorming"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

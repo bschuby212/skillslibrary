@@ -1,0 +1,112 @@
+{
+  "slug": "supabase-postgres-best-practices",
+  "name": "supabase-postgres-best-practices",
+  "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide \u2014 schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+  "summary": "Postgres rules maintained by Supabase across eight categories (queries, connections, schema, RLS, indexes and more), each with incorrect vs. correct SQL and impact levels. Applies to Postgres anywhere, not only Supabase.",
+  "category": "backend",
+  "tags": [
+    "postgres",
+    "database",
+    "rls",
+    "performance"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Supabase",
+    "url": "https://github.com/supabase"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices",
+    "repo": "supabase/agent-skills",
+    "path": "skills/supabase-postgres-best-practices",
+    "ref": "c9be0e9"
+  },
+  "whenToUse": [
+    "Designing tables, indexes or migrations",
+    "Writing or testing row-level security policies",
+    "Diagnosing slow queries"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "claude plugin marketplace add supabase/agent-skills\nclaude plugin install postgres-best-practices@supabase-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions and references."
+  ],
+  "examples": [
+    "Review this migration for index and RLS problems"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-16",
+    "repoUpdatedAt": "2026-10-02",
+    "repoCommits": 96,
+    "repoContributors": 11,
+    "skillFirstCommit": "2026-01-26",
+    "skillUpdatedAt": "2026-07-30",
+    "skillCommits": 17,
+    "skillContributors": 4,
+    "commit": "c9be0e9"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Vendor-maintained, example-driven and vendor-neutral in practice. A solid default for any app with a Postgres backend.",
+    "pros": [
+      {
+        "text": "Incorrect vs. correct SQL for every rule"
+      },
+      {
+        "text": "Applies to any Postgres host"
+      },
+      {
+        "text": "References load per topic, so the core file is short"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Last skill update 2026-07-30"
+      },
+      {
+        "text": "Backend-only; little value for UI work"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

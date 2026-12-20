@@ -1,0 +1,121 @@
+{
+  "slug": "hallmark",
+  "name": "hallmark",
+  "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+  "summary": "A design skill for new sites and pages with a non-waivable 'floor' (tokens for every colour and font, no `transition: all`, focus-visible on everything, reduced-motion fallbacks, no invented metrics or testimonials) and a dealt direction so consecutive builds don't converge.",
+  "category": "web-design",
+  "tags": [
+    "landing-page",
+    "anti-slop",
+    "tokens"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "author": {
+    "name": "Nutlope",
+    "url": "https://github.com/Nutlope"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/Nutlope/hallmark/tree/main/skills/hallmark",
+    "repo": "Nutlope/hallmark",
+    "path": "skills/hallmark",
+    "ref": "04977e1"
+  },
+  "whenToUse": [
+    "Building a new page or site from a prompt",
+    "Auditing a page you built with Hallmark (`/hallmark audit <path>`)"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add nutlope/hallmark\n/plugin install hallmark@hallmark"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add nutlope/hallmark"
+    }
+  ],
+  "dependencies": [
+    "None for the core rules",
+    "Optional: Node 18+ and puppeteer-core for render checks",
+    "Optional: TOGETHER_API_KEY for generated comps and images"
+  ],
+  "examples": [
+    "/hallmark a site for a two-person architecture practice",
+    "/hallmark audit app/page.tsx"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Optional image generation sends prompts to Together AI only when TOGETHER_API_KEY is set.",
+      "Render scripts drive a local Chrome via puppeteer-core."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-04-27",
+    "repoUpdatedAt": "2026-11-11",
+    "repoCommits": 349,
+    "repoContributors": 12,
+    "skillFirstCommit": "2026-05-26",
+    "skillUpdatedAt": "2026-11-10",
+    "skillCommits": 169,
+    "skillContributors": 8,
+    "commit": "04977e1"
+  },
+  "alternatives": [
+    "impeccable",
+    "design-taste-frontend",
+    "frontend-design"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "The floor rules are concrete, testable and accessibility-aware, a real strength. It deliberately won't touch existing designs unless named, so it's for new builds only.",
+    "pros": [
+      {
+        "text": "Hard, checkable rules (tokens, focus, reduced motion, overflow)"
+      },
+      {
+        "text": "Forbids invented metrics, testimonials and logo walls"
+      },
+      {
+        "text": "Scoped to new work by design, so it won't hijack edits"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Not for existing interfaces unless explicitly invoked"
+      },
+      {
+        "text": "Some features depend on a paid third-party API"
+      },
+      {
+        "text": "Last commit 2026-11-10, slower than its peers"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

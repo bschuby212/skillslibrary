@@ -74,7 +74,10 @@
   },
   "alternatives": [
     "web-design-guidelines",
-    "theme-factory"
+    "theme-factory",
+    "impeccable",
+    "hallmark",
+    "design-taste-frontend"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

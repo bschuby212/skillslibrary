@@ -1,0 +1,120 @@
+{
+  "slug": "design-taste-frontend",
+  "name": "design-taste-frontend",
+  "description": "Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI. Includes brief-specific art direction, plain language and a local responsive browser check.",
+  "summary": "Art direction for distinctive sites and landing pages: it deals a style direction from a library of references, then runs a local browser 'gate' that blocks finishing while fixable failures remain.",
+  "category": "web-design",
+  "tags": [
+    "landing-page",
+    "art-direction",
+    "anti-slop"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "author": {
+    "name": "Leon Lin",
+    "url": "https://github.com/Leonxlnx"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill",
+    "repo": "Leonxlnx/taste-skill",
+    "path": "skills/taste-skill",
+    "ref": "bada7b70"
+  },
+  "whenToUse": [
+    "New marketing sites, portfolios or landing pages",
+    "Escaping a generic, AI-looking first draft"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add Leonxlnx/taste-skill\n/plugin install taste-skill@taste-skill"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend"
+    }
+  ],
+  "dependencies": [
+    "Node 22+",
+    "A local Chrome/Chromium for the gate checks"
+  ],
+  "examples": [
+    "Build a landing page for a ceramics studio, distinctive, not templated"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Defines a Stop hook in frontmatter that runs `scripts/gate.mjs` (up to a 600 s timeout) whenever the agent tries to stop. The gate exits immediately when no build is armed.",
+      "Launches headless Chrome for layout checks."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-02-19",
+    "repoUpdatedAt": "2026-12-17",
+    "repoCommits": 2111,
+    "repoContributors": 39,
+    "skillFirstCommit": "2026-03-20",
+    "skillUpdatedAt": "2026-12-17",
+    "skillCommits": 1727,
+    "skillContributors": 13,
+    "commit": "bada7b70"
+  },
+  "alternatives": [
+    "hallmark",
+    "frontend-design"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Inventive approach with an enforcement gate, but the Stop hook changes agent behaviour globally while installed and the instructions are dense. Best for one-off marketing builds.",
+    "pros": [
+      {
+        "text": "Enforces its own checks instead of trusting the model"
+      },
+      {
+        "text": "Large reference library pushes away from defaults"
+      },
+      {
+        "text": "Very active development"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Stop hook runs a script on every agent stop while installed"
+      },
+      {
+        "text": "Instructions are terse to the point of being cryptic"
+      },
+      {
+        "text": "Heavy assets folder"
+      },
+      {
+        "text": "Overlaps with hallmark and frontend-design"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

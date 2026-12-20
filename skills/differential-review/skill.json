@@ -74,7 +74,9 @@
   },
   "alternatives": [
     "requesting-code-review",
-    "sharp-edges"
+    "sharp-edges",
+    "security-threat-model",
+    "find-bugs"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

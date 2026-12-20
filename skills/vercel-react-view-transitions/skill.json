@@ -69,7 +69,9 @@
     "skillContributors": 3,
     "commit": "18e8440"
   },
-  "alternatives": [],
+  "alternatives": [
+    "emil-design-eng"
+  ],
   "flags": [],
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-20",

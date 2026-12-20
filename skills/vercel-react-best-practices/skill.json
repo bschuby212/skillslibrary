@@ -68,7 +68,8 @@
     "commit": "18e8440"
   },
   "alternatives": [
-    "vercel-composition-patterns"
+    "vercel-composition-patterns",
+    "web-perf"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

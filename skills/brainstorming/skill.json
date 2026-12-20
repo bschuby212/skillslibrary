@@ -73,7 +73,9 @@
   },
   "alternatives": [
     "doc-coauthoring",
-    "writing-plans"
+    "writing-plans",
+    "grilling",
+    "spec-driven-development"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

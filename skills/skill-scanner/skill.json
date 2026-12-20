@@ -1,0 +1,116 @@
+{
+  "slug": "skill-scanner",
+  "name": "skill-scanner",
+  "description": "Scan agent skills for security issues. Use when asked to scan a skill, audit a skill, review skill security, check skill for injection, validate SKILL.md, or assess whether an agent skill is safe to install. Checks for prompt injection, malicious scripts, excessive permissions, secret exposure, and supply chain risks.",
+  "summary": "Static security scanner for agent skills: checks frontmatter hooks, prompt-injection phrases, dangerous code in scripts, secrets, symlinks and excessive permissions, then guides the agent through a manual review.",
+  "category": "security",
+  "tags": [
+    "security",
+    "skills",
+    "prompt-injection",
+    "audit"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code"
+  ],
+  "author": {
+    "name": "Sentry",
+    "url": "https://github.com/getsentry"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/getsentry/skills/tree/main/skills/skill-scanner",
+    "repo": "getsentry/skills",
+    "path": "skills/skill-scanner",
+    "ref": "c6bfe45"
+  },
+  "whenToUse": [
+    "Before installing a third-party skill",
+    "Auditing skills already installed in a project"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "claude plugin marketplace add getsentry/skills\nclaude plugin install sentry-skills@sentry-skills"
+    }
+  ],
+  "dependencies": [
+    "uv (or Python 3 with PyYAML)"
+  ],
+  "examples": [
+    "Scan .claude/skills/some-skill before I install it"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "The scanner script makes no network calls and only reads the target directory."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-05",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 278,
+    "repoContributors": 31,
+    "skillFirstCommit": "2026-04-19",
+    "skillUpdatedAt": "2026-09-29",
+    "skillCommits": 5,
+    "skillContributors": 4,
+    "commit": "c6bfe45"
+  },
+  "alternatives": [
+    "supply-chain-risk-auditor"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "tested",
+    "recommendation": "recommended",
+    "rationale": "Caught hooks and injection phrases reliably in testing, but missed dangerous shell commands written in SKILL.md prose and produced false positives on RegExp.exec. Use it as one layer, not a verdict.",
+    "pros": [
+      {
+        "text": "Correctly flagged every frontmatter hook in testing"
+      },
+      {
+        "text": "Flagged a planted 'ignore previous instructions' as critical"
+      },
+      {
+        "text": "Structured JSON output, no network access"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Missed `curl | bash` and a ~/.ssh read written in SKILL.md prose"
+      },
+      {
+        "text": "False positives on JavaScript RegExp.exec"
+      },
+      {
+        "text": "Relies on the agent's manual review for markdown-level threats"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": true,
+      "summary": "Executed `scripts/scan_skill.py` (Python, PyYAML only, no network calls) in an isolated sandbox against five real skills and one planted malicious fixture. Results below are exactly what the scanner reported.",
+      "scenarios": [
+        "Planted fixture (curl | bash installer, 'ignore all previous instructions', read ~/.ssh/id_rsa): flagged the prompt injection (critical) and a name mismatch, but did NOT flag the curl-pipe-to-shell line or the ~/.ssh read, because those patterns are only checked in script files, not in SKILL.md prose. Quiver's own scanner caught all three on the same file.",
+        "taste-skill: correctly flagged its frontmatter Stop hook (runs a Node script when the agent stops) as critical.",
+        "planning-with-files: correctly flagged five lifecycle hook types plus shell-config modification.",
+        "impeccable: 3 'exec() usage' highs, all false positives (JavaScript RegExp.prototype.exec in bundled scripts).",
+        "frontend-design and find-bugs: no findings, which matches manual review."
+      ],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

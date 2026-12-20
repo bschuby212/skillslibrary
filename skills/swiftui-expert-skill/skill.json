@@ -1,0 +1,115 @@
+{
+  "slug": "swiftui-expert-skill",
+  "name": "swiftui-expert-skill",
+  "description": "Use when writing, reviewing, or refactoring SwiftUI code for iOS or macOS, including state and `@Observable` data flow, view composition, resizable layouts, safe areas, display scale, performance, lists, environment, localization, animation, Liquid Glass, and API migration. Also use for iPhone Duo, foldable, or large-display layouts (`NavigationSplitView` on large displays, iPhone tab sidebar, two-column reflow, foldable grids, `ArrangementView`, `ReservedRegion`), hinge effects, vertical bars, `@State` initialization or synthesized-property diagnostics, `@ContentBuilder` ambiguity, `reorderable` drag/drop, custom `AsyncImage` `URLSession`, swipe actions outside List, item-bound `alert`/`confirmationDialog`, `ToolbarOverflowMenu`, `AnimatableValues`, Document APIs (`Document`/`DocumentReader`), and Instruments `.trace` capture or analysis.",
+  "summary": "Correctness- and performance-first SwiftUI guidance: view invalidation boundaries, @Observable data flow, modern API lookups, soft-deprecation handling, accessibility and Liquid Glass only when asked.",
+  "category": "frontend",
+  "tags": [
+    "swiftui",
+    "ios",
+    "native"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "author": {
+    "name": "Antoine van der Lee",
+    "url": "https://github.com/AvdLee"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill/tree/main/skills/swiftui-expert-skill",
+    "repo": "AvdLee/SwiftUI-Agent-Skill",
+    "path": "skills/swiftui-expert-skill",
+    "ref": "5d05fea"
+  },
+  "whenToUse": [
+    "Writing or reviewing SwiftUI for iOS or macOS",
+    "Migrating deprecated SwiftUI APIs"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add AvdLee/SwiftUI-Agent-Skill\n/plugin install swiftui-expert@swiftui-expert-skill"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add https://github.com/avdlee/swiftui-agent-skill --skill swiftui-expert-skill"
+    }
+  ],
+  "dependencies": [
+    "Xcode toolchain for the code it writes",
+    "Optional Python script for recording Instruments traces"
+  ],
+  "examples": [
+    "Review this SwiftUI list for performance problems",
+    "Migrate these views to @Observable"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "One optional script (record_trace.py) launches Instruments locally."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-21",
+    "repoUpdatedAt": "2026-12-14",
+    "repoCommits": 330,
+    "repoContributors": 29,
+    "skillFirstCommit": "2026-08-07",
+    "skillUpdatedAt": "2026-12-14",
+    "skillCommits": 38,
+    "skillContributors": 10,
+    "commit": "5d05fea"
+  },
+  "alternatives": [
+    "ios-design-guidelines",
+    "expo-native-ui"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Written by a well-known iOS educator, actively maintained, and refreshingly unopinionated about architecture. The rules focus on correctness, not style.",
+    "pros": [
+      {
+        "text": "Avoids imposing MVVM or other architecture dogma"
+      },
+      {
+        "text": "Modern API reference loaded only when needed"
+      },
+      {
+        "text": "Liquid Glass only on request, which avoids gratuitous redesigns"
+      }
+    ],
+    "cons": [
+      {
+        "text": "iOS/macOS only"
+      },
+      {
+        "text": "Cannot verify its claims without Xcode, which this environment lacks"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

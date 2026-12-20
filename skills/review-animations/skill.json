@@ -1,0 +1,111 @@
+{
+  "slug": "review-animations",
+  "name": "review-animations",
+  "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+  "summary": "A narrow review skill that grades animation and motion code against ten non-negotiable standards (justified motion, correct origin, interruptibility, reduced motion and others) with a rule catalog of curves and durations. It declines non-motion review.",
+  "category": "motion",
+  "tags": [
+    "animation",
+    "code-review"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Emil Kowalski",
+    "url": "https://github.com/emilkowalski"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/emilkowalski/skills/tree/main/skills/review-animations",
+    "repo": "emilkowalski/skills",
+    "path": "skills/review-animations",
+    "ref": "82d613b"
+  },
+  "whenToUse": [
+    "Reviewing a diff that adds or changes animation",
+    "A final motion pass before shipping"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add emilkowalski/skills\n/plugin install emil@emilkowalski"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add emilkowalski/skills --skill review-animations"
+    }
+  ],
+  "dependencies": [
+    "None. Manual invocation only (disable-model-invocation: true)."
+  ],
+  "examples": [
+    "/review-animations on the current branch"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-03-16",
+    "repoUpdatedAt": "2026-12-17",
+    "repoCommits": 94,
+    "repoContributors": 5,
+    "skillFirstCommit": "2026-06-18",
+    "skillUpdatedAt": "2026-12-13",
+    "skillCommits": 10,
+    "skillContributors": 2,
+    "commit": "82d613b"
+  },
+  "alternatives": [
+    "emil-design-eng"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Tight scope and explicit standards make its output checkable. It is the review half of emil-design-eng; install both or neither.",
+    "pros": [
+      {
+        "text": "Short (117 lines) with a separate standards file loaded on demand"
+      },
+      {
+        "text": "Defaults to flagging, so it does not rubber-stamp motion"
+      },
+      {
+        "text": "Covers reduced motion and interruption, which are often missed"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Manual-only: the agent will not pick it up automatically"
+      },
+      {
+        "text": "Only useful when there is motion code to review"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

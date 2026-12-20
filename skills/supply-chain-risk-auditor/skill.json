@@ -76,7 +76,9 @@
     "skillContributors": 7,
     "commit": "c8b8821"
   },
-  "alternatives": [],
+  "alternatives": [
+    "skill-scanner"
+  ],
   "flags": [],
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-20",

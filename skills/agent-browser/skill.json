@@ -1,0 +1,117 @@
+{
+  "slug": "agent-browser",
+  "name": "agent-browser",
+  "description": "Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to open a website, fill out a form, click a button, take a screenshot, scrape data from a page, test this web app, login to a site, automate browser actions, or any task requiring programmatic web interaction. Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify), checking Slack unreads, sending Slack messages, searching Slack conversations, running browser automation in Vercel Sandbox microVMs, or using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in browser automation or web tools.",
+  "summary": "A browser-automation CLI built for agents (Chrome via CDP with accessibility-tree snapshots and compact element refs). The skill itself is a stub that loads version-matched guides from the installed CLI.",
+  "category": "qa",
+  "tags": [
+    "browser",
+    "automation",
+    "testing"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Vercel",
+    "url": "https://github.com/vercel-labs"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser",
+    "repo": "vercel-labs/agent-browser",
+    "path": "skills/agent-browser",
+    "ref": "bc164e72"
+  },
+  "whenToUse": [
+    "Letting an agent click through a running app to verify a change",
+    "Screenshots and form flows without writing a test file"
+  ],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add vercel-labs/agent-browser"
+    },
+    {
+      "label": "CLI (required)",
+      "command": "npm i -g agent-browser\nagent-browser install"
+    }
+  ],
+  "dependencies": [
+    "agent-browser CLI installed globally from npm",
+    "Chrome/Chromium (installed by `agent-browser install`)"
+  ],
+  "examples": [
+    "Open localhost:3000, add a skill via the form and confirm it appears"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Requires a global npm install and downloads a browser.",
+      "allowed-tools is scoped to Bash(agent-browser:*), which is good practice."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-10",
+    "repoUpdatedAt": "2026-12-19",
+    "repoCommits": 1005,
+    "repoContributors": 123,
+    "skillFirstCommit": "2026-01-12",
+    "skillUpdatedAt": "2026-11-13",
+    "skillCommits": 75,
+    "skillContributors": 24,
+    "commit": "bc164e72"
+  },
+  "alternatives": [
+    "webapp-testing"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Well-built and actively maintained, with tight tool scoping, but it's a tool dependency more than a skill, and overlaps with Playwright-based options you may already have.",
+    "pros": [
+      {
+        "text": "Accessibility-tree refs are compact for agent context"
+      },
+      {
+        "text": "Skill text matches the installed CLI version"
+      },
+      {
+        "text": "Tool permission scoped to the CLI only"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Global install plus browser download"
+      },
+      {
+        "text": "Overlaps with webapp-testing and Playwright CLI skills"
+      },
+      {
+        "text": "The stub gives no guidance until the CLI is installed"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

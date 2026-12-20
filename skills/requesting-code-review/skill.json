@@ -72,7 +72,8 @@
     "commit": "522986d"
   },
   "alternatives": [
-    "differential-review"
+    "differential-review",
+    "find-bugs"
   ],
   "flags": [],
   "addedAt": "2026-12-20",
