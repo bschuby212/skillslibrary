@@ -42,7 +42,7 @@ export default async function DiscoverPage() {
           <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-y border-border py-5">
             <Stat label="Candidates" value={entries.length} />
             <Stat label="Fill a gap" value={gap.length} />
-            <Stat label="Need a closer look" value={concerns} hint="Security review or no license" />
+            <Stat label="Flagged" value={concerns} hint="Security review or no license" />
           </dl>
 
           <Group
@@ -72,10 +72,9 @@ export default async function DiscoverPage() {
 function Stat({ label, value, hint }: { label: string; value: number; hint?: string }) {
   return (
     <div>
-      <dt className="text-[12px] text-fg-subtle" title={hint}>
-        {label}
-      </dt>
+      <dt className="text-[12px] text-fg-subtle">{label}</dt>
       <dd className="mt-1 text-[24px] font-semibold leading-8 tracking-[-0.02em] tabular-nums">{value}</dd>
+      {hint ? <dd className="mt-1 text-[12px] leading-5 text-fg-subtle">{hint}</dd> : null}
     </div>
   );
 }

@@ -35,6 +35,15 @@ type Props = {
   pageSize?: number;
 };
 
+/** Shorter evidence names for the filter menu, where full labels would truncate. */
+const EVIDENCE_SHORT: Record<EvaluationType, string> = {
+  combined: "Tested and reported",
+  tested: "Tested",
+  community: "User reports",
+  analysis: "Analysis only",
+  none: "Not evaluated",
+};
+
 type Sort = "recommended" | "evaluated" | "recent" | "updated" | "name";
 
 const SORT_LABELS: Record<Sort, string> = {
@@ -102,25 +111,46 @@ export function LibraryView({ skills, categories, collections, writable, embedde
   const collection = collectionSlug ? collections.find((c) => c.slug === collectionSlug) : undefined;
   const notes = useMemo(() => new Map(collection?.items.map((i) => [i.skill, i.note]) ?? []), [collection]);
 
-  const results = useMemo(() => {
+  type Facet = "verdict" | "eval" | "agent" | "kind";
+
+  // One predicate for the list and for facet counts. `except` skips one facet so
+  // each option can show how many results it would give with the other filters kept.
+  const matches = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
     const order = collection ? collection.items.map((i) => i.skill) : null;
-    const list = skills.filter((s) => {
+    return (s: LibraryItem, except?: Facet) => {
       if (order && !order.includes(s.slug)) return false;
       if (category && s.category !== category) return false;
       if (favorites && !s.favorite) return false;
       if (source && s.source.repo !== source) return false;
-      if (agent && !s.agents.includes(agent)) return false;
-      if (kind && s.kind !== kind) return false;
-      if (verdict && s.evaluation.recommendation !== verdict) return false;
-      if (evalType && s.evaluation.type !== evalType) return false;
+      if (except !== "agent" && agent && !s.agents.includes(agent)) return false;
+      if (except !== "kind" && kind && s.kind !== kind) return false;
+      if (except !== "verdict" && verdict && s.evaluation.recommendation !== verdict) return false;
+      if (except !== "eval" && evalType && s.evaluation.type !== evalType) return false;
       if (!q) return true;
       const haystack = [s.name, s.description, s.summary, s.author.name, s.source.repo, ...s.tags, categoryMap.get(s.category)?.name]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
       return q.split(/\s+/).every((term) => haystack.includes(term));
-    });
+    };
+  }, [deferredQuery, collection, category, favorites, source, agent, kind, verdict, evalType, categoryMap]);
+
+  const facetCounts = useMemo(() => {
+    const counts: Record<Facet, Record<string, number>> = { verdict: {}, eval: {}, agent: {}, kind: {} };
+    const bump = (f: Facet, key: string) => (counts[f][key] = (counts[f][key] ?? 0) + 1);
+    for (const s of skills) {
+      if (s.evaluation.recommendation && matches(s, "verdict")) bump("verdict", s.evaluation.recommendation);
+      if (matches(s, "eval")) bump("eval", s.evaluation.type);
+      if (matches(s, "agent")) for (const a of s.agents) bump("agent", a);
+      if (matches(s, "kind")) bump("kind", s.kind);
+    }
+    return counts;
+  }, [skills, matches]);
+
+  const results = useMemo(() => {
+    const order = collection ? collection.items.map((i) => i.skill) : null;
+    const list = skills.filter((s) => matches(s));
     const strong = (s: LibraryItem) => RATING_CRITERIA.filter((c) => s.evaluation.ratings[c]?.level === "strong").length;
     // Within a verdict, stronger evidence first (tested or community beats instruction review), then stronger ratings.
     const evidence = (s: LibraryItem) => ({ combined: 0, tested: 1, community: 2, analysis: 3, none: 4 })[s.evaluation.type];
@@ -134,7 +164,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
       if (sort === "recent") return b.addedAt.localeCompare(a.addedAt) || a.name.localeCompare(b.name);
       return recommendationRank(a.evaluation.recommendation) - recommendationRank(b.evaluation.recommendation) || evidence(a) - evidence(b) || strong(b) - strong(a) || a.name.localeCompare(b.name);
     });
-  }, [skills, deferredQuery, collection, category, favorites, source, agent, kind, verdict, evalType, sort, categoryMap, params]);
+  }, [skills, matches, collection, sort, params]);
 
   // Start from the first page whenever the result set changes.
   useEffect(() => setVisible(pageSize), [deferredQuery, collectionSlug, category, favorites, source, agent, kind, verdict, evalType, sort, pageSize]);
@@ -155,7 +185,6 @@ export function LibraryView({ skills, categories, collections, writable, embedde
     ...(source ? [{ label: `From ${source}`, clear: { source: null } }] : []),
   ];
   const filterCount = [verdict, evalType, agent, kind].filter(Boolean).length;
-  const refined = Boolean(query || chips.length || favorites || category);
 
   const scopeTitle = collection?.name ?? (category ? categoryMap.get(category)?.name : favorites ? "Favorites" : undefined);
   const scopeDescription = collection?.description ?? (category ? categoryMap.get(category)?.description : undefined);
@@ -200,7 +229,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
       </nav>
 
       {/* Toolbar */}
-      <div className="mt-5 flex flex-col gap-2 md:flex-row md:items-center">
+      <div className="mt-5 flex flex-col gap-2 lg:flex-row lg:items-center">
         <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
           <label htmlFor={embedded ? "home-library-search" : "library-search"} className="sr-only">
@@ -228,7 +257,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
         <div className="flex gap-2">
           <Select
             label="Collection"
-            className="min-w-0 flex-1 md:w-52 md:flex-none"
+            className="min-w-0 flex-1 lg:w-52 lg:flex-none"
             value={collectionSlug ?? ""}
             onChange={(v) => update({ collection: v || null, sort: null })}
           >
@@ -245,6 +274,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
             evalType={evalType}
             agent={agent}
             kind={kind}
+            counts={facetCounts}
             onChange={(changes) => update(changes)}
           />
           <Select
@@ -303,7 +333,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
             <span className="sr-only">(remove filter)</span>
           </button>
         ))}
-        {refined ? (
+        {query || chips.length ? (
           <button type="button" onClick={clearAll} className="ml-1 text-[14px] font-medium text-accent hover:underline">
             Clear all
           </button>
@@ -324,7 +354,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
         </Select>
       </div>
 
-      {collection ? <p className="mt-3 max-w-2xl text-[14px] leading-6 text-fg-muted">{collection.description}</p> : null}
+      {embedded && collection ? <p className="mt-3 max-w-2xl text-[14px] leading-6 text-fg-muted">{collection.description}</p> : null}
 
       {results.length === 0 ? (
         <Empty favorites={favorites} refined={Boolean(query || chips.length)} writable={writable} />
@@ -388,9 +418,11 @@ function FiltersMenu({
   evalType,
   agent,
   kind,
+  counts,
   onChange,
 }: {
   count: number;
+  counts: Record<"verdict" | "eval" | "agent" | "kind", Record<string, number>>;
   verdict: Recommendation | null;
   evalType: EvaluationType | null;
   agent: Agent | null;
@@ -416,9 +448,9 @@ function FiltersMenu({
     };
   }, [open]);
 
-  const groups: Array<{ key: string; title: string; value: string | null; options: Array<[string, string]> }> = [
+  const groups: Array<{ key: keyof typeof counts; title: string; value: string | null; options: Array<[string, string]> }> = [
     { key: "verdict", title: "Verdict", value: verdict, options: RECOMMENDATIONS.map((r) => [r, RECOMMENDATION_LABELS[r].label]) },
-    { key: "eval", title: "Evidence", value: evalType, options: EVALUATION_TYPES.map((t) => [t, EVALUATION_LABELS[t].label]) },
+    { key: "eval", title: "Evidence", value: evalType, options: EVALUATION_TYPES.map((t) => [t, EVIDENCE_SHORT[t]]) },
     { key: "agent", title: "Works with", value: agent, options: AGENTS.filter((a) => a !== "other").map((a) => [a, AGENT_LABELS[a]]) },
     { key: "kind", title: "Type", value: kind, options: KINDS.map((k) => [k, KIND_LABELS[k]]) },
   ];
@@ -442,7 +474,7 @@ function FiltersMenu({
       {open ? (
         <div
           id="library-filters"
-          className="absolute right-0 top-full z-40 mt-2 grid w-[min(40rem,calc(100vw-2rem))] grid-cols-2 gap-x-6 gap-y-5 rounded-xl border border-border bg-bg p-5 shadow-[0_16px_48px_rgb(0_0_0/0.12)] sm:grid-cols-4 max-md:-right-px max-md:left-auto"
+          className="absolute right-0 top-full z-40 mt-2 grid w-[min(46rem,calc(100vw-2rem))] grid-cols-2 gap-x-6 gap-y-5 rounded-xl border border-border bg-bg p-5 shadow-[0_16px_48px_rgb(0_0_0/0.12)] md:grid-cols-4 max-md:-right-px max-md:left-auto"
         >
           {groups.map((g) => (
             <fieldset key={g.key} className="min-w-0">
@@ -450,20 +482,29 @@ function FiltersMenu({
               <div className="flex flex-col">
                 {g.options.map(([value, label]) => {
                   const selected = g.value === value;
+                  const n = counts[g.key][value] ?? 0;
                   return (
                     <button
                       key={value}
                       type="button"
                       role="checkbox"
                       aria-checked={selected}
-                      onClick={() => onChange({ [g.key]: selected ? null : value })}
+                      aria-disabled={!selected && n === 0}
+                      aria-label={`${label}, ${n} ${n === 1 ? "skill" : "skills"}`}
+                      onClick={() => (selected || n > 0) && onChange({ [g.key]: selected ? null : value })}
                       className={cx(
-                        "-mx-2 flex min-h-8 items-center justify-between gap-2 rounded-md px-2 text-left text-[14px] transition-colors hover:bg-bg-muted",
-                        selected ? "font-medium text-fg" : "text-fg-muted",
+                        "-mx-2 flex min-h-8 items-center gap-2 rounded-md px-2 text-left text-[14px] transition-colors",
+                        selected ? "font-medium text-fg" : n === 0 ? "cursor-default text-fg-subtle/60" : "text-fg-muted hover:bg-bg-muted hover:text-fg",
                       )}
                     >
-                      <span className="truncate">{label}</span>
-                      {selected ? <Check className="size-3.5 shrink-0 text-accent" aria-hidden /> : null}
+                      <span className="min-w-0 flex-1">{label}</span>
+                      {selected ? (
+                        <Check className="size-3.5 shrink-0 text-accent" aria-hidden />
+                      ) : (
+                        <span className="shrink-0 text-[12px] tabular-nums text-fg-subtle" aria-hidden>
+                          {n}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

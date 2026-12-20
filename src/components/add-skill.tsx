@@ -27,6 +27,9 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
   const [fileName, setFileName] = useState<string | null>(null);
   const [draft, setDraft] = useState<ImportDraft | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Focus the input only once a method has been picked: autofocus on load
+  // scrolls past the page title and opens the keyboard on phones.
+  const [picked, setPicked] = useState(Boolean(initialMethod));
   const [pending, startTransition] = useTransition();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -74,11 +77,10 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
     );
   }
 
-  const current = METHODS.find((m) => m.id === method)!;
 
   return (
     <div className="space-y-8">
-      <div role="radiogroup" aria-label="How do you want to add it?" className="grid gap-2 sm:grid-cols-5">
+      <div role="radiogroup" aria-label="How do you want to add it?" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {METHODS.map((m) => {
           const Icon = m.icon;
           const selected = method === m.id;
@@ -90,19 +92,20 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
               aria-checked={selected}
               onClick={() => {
                 setMethod(m.id);
+                setPicked(true);
                 setError(null);
                 setInput("");
                 setFileName(null);
               }}
               className={cx(
-                "flex flex-col items-start gap-3 rounded-lg border p-3 text-left transition-colors",
+                "flex items-center gap-2.5 rounded-lg border p-3 text-left transition-colors sm:flex-col sm:items-start sm:gap-3",
                 selected ? "border-fg/50 bg-bg-muted" : "border-border hover:border-border-strong hover:bg-bg-subtle",
               )}
             >
               <Icon className={cx("size-4", selected ? "text-fg" : "text-fg-subtle")} aria-hidden />
               <span>
                 <span className="block text-[14px] font-medium">{m.label}</span>
-                <span className="mt-0.5 block text-[12px] leading-snug text-fg-subtle">{m.description}</span>
+                <span className="mt-0.5 block text-[12px] leading-snug text-fg-subtle max-sm:hidden">{m.description}</span>
               </span>
             </button>
           );
@@ -125,7 +128,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
               <input
                 id="import-url"
                 type="url"
-                autoFocus
+                autoFocus={picked}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 className={cx(inputClass, "h-9 font-mono text-[14px]")}
@@ -172,7 +175,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
             <textarea
               id="import-md"
               rows={14}
-              autoFocus
+              autoFocus={picked}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               className={cx(inputClass, "font-mono text-[12px] leading-6")}
@@ -207,7 +210,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
       </form>
 
       <p className="text-[12px] text-fg-subtle">
-        Adding from {current.label.toLowerCase()} · Found something better in a list? Check <Link href="/discover" className="underline underline-offset-2 hover:text-fg">Discover</Link> first, it may already be queued.
+        Found it in a list or directory? Check <Link href="/discover" className="underline underline-offset-2 hover:text-fg">Discover</Link> first, it may already be queued.
       </p>
     </div>
   );

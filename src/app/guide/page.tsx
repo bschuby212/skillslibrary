@@ -42,7 +42,6 @@ export default function GuidePage() {
   return (
     <>
     <PageHeader
-      eyebrow="Documentation"
       title="Guide"
       description="Quiver is a personal library of AI agent skills, curated for design and engineering work. Every skill records where it came from, what it’s good and bad at, and whether it’s worth installing."
     />

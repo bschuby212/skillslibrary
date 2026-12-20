@@ -421,7 +421,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
         ) : null}
       </FormSection>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-col-reverse gap-3 border-t border-border bg-bg/90 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between lg:-mx-10 lg:px-10">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col-reverse gap-3 border-t border-border bg-bg px-4 py-3 sm:flex-row sm:items-center sm:justify-between lg:-mx-10 lg:px-10">
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-5">
         <label className="inline-flex cursor-pointer items-center gap-2 text-[14px] text-fg-muted">
           <input type="checkbox" checked={values.markEvaluated} onChange={(e) => set("markEvaluated", e.target.checked)} className="size-3.5 accent-[var(--fg)]" />

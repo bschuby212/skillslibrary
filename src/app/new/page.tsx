@@ -18,7 +18,6 @@ export default async function NewSkillPage({ searchParams }: Props) {
   return (
     <>
       <PageHeader
-        eyebrow="Library"
         title="Add a skill"
         description="Import from a source or write your own. Metadata, category and tags are suggested; you review everything before it’s saved."
       />
