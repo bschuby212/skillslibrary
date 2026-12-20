@@ -4,8 +4,9 @@ import { cx } from "./ui";
 type Stat = { label: string; value: ReactNode };
 
 /**
- * Page header on a hairline lattice: eyebrow, large tight title, lead text,
- * and an optional strip of stats separated by hairlines.
+ * Page header for utility pages: a context line, a large tight title, lead
+ * text, and an optional row of figures. Deliberately plain: the home page is
+ * where the brand speaks.
  */
 export function PageHeader({
   eyebrow,
@@ -14,6 +15,7 @@ export function PageHeader({
   stats,
   actions,
   className,
+  children,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
@@ -21,40 +23,29 @@ export function PageHeader({
   stats?: Stat[];
   actions?: ReactNode;
   className?: string;
+  children?: ReactNode;
 }) {
   return (
-    <div className={cx("relative border-b border-border", className)}>
-      <div aria-hidden className="hairline-grid absolute inset-0" />
-      <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-10 lg:px-10 lg:pt-14">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            {eyebrow ? <p className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-fg-subtle">{eyebrow}</p> : null}
-            <h1 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[38px]">{title}</h1>
-            {description ? <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-fg-muted">{description}</p> : null}
-          </div>
-          {actions ? <div className="shrink-0">{actions}</div> : null}
+    <div className={cx("mx-auto max-w-6xl px-4 pt-10 lg:px-10 lg:pt-14", className)}>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          {eyebrow ? <p className="mb-2 text-[13px] text-fg-subtle">{eyebrow}</p> : null}
+          <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[40px]">{title}</h1>
+          {description ? <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-fg-muted">{description}</p> : null}
         </div>
-        {stats?.length ? (
-          <dl className="mt-8 grid grid-cols-2 border-y border-border sm:flex">
-            {stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={cx(
-                  "relative px-4 py-3 sm:min-w-36 sm:flex-none",
-                  i % 2 === 1 && "border-l border-border",
-                  i > 0 && "sm:border-l",
-                  i > 1 && "border-t border-border sm:border-t-0",
-                )}
-              >
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-subtle">{stat.label}</dt>
-                <dd className="mt-1 text-[18px] font-medium tabular-nums tracking-tight">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
+        {actions ? <div className="shrink-0">{actions}</div> : null}
       </div>
-      <span aria-hidden className="crosshair -bottom-[6px] left-[calc(max(0px,(100%-72rem)/2)+10px)] hidden lg:block" />
-      <span aria-hidden className="crosshair -bottom-[6px] right-[calc(max(0px,(100%-72rem)/2)+10px)] hidden lg:block" />
+      {stats?.length ? (
+        <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dt className="text-[12.5px] text-fg-subtle">{stat.label}</dt>
+              <dd className="mt-0.5 text-[20px] font-medium tabular-nums tracking-tight">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {children}
     </div>
   );
 }

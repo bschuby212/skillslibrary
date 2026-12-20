@@ -1,0 +1,104 @@
+{
+  "featured": [
+    {
+      "title": "Impeccable",
+      "author": "Paul Bakaus",
+      "tagline": "Give your agent a better eye for design.",
+      "skills": ["impeccable"]
+    },
+    {
+      "title": "Superpowers",
+      "author": "Jesse Vincent",
+      "tagline": "Build with better planning and engineering practices.",
+      "source": "obra/superpowers",
+      "skills": ["brainstorming", "writing-plans", "test-driven-development", "systematic-debugging", "verification-before-completion", "requesting-code-review", "dispatching-parallel-agents"]
+    },
+    {
+      "title": "Emil Kowalski",
+      "author": "Emil Kowalski",
+      "tagline": "Create more intentional motion and interactions.",
+      "source": "emilkowalski/skills",
+      "skills": ["emil-design-eng", "review-animations"]
+    },
+    {
+      "title": "Frontend Design",
+      "author": "Anthropic",
+      "tagline": "Create distinctive, production-ready interfaces.",
+      "skills": ["frontend-design"]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "design-engineers-toolkit",
+      "name": "The Design Engineer's Toolkit",
+      "description": "Direction, critique and craft for interfaces that look designed, not generated.",
+      "items": [
+        { "skill": "frontend-design", "note": "Sets an aesthetic direction before the first line of UI." },
+        { "skill": "impeccable", "note": "Critique, audit and polish an interface that already exists." },
+        { "skill": "emil-design-eng", "note": "Interaction details: press states, origins, timing." },
+        { "skill": "figma-design-to-code", "note": "Turns a Figma frame into code that reuses your components." },
+        { "skill": "vercel-composition-patterns", "note": "Component APIs that stay flexible as the system grows." },
+        { "skill": "web-design-guidelines", "note": "A final checklist pass against Vercel's interface rules." }
+      ]
+    },
+    {
+      "slug": "idea-to-production",
+      "name": "From Idea to Production",
+      "description": "A planning-to-shipping workflow that keeps agents honest at every step.",
+      "items": [
+        { "skill": "grilling", "note": "Stress-test the idea until every decision is made." },
+        { "skill": "brainstorming", "note": "Explore approaches and write a design before code." },
+        { "skill": "writing-plans", "note": "Break the design into small, verifiable tasks." },
+        { "skill": "test-driven-development", "note": "Write the failing test first, every time." },
+        { "skill": "verification-before-completion", "note": "No \"done\" without evidence from a real run." },
+        { "skill": "requesting-code-review", "note": "A second pass before merge." }
+      ]
+    },
+    {
+      "slug": "frontend-essentials",
+      "name": "The Frontend Essentials",
+      "description": "React and web-platform fundamentals, with performance and testing built in.",
+      "items": [
+        { "skill": "vercel-react-best-practices", "note": "Rendering, data fetching and bundle rules from Vercel." },
+        { "skill": "vercel-composition-patterns", "note": "Compound components over boolean props." },
+        { "skill": "web-perf", "note": "Measure Core Web Vitals with real traces, then fix." },
+        { "skill": "webapp-testing", "note": "Drive the running app with Playwright to check it works." },
+        { "skill": "vercel-react-view-transitions", "note": "Native view transitions in React." }
+      ]
+    },
+    {
+      "slug": "native-ios-craft",
+      "name": "Native iOS Craft",
+      "description": "SwiftUI correctness and Apple's interface conventions, for apps that feel at home on iPhone.",
+      "items": [
+        { "skill": "swiftui-expert-skill", "note": "Data flow, performance and modern SwiftUI APIs." },
+        { "skill": "ios-design-guidelines", "note": "HIG rules for touch targets, type and navigation." },
+        { "skill": "expo-native-ui", "note": "The same native feel when shipping with Expo." }
+      ]
+    },
+    {
+      "slug": "security-and-reliability",
+      "name": "Security & Reliability",
+      "description": "Find what breaks, and what gets exploited, before your users do.",
+      "items": [
+        { "skill": "skill-scanner", "note": "Check third-party skills before you install them." },
+        { "skill": "security-threat-model", "note": "Trust boundaries and abuse paths, grounded in your repo." },
+        { "skill": "supply-chain-risk-auditor", "note": "Dependencies worth worrying about." },
+        { "skill": "differential-review", "note": "Security review focused on what a diff changed." },
+        { "skill": "sharp-edges", "note": "APIs and configs that invite misuse." },
+        { "skill": "systematic-debugging", "note": "Root cause before fixes." }
+      ]
+    },
+    {
+      "slug": "motion-and-creative",
+      "name": "Motion & Creative Development",
+      "description": "Purposeful animation and generative visuals, without the gratuitous parts.",
+      "items": [
+        { "skill": "emil-design-eng", "note": "Decide whether it should animate at all, then how." },
+        { "skill": "review-animations", "note": "A strict review of every curve and duration." },
+        { "skill": "vercel-react-view-transitions", "note": "Smooth page and state transitions in React." },
+        { "skill": "algorithmic-art", "note": "Generative art with p5.js and seeded randomness." }
+      ]
+    }
+  ]
+}

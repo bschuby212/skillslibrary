@@ -1,9 +1,11 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import {
+  curationSchema,
   discoveryEntrySchema,
   skillMetaSchema,
   type Category,
+  type Curation,
   type DiscoveryEntry,
   type Skill,
   type SkillMeta,
@@ -16,6 +18,7 @@ import {
  *   skills/<slug>/skill.json   library metadata
  *   discovery/<slug>.json      candidates waiting for review
  *   data/categories.json       category definitions
+ *   data/collections.json      featured skills and curated collections
  */
 
 // QUIVER_DATA_DIR points the app at another copy of the data (used by e2e tests).
@@ -23,6 +26,7 @@ const ROOT = process.env.QUIVER_DATA_DIR ?? process.cwd();
 const SKILLS_DIR = path.join(ROOT, "skills");
 const DISCOVERY_DIR = path.join(ROOT, "discovery");
 const CATEGORIES_FILE = path.join(ROOT, "data", "categories.json");
+const CURATION_FILE = path.join(ROOT, "data", "collections.json");
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -64,6 +68,16 @@ async function exists(file: string): Promise<boolean> {
 
 export async function getCategories(): Promise<Category[]> {
   return readJson<Category[]>(CATEGORIES_FILE);
+}
+
+/** Featured skills and collections. Missing file means no curation, not an error. */
+export async function getCuration(): Promise<Curation> {
+  try {
+    return curationSchema.parse(await readJson<unknown>(CURATION_FILE));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return { featured: [], collections: [] };
+    throw error;
+  }
 }
 
 export async function addCategory(name: string): Promise<Category> {

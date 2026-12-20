@@ -217,3 +217,30 @@ export type Category = {
   description: string;
   keywords: string[];
 };
+
+/* ------------------------------------------------------------- Curation */
+
+export const featuredSchema = z.object({
+  title: z.string().min(1),
+  author: z.string().min(1),
+  tagline: z.string().min(1),
+  /** Repository to filter the library by when the feature spans several skills. */
+  source: z.string().optional(),
+  skills: z.array(z.string()).min(1),
+});
+
+export const collectionSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  name: z.string().min(1),
+  description: z.string().min(1),
+  items: z.array(z.object({ skill: z.string(), note: z.string().default("") })).min(1),
+});
+
+export const curationSchema = z.object({
+  featured: z.array(featuredSchema).default([]),
+  collections: z.array(collectionSchema).default([]),
+});
+
+export type Featured = z.infer<typeof featuredSchema>;
+export type Collection = z.infer<typeof collectionSchema>;
+export type Curation = z.infer<typeof curationSchema>;

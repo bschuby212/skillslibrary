@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Quiver", template: "%s · Quiver" },
-  description: "A curated, evidence-based library of AI agent skills for designers and design engineers.",
+  description: "Better skills. Better outcomes. A curated library of agent skills for designers and developers.",
 };
 
 export const viewport: Viewport = {
@@ -22,20 +22,13 @@ export const viewport: Viewport = {
 // Reads the working tree on every request so local edits show up immediately.
 export const dynamic = "force-dynamic";
 
-const RECENT_DAYS = 30;
-
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const [skills, discovery, categories] = await Promise.all([listSkills(), listDiscovery(), getCategories()]);
-
-  const cutoff = new Date(Date.now() - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10);
   const categoryName = new Map(categories.map((c) => [c.slug, c.name]));
 
   const data: ShellData = {
     total: skills.length,
-    favorites: skills.filter((s) => s.favorite).length,
-    recent: skills.filter((s) => s.addedAt >= cutoff).length,
     discovery: discovery.length,
-    categories: categories.map((c) => ({ slug: c.slug, name: c.name, count: skills.filter((s) => s.category === c.slug).length })),
     palette: skills.map((s) => ({ slug: s.slug, name: s.name, description: s.description, category: categoryName.get(s.category) ?? s.category })),
     writable: isWritable(),
   };
