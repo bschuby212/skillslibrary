@@ -1,0 +1,113 @@
+{
+  "slug": "mcp-builder",
+  "name": "mcp-builder",
+  "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+  "summary": "A four-phase guide to building MCP servers: research and planning, implementation in TypeScript or Python, review, and writing evaluation questions. Current with the v2 TypeScript SDK and includes migration guidance for v1 projects.",
+  "category": "ai-agents",
+  "tags": [
+    "mcp",
+    "api",
+    "evals"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+    "repo": "anthropics/skills",
+    "path": "skills/mcp-builder",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Wrapping an internal API or design tool as an MCP server",
+    "Reviewing an existing MCP server's tool design",
+    "Writing evals to check an MCP server is actually usable by an agent"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill mcp-builder"
+    }
+  ],
+  "dependencies": [
+    "Node.js (TypeScript SDK v2) or Python (FastMCP)",
+    "Reference docs in the skill's reference/ folder (not mirrored here)"
+  ],
+  "examples": [
+    "Build an MCP server that exposes our Figma tokens API",
+    "Review this MCP server's tool names and descriptions"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions plus reference docs; may fetch SDK READMEs from raw.githubusercontent.com when following links.",
+      "Servers you build with it will run code; review them like any service."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-10-28",
+    "skillCommits": 3,
+    "skillContributors": 3,
+    "commit": "c82f95b"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Thorough, recently updated (Oct 2026) and opinionated about tool design and evals, which is where most MCP servers fall short.",
+    "pros": [
+      {
+        "text": "Covers evaluation, not just scaffolding"
+      },
+      {
+        "text": "Up to date with the v2 TypeScript SDK and explains v1 migration"
+      },
+      {
+        "text": "Supports both TypeScript and Python"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Long (252 lines) and leans on reference files outside SKILL.md"
+      },
+      {
+        "text": "Mostly relevant if you build integrations; low value for pure design work"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "writing-plans",
+  "name": "writing-plans",
+  "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+  "summary": "Turns a spec into an implementation plan of right-sized tasks with exact files, steps and verification, written so a fresh agent (or subagent) can execute it without the original context.",
+  "category": "developer-workflows",
+  "tags": [
+    "planning",
+    "subagents"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/writing-plans",
+    "repo": "obra/superpowers",
+    "path": "skills/writing-plans",
+    "ref": "522986d"
+  },
+  "whenToUse": [
+    "After a design is agreed and before touching code on multi-step work",
+    "Preparing work to hand off to subagents"
+  ],
+  "install": [
+    {
+      "label": "Claude Code (whole bundle)",
+      "agent": "claude-code",
+      "command": "/plugin install superpowers@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add obra/superpowers --skill writing-plans"
+    }
+  ],
+  "dependencies": [
+    "None"
+  ],
+  "examples": [
+    "Write an implementation plan for the import flow redesign"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-09",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 688,
+    "repoContributors": 44,
+    "skillFirstCommit": "2025-10-16",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 27,
+    "skillContributors": 4,
+    "commit": "522986d"
+  },
+  "alternatives": [
+    "brainstorming"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Clear, concrete planning format that makes multi-step agent work reviewable. Most valuable alongside its sibling execution skills.",
+    "pros": [
+      {
+        "text": "Plans are specific enough to review before any code is written"
+      },
+      {
+        "text": "Task sizing guidance prevents giant, unverifiable steps"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Adds overhead for small changes"
+      },
+      {
+        "text": "Assumes the Superpowers execution workflow"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

@@ -1,0 +1,56 @@
+import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+let dir: string;
+let store: typeof import("@/lib/store");
+
+beforeAll(async () => {
+  dir = mkdtempSync(path.join(os.tmpdir(), "quiver-store-"));
+  for (const d of ["skills", "discovery", "data"]) cpSync(path.join(process.cwd(), d), path.join(dir, d), { recursive: true });
+  process.env.QUIVER_DATA_DIR = dir;
+  store = await import("@/lib/store");
+});
+
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+describe("store", () => {
+  it("lists every seeded skill with valid metadata", async () => {
+    const skills = await store.listSkills();
+    expect(skills.length).toBeGreaterThan(10);
+    for (const s of skills) expect(s.evaluation.type).not.toBe("community"); // seed data has no community claims
+  });
+
+  it("creates, reads, updates and deletes a skill", async () => {
+    const slug = await store.uniqueSlug("My Test Skill");
+    expect(slug).toBe("my-test-skill");
+    const base = (await store.getSkill("frontend-design"))!;
+    const { content: _c, ...meta } = base;
+    await store.saveSkill({ ...meta, slug, name: "My Test Skill", favorite: true }, "---\nname: t\ndescription: d\n---\n");
+    expect((await store.getSkill(slug))?.favorite).toBe(true);
+    expect(await store.uniqueSlug("My Test Skill")).toBe("my-test-skill-2");
+
+    await store.saveSkill({ ...meta, slug, name: "My Test Skill" }, null);
+    expect((await store.getSkill(slug))?.content).toBeNull();
+
+    await store.deleteSkill(slug);
+    expect(await store.getSkill(slug)).toBeNull();
+  });
+
+  it("refuses path traversal in slugs", async () => {
+    await expect(store.deleteSkill("../data")).rejects.toThrow(/Invalid slug/);
+    expect(await store.getSkill("../../etc")).toBeNull();
+  });
+
+  it("adds categories idempotently", async () => {
+    const a = await store.addCategory("Data Visualization");
+    const b = await store.addCategory("data visualization");
+    expect(a.slug).toBe("data-visualization");
+    expect(b.slug).toBe(a.slug);
+  });
+
+  it("slugifies unicode and punctuation", () => {
+    expect(store.slugify("  Café — Design  Systems! ")).toBe("cafe-design-systems");
+  });
+});

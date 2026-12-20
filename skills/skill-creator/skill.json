@@ -1,0 +1,116 @@
+{
+  "slug": "skill-creator",
+  "name": "skill-creator",
+  "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+  "summary": "The reference workflow for writing and improving skills: capture intent, draft SKILL.md with progressive disclosure, then run with-skill vs. baseline evaluations and iterate on the description so the skill triggers when it should.",
+  "category": "ai-agents",
+  "tags": [
+    "skills",
+    "evals",
+    "prompting"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "repo": "anthropics/skills",
+    "path": "skills/skill-creator",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Turning a repeated workflow into your own skill",
+    "Measuring whether a skill actually improves results over no skill",
+    "Fixing a skill that doesn't trigger reliably"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill skill-creator"
+    }
+  ],
+  "dependencies": [
+    "Python scripts bundled in the skill (scripts/, eval-viewer/) for running and aggregating evals",
+    "An agent that can spawn subagents for parallel runs"
+  ],
+  "examples": [
+    "Help me turn my design QA checklist into a skill",
+    "Benchmark this skill against running without it"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Bundles Python scripts that run evals and package skills; review before running.",
+      "Spawns parallel agent runs, which consumes usage quickly."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-04-20",
+    "skillCommits": 5,
+    "skillContributors": 5,
+    "commit": "c82f95b"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "The most complete public method for building skills with evidence, which is exactly the standard Quiver holds skills to. Heavyweight for small skills.",
+    "pros": [
+      {
+        "text": "Bakes in with-skill vs. baseline comparison instead of trusting the author's intuition"
+      },
+      {
+        "text": "Explains progressive disclosure and description tuning clearly"
+      },
+      {
+        "text": "Maintained by Anthropic alongside the skills format"
+      }
+    ],
+    "cons": [
+      {
+        "text": "485 lines; costly to load and slow to run end to end"
+      },
+      {
+        "text": "Eval tooling depends on bundled Python scripts and subagents"
+      },
+      {
+        "text": "Overkill for a simple personal skill"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

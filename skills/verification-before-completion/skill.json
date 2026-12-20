@@ -1,0 +1,109 @@
+{
+  "slug": "verification-before-completion",
+  "name": "verification-before-completion",
+  "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+  "summary": "Requires the agent to run the verification command and read its output before claiming anything is done, fixed or passing. Evidence before assertions.",
+  "category": "qa",
+  "tags": [
+    "verification",
+    "testing"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
+    "repo": "obra/superpowers",
+    "path": "skills/verification-before-completion",
+    "ref": "522986d"
+  },
+  "whenToUse": [
+    "Every task that ends with 'done', 'fixed' or 'tests pass'",
+    "Before commits and pull requests"
+  ],
+  "install": [
+    {
+      "label": "Claude Code (whole bundle)",
+      "agent": "claude-code",
+      "command": "/plugin install superpowers@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add obra/superpowers --skill verification-before-completion"
+    }
+  ],
+  "dependencies": [
+    "None"
+  ],
+  "examples": [
+    "Finish the import feature and confirm it works"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-09",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 688,
+    "repoContributors": 44,
+    "skillFirstCommit": "2025-10-16",
+    "skillUpdatedAt": "2026-07-23",
+    "skillCommits": 3,
+    "skillContributors": 1,
+    "commit": "522986d"
+  },
+  "alternatives": [
+    "webapp-testing"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Small (120 lines), cheap and aimed at the most damaging agent behavior: claiming success without evidence.",
+    "pros": [
+      {
+        "text": "Cheap to load and broadly applicable"
+      },
+      {
+        "text": "Directly addresses false completion claims"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Relies on the project having meaningful verification commands"
+      },
+      {
+        "text": "Little active development (3 commits, 1 contributor)"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

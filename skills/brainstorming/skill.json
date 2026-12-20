@@ -1,0 +1,117 @@
+{
+  "slug": "brainstorming",
+  "name": "brainstorming",
+  "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+  "summary": "Makes the agent slow down before building: establish what's actually known, look before asking, play the idea back, size the work and write a design before any code. Optionally runs a local visual companion page.",
+  "category": "product-strategy",
+  "tags": [
+    "planning",
+    "discovery"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
+    "repo": "obra/superpowers",
+    "path": "skills/brainstorming",
+    "ref": "522986d"
+  },
+  "whenToUse": [
+    "Before starting a new feature, component or project",
+    "When a request is vague and the agent would otherwise guess"
+  ],
+  "install": [
+    {
+      "label": "Claude Code (whole bundle)",
+      "agent": "claude-code",
+      "command": "/plugin install superpowers@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add obra/superpowers --skill brainstorming"
+    }
+  ],
+  "dependencies": [
+    "Optional visual companion: a local Node server bundled in scripts/"
+  ],
+  "examples": [
+    "I want to add a comparison view to the library",
+    "Let's design a new onboarding flow"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "The optional visual companion starts a local Node server from bundled scripts; read them before enabling."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-09",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 688,
+    "repoContributors": 44,
+    "skillFirstCommit": "2025-10-16",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 88,
+    "skillContributors": 8,
+    "commit": "522986d"
+  },
+  "alternatives": [
+    "doc-coauthoring",
+    "writing-plans"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Most iterated skill in the library (88 commits, 8 contributors). The 'MUST use before any creative work' trigger is aggressive and will fire on small tasks.",
+    "pros": [
+      {
+        "text": "Reduces agents building the wrong thing from vague requests"
+      },
+      {
+        "text": "Heavily iterated by its maintainer"
+      },
+      {
+        "text": "Ends in a written design you can review"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Description says it MUST run before any creative work, so it triggers on trivial tasks"
+      },
+      {
+        "text": "355 lines; adds turns before any output"
+      },
+      {
+        "text": "Designed to run with the rest of the Superpowers bundle"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

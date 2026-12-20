@@ -1,0 +1,106 @@
+{
+  "slug": "systematic-debugging",
+  "name": "systematic-debugging",
+  "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+  "summary": "Four phases for bugs and test failures: root-cause investigation, pattern analysis, hypothesis testing, then implementation. Forbids proposing fixes before the cause is understood.",
+  "category": "developer-workflows",
+  "tags": [
+    "debugging"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+    "repo": "obra/superpowers",
+    "path": "skills/systematic-debugging",
+    "ref": "522986d"
+  },
+  "whenToUse": [
+    "Any bug, failing test or unexpected behavior",
+    "When an agent keeps trying random fixes"
+  ],
+  "install": [
+    {
+      "label": "Claude Code (whole bundle)",
+      "agent": "claude-code",
+      "command": "/plugin install superpowers@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add obra/superpowers --skill systematic-debugging"
+    }
+  ],
+  "dependencies": [
+    "Supporting technique docs and a find-polluter.sh script bundled in the skill folder"
+  ],
+  "examples": [
+    "The library page shows stale data after deleting a skill. Find out why."
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Bundles a small shell script for finding polluting tests; review before running."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-09",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 688,
+    "repoContributors": 44,
+    "skillFirstCommit": "2025-10-16",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 16,
+    "skillContributors": 4,
+    "commit": "522986d"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Targets the most common agent debugging failure (guess-and-patch) with a clear process.",
+    "pros": [
+      {
+        "text": "Stops shotgun fixes by requiring a root cause first"
+      },
+      {
+        "text": "Supporting docs cover condition-based waiting and root-cause tracing"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Process overhead for obvious one-line bugs"
+      },
+      {
+        "text": "Best results alongside other Superpowers skills"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

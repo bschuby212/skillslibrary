@@ -1,0 +1,110 @@
+{
+  "slug": "requesting-code-review",
+  "name": "requesting-code-review",
+  "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+  "summary": "Dispatches a reviewer subagent with a structured prompt after major tasks and before merging, then acts on its findings.",
+  "category": "developer-workflows",
+  "tags": [
+    "code-review",
+    "subagents"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/requesting-code-review",
+    "repo": "obra/superpowers",
+    "path": "skills/requesting-code-review",
+    "ref": "522986d"
+  },
+  "whenToUse": [
+    "After finishing a feature or major task",
+    "Before merging a branch"
+  ],
+  "install": [
+    {
+      "label": "Claude Code (whole bundle)",
+      "agent": "claude-code",
+      "command": "/plugin install superpowers@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add obra/superpowers --skill requesting-code-review"
+    }
+  ],
+  "dependencies": [
+    "An agent that supports subagents",
+    "Bundled code-reviewer.md prompt"
+  ],
+  "examples": [
+    "Get a review of the changes on this branch before I merge"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions plus a reviewer prompt file."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-09",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 688,
+    "repoContributors": 44,
+    "skillFirstCommit": "2025-10-16",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 17,
+    "skillContributors": 2,
+    "commit": "522986d"
+  },
+  "alternatives": [
+    "differential-review"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Useful in agents with subagents; little value elsewhere.",
+    "pros": [
+      {
+        "text": "Fresh-context review catches what the implementing agent misses"
+      },
+      {
+        "text": "Short (69 lines)"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Needs subagent support"
+      },
+      {
+        "text": "Review quality depends entirely on the model"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

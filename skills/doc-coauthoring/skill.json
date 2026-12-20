@@ -1,0 +1,109 @@
+{
+  "slug": "doc-coauthoring",
+  "name": "doc-coauthoring",
+  "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+  "summary": "A three-stage workflow for writing specs, proposals and decision docs with an agent: gather context, refine structure section by section, then test the draft with a fresh subagent acting as a reader.",
+  "category": "product-strategy",
+  "tags": [
+    "docs",
+    "writing",
+    "planning"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+    "repo": "anthropics/skills",
+    "path": "skills/doc-coauthoring",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Writing a PRD, design rationale or technical spec",
+    "Checking whether a doc actually answers the questions readers will have"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill doc-coauthoring"
+    }
+  ],
+  "dependencies": [
+    "None. Subagent reader testing works best in agents that support subagents."
+  ],
+  "examples": [
+    "Help me write a PRD for the new onboarding flow",
+    "Reader-test this design doc"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-04",
+    "skillUpdatedAt": "2025-12-04",
+    "skillCommits": 1,
+    "skillContributors": 1,
+    "commit": "c82f95b"
+  },
+  "alternatives": [
+    "brainstorming"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "The reader-testing step is a genuinely useful idea for design docs. Only one commit since Dec 2025, so it is stable but not actively developed.",
+    "pros": [
+      {
+        "text": "Reader testing with a fresh subagent catches gaps the author can't see"
+      },
+      {
+        "text": "Structured context gathering avoids generic first drafts"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Long, multi-stage process; slow for short docs"
+      },
+      {
+        "text": "Single commit since publication, so no iteration on feedback yet"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

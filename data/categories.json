@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "ux-design",
+    "name": "UX Design",
+    "description": "Research, user flows, accessibility and usability.",
+    "keywords": ["ux", "usability", "accessibility", "a11y", "user research", "user flow", "wcag", "heuristic", "interface guidelines"]
+  },
+  {
+    "slug": "ui-visual-design",
+    "name": "UI & Visual Design",
+    "description": "Typography, layout, color and composition.",
+    "keywords": ["visual", "typography", "color", "palette", "layout", "composition", "aesthetic", "poster", "font"]
+  },
+  {
+    "slug": "web-design",
+    "name": "Web Design",
+    "description": "Responsive design, landing pages and creative websites.",
+    "keywords": ["landing page", "website", "responsive", "marketing site", "hero"]
+  },
+  {
+    "slug": "frontend",
+    "name": "Frontend Development",
+    "description": "React, Next.js, CSS and component architecture.",
+    "keywords": ["react", "next.js", "nextjs", "css", "tailwind", "component", "frontend", "shadcn", "jsx", "tsx"]
+  },
+  {
+    "slug": "backend",
+    "name": "Backend Development",
+    "description": "APIs, databases and authentication.",
+    "keywords": ["api", "database", "sql", "postgres", "auth", "authentication", "backend", "server", "rest", "graphql"]
+  },
+  {
+    "slug": "design-engineering",
+    "name": "Design Engineering",
+    "description": "Design-to-code, Figma integration and prototyping.",
+    "keywords": ["figma", "design to code", "prototype", "prototyping", "handoff", "artifact"]
+  },
+  {
+    "slug": "design-systems",
+    "name": "Design Systems",
+    "description": "Components, tokens and documentation.",
+    "keywords": ["design system", "tokens", "theme", "theming", "component library", "variants", "compound components"]
+  },
+  {
+    "slug": "motion",
+    "name": "Motion & Interaction",
+    "description": "Animation, microinteractions and transitions.",
+    "keywords": ["animation", "motion", "transition", "view transition", "microinteraction", "gesture", "framer"]
+  },
+  {
+    "slug": "security",
+    "name": "Security",
+    "description": "Vulnerability detection, secure coding and dependency auditing.",
+    "keywords": ["security", "vulnerability", "audit", "cve", "supply chain", "dependency", "secure", "threat", "semgrep"]
+  },
+  {
+    "slug": "qa",
+    "name": "Quality Assurance",
+    "description": "Visual QA, functional testing and regression testing.",
+    "keywords": ["test", "testing", "qa", "playwright", "regression", "tdd", "verification", "property-based"]
+  },
+  {
+    "slug": "performance",
+    "name": "Performance",
+    "description": "Core Web Vitals, asset optimization and code efficiency.",
+    "keywords": ["performance", "core web vitals", "bundle", "optimization", "lcp", "waterfall", "caching", "speed"]
+  },
+  {
+    "slug": "ai-agents",
+    "name": "AI & Agents",
+    "description": "Agent orchestration, MCP and context management.",
+    "keywords": ["agent", "mcp", "subagent", "llm", "prompt", "context", "skill", "orchestration", "claude"]
+  },
+  {
+    "slug": "product-strategy",
+    "name": "Product Strategy",
+    "description": "PRDs, discovery, requirements and prioritization.",
+    "keywords": ["prd", "requirements", "spec", "discovery", "brainstorm", "proposal", "prioritization", "strategy", "documentation"]
+  },
+  {
+    "slug": "developer-workflows",
+    "name": "Developer Workflows",
+    "description": "Git, deployment, code review and automation.",
+    "keywords": ["git", "deploy", "deployment", "code review", "ci", "worktree", "debugging", "pull request", "automation"]
+  },
+  {
+    "slug": "creative-development",
+    "name": "Creative Development",
+    "description": "WebGL, Three.js, shaders and interactive experiences.",
+    "keywords": ["webgl", "three.js", "shader", "generative", "p5.js", "canvas", "creative coding", "algorithmic art"]
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "slug": "theme-factory",
+  "name": "theme-factory",
+  "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+  "summary": "Ten preset color and font themes plus a process for generating new ones, applied consistently to slides, docs, reports and HTML pages. Useful for quick, coherent artifact styling rather than product design systems.",
+  "category": "design-systems",
+  "tags": [
+    "theming",
+    "typography",
+    "color"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+    "repo": "anthropics/skills",
+    "path": "skills/theme-factory",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Styling a one-off artifact (deck, report, landing page) with a coherent palette and type pairing",
+    "Generating a quick theme to explore directions before committing to tokens"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill theme-factory"
+    }
+  ],
+  "dependencies": [
+    "Theme definitions in the skill's themes/ folder, which are not mirrored here; install from source to get them"
+  ],
+  "examples": [
+    "Apply a theme to this HTML report",
+    "Create a new theme for a calm, editorial health brand"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Reads bundled theme files; no scripts or network access."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-04-20",
+    "skillCommits": 2,
+    "skillContributors": 2,
+    "commit": "c82f95b"
+  },
+  "alternatives": [
+    "frontend-design"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Good for fast artifact styling, but presets are generic by design and it doesn't produce real design tokens for a product codebase.",
+    "pros": [
+      {
+        "text": "Gives agents concrete palettes and font pairings instead of improvising"
+      },
+      {
+        "text": "Works across artifact types: slides, docs and HTML"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Preset themes trend generic, which works against distinctive design"
+      },
+      {
+        "text": "Not a token system: no semantic roles, scales or dark mode"
+      },
+      {
+        "text": "Depends on bundled theme files and a PDF showcase not included in SKILL.md"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

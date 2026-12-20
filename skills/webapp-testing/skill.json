@@ -1,0 +1,118 @@
+{
+  "slug": "webapp-testing",
+  "name": "webapp-testing",
+  "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+  "summary": "Teaches an agent to test local web apps with Python Playwright: a decision tree for static vs. dynamic apps, a helper that manages dev-server lifecycle, and a reconnaissance-then-action pattern that inspects the rendered DOM before choosing selectors.",
+  "category": "qa",
+  "tags": [
+    "playwright",
+    "testing",
+    "screenshots"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+    "repo": "anthropics/skills",
+    "path": "skills/webapp-testing",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Verifying a UI change actually works in a browser",
+    "Capturing screenshots or console logs from a local app",
+    "Debugging flaky interactions by inspecting the rendered page first"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill webapp-testing"
+    }
+  ],
+  "dependencies": [
+    "Python 3 with Playwright (pip install playwright, then playwright install chromium)",
+    "scripts/with_server.py from the skill folder (not mirrored here)"
+  ],
+  "examples": [
+    "Start the dev server and check that the signup form shows validation errors",
+    "Take screenshots of the settings page at mobile and desktop widths"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Runs a bundled Python helper that starts and stops local servers; read scripts/with_server.py before use.",
+      "Launches a browser against local URLs."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-04-20",
+    "skillCommits": 2,
+    "skillContributors": 2,
+    "commit": "c82f95b"
+  },
+  "alternatives": [
+    "verification-before-completion"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Addresses a real gap (agents claiming UI works without looking) with a sensible pattern. Python-only Playwright is friction in JavaScript projects.",
+    "pros": [
+      {
+        "text": "Reconnaissance-first pattern reduces guessed selectors"
+      },
+      {
+        "text": "Server lifecycle helper handles apps that need a running dev server"
+      },
+      {
+        "text": "Concise and practical (95 lines)"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Python Playwright only; JS projects need a second toolchain"
+      },
+      {
+        "text": "Depends on a bundled script that must be installed from source"
+      },
+      {
+        "text": "No guidance on visual regression or accessibility checks"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "web-artifacts-builder",
+  "name": "web-artifacts-builder",
+  "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+  "summary": "Scaffolds a React + Tailwind + shadcn/ui project, lets the agent build a multi-component prototype, then bundles it into a single HTML file that can be shared as a claude.ai artifact.",
+  "category": "design-engineering",
+  "tags": [
+    "react",
+    "tailwind",
+    "shadcn",
+    "prototyping"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+    "repo": "anthropics/skills",
+    "path": "skills/web-artifacts-builder",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Building an interactive prototype that's too complex for a single-file artifact",
+    "Sharing a clickable React prototype as one HTML file"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill web-artifacts-builder"
+    }
+  ],
+  "dependencies": [
+    "Node 18+",
+    "Bundled init-artifact.sh and bundle-artifact.sh scripts, which install Vite, Parcel and shadcn/ui components"
+  ],
+  "examples": [
+    "Build a clickable prototype of the onboarding flow with routing between steps"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Runs bundled shell scripts that install npm packages and unpack a shadcn components tarball; review them first."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-04-20",
+    "skillCommits": 2,
+    "skillContributors": 2,
+    "commit": "c82f95b"
+  },
+  "alternatives": [
+    "frontend-design"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Useful for rich prototypes in claude.ai, but the shell-script scaffolding and claude.ai-specific output make it a poor fit for real project codebases.",
+    "pros": [
+      {
+        "text": "Gets a full React/Tailwind/shadcn setup without manual config"
+      },
+      {
+        "text": "Single-file output is easy to share"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Tied to claude.ai artifacts as the delivery format"
+      },
+      {
+        "text": "Shell scripts install many dependencies; heavier than it looks"
+      },
+      {
+        "text": "Explicitly warns against generic 'AI slop' styling but doesn't provide a design method"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

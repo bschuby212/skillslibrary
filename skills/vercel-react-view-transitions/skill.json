@@ -1,0 +1,112 @@
+{
+  "slug": "vercel-react-view-transitions",
+  "name": "vercel-react-view-transitions",
+  "description": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+  "summary": "Implements native-feeling animation with React's View Transition API: enter/exit, shared elements, list reorder, directional navigation and Next.js integration, with reduced-motion handling and ready-made CSS recipes.",
+  "category": "motion",
+  "tags": [
+    "animation",
+    "view-transitions",
+    "react",
+    "next.js"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Vercel",
+    "url": "https://github.com/vercel-labs"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-view-transitions",
+    "ref": "18e8440"
+  },
+  "whenToUse": [
+    "Adding page or route transitions in React or Next.js",
+    "Shared-element transitions from list to detail",
+    "Animating UI states without adding an animation library"
+  ],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions"
+    }
+  ],
+  "dependencies": [
+    "A React version with the ViewTransition API, plus Next.js for the routing integrations",
+    "Reference files in the skill's references/ folder (at the source)"
+  ],
+  "examples": [
+    "Animate the transition from the skills grid to a skill detail page",
+    "Add forward and back slide transitions between steps"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Guidance only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-12-08",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 285,
+    "repoContributors": 35,
+    "skillFirstCommit": "2026-03-29",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 75,
+    "skillContributors": 3,
+    "commit": "18e8440"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Very actively developed (75 commits since March 2026) and thorough, but tied to a React API whose availability depends on your React version.",
+    "pros": [
+      {
+        "text": "Native API, no animation library dependency"
+      },
+      {
+        "text": "Covers reduced motion"
+      },
+      {
+        "text": "Detailed placement rules and recipes for common patterns"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Depends on React's ViewTransition API availability in your version"
+      },
+      {
+        "text": "High churn: 75 commits in nine months means guidance may shift"
+      },
+      {
+        "text": "332 lines; heavy context"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

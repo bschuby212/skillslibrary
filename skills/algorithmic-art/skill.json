@@ -1,0 +1,111 @@
+{
+  "slug": "algorithmic-art",
+  "name": "algorithmic-art",
+  "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+  "summary": "Has the agent write an 'algorithmic philosophy' first, then implement it in p5.js with seeded randomness and an interactive parameter panel, so outputs are reproducible and explorable rather than one-off.",
+  "category": "creative-development",
+  "tags": [
+    "generative-art",
+    "p5.js",
+    "canvas"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+    "repo": "anthropics/skills",
+    "path": "skills/algorithmic-art",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Generative visuals for a brand, hero section or campaign",
+    "Exploring parameter spaces for flow fields, particles and noise",
+    "Learning creative-coding patterns with reproducible seeds"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill algorithmic-art"
+    }
+  ],
+  "dependencies": [
+    "p5.js (loaded in the generated HTML)",
+    "Template files in the skill's templates/ folder (not mirrored here)"
+  ],
+  "examples": [
+    "Create a generative flow-field piece in our brand colors with sliders for density and speed"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Generates self-contained HTML/JS; may load p5.js from a CDN."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-04-20",
+    "skillCommits": 2,
+    "skillContributors": 2,
+    "commit": "c82f95b"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Strong structure for creative coding (seeded, parameterized, interactive), but niche and long.",
+    "pros": [
+      {
+        "text": "Seeded randomness makes results reproducible"
+      },
+      {
+        "text": "Interactive parameters turn one output into an explorable system"
+      },
+      {
+        "text": "Explicitly guards against copying existing artists"
+      }
+    ],
+    "cons": [
+      {
+        "text": "404 lines of instructions for a narrow use case"
+      },
+      {
+        "text": "p5.js only; no WebGL/Three.js or shader guidance"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

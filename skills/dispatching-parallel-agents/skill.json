@@ -1,0 +1,107 @@
+{
+  "slug": "dispatching-parallel-agents",
+  "name": "dispatching-parallel-agents",
+  "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+  "summary": "Identifies independent problems and dispatches one focused agent per domain in parallel, with a prompt structure for each and a review-and-integrate step.",
+  "category": "ai-agents",
+  "tags": [
+    "subagents",
+    "orchestration"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli"
+  ],
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents",
+    "repo": "obra/superpowers",
+    "path": "skills/dispatching-parallel-agents",
+    "ref": "522986d"
+  },
+  "whenToUse": [
+    "Two or more independent failures or tasks with no shared state",
+    "Speeding up research across separate areas"
+  ],
+  "install": [
+    {
+      "label": "Claude Code (whole bundle)",
+      "agent": "claude-code",
+      "command": "/plugin install superpowers@claude-plugins-official"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add obra/superpowers --skill dispatching-parallel-agents"
+    }
+  ],
+  "dependencies": [
+    "An agent that supports parallel subagents"
+  ],
+  "examples": [
+    "These four test files fail for unrelated reasons. Fix them in parallel."
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only. Parallel agents multiply usage."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-09",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 688,
+    "repoContributors": 44,
+    "skillFirstCommit": "2025-10-16",
+    "skillUpdatedAt": "2026-07-23",
+    "skillCommits": 6,
+    "skillContributors": 1,
+    "commit": "522986d"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Clear guidance on when parallelism helps and when it doesn't, but only applies in agents with parallel subagents.",
+    "pros": [
+      {
+        "text": "Explicit 'when not to use' section prevents misuse"
+      },
+      {
+        "text": "Good agent prompt template"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Requires parallel subagent support"
+      },
+      {
+        "text": "Uses significantly more tokens"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "frontend-design",
+  "name": "frontend-design",
+  "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+  "summary": "Pushes an agent away from templated, default-looking UI by making it commit to a specific aesthetic direction grounded in the subject matter, then critique its own output against the brief. It is guidance, not tooling: no scripts, no dependencies.",
+  "category": "ui-visual-design",
+  "tags": [
+    "typography",
+    "aesthetic",
+    "layout",
+    "design-review"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai"
+  ],
+  "author": {
+    "name": "Anthropic",
+    "url": "https://github.com/anthropics"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design",
+    "ref": "c82f95b"
+  },
+  "whenToUse": [
+    "Starting a new page, landing page or app screen where the visual direction isn't decided yet",
+    "Restyling UI that reads as generic AI output",
+    "Pairing with a design-system skill when you want the agent to make opinionated type and color choices"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add anthropics/skills --skill frontend-design"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions."
+  ],
+  "examples": [
+    "Design a landing page for a small-batch coffee roaster, avoid the usual SaaS look",
+    "This dashboard looks templated. Give it a distinct visual identity"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only: no scripts, network access or file operations beyond writing UI code."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-10-15",
+    "repoUpdatedAt": "2026-12-04",
+    "repoCommits": 66,
+    "repoContributors": 17,
+    "skillFirstCommit": "2025-12-01",
+    "skillUpdatedAt": "2026-09-03",
+    "skillCommits": 4,
+    "skillContributors": 3,
+    "commit": "c82f95b"
+  },
+  "alternatives": [
+    "web-design-guidelines",
+    "theme-factory"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Short, well-structured guidance that targets a real failure mode (generic UI). Value depends on the model following taste-level instructions, which can't be confirmed without side-by-side tests.",
+    "pros": [
+      {
+        "text": "Directly targets the generic, templated look that AI-built UI tends to have"
+      },
+      {
+        "text": "Includes a plan \u2192 build \u2192 critique loop instead of one-shot generation"
+      },
+      {
+        "text": "No dependencies and only 71 lines, so it costs little context"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Taste guidance is hard to verify; results depend heavily on the model"
+      },
+      {
+        "text": "Encourages aesthetic risk, which can clash with an existing design system"
+      },
+      {
+        "text": "No concrete tokens, scales or accessibility checks"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

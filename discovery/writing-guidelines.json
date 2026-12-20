@@ -1,0 +1,78 @@
+{
+  "slug": "writing-guidelines",
+  "name": "writing-guidelines",
+  "description": "Review docs/prose for Writing Guidelines compliance. Use when asked to review my docs, check writing style, audit prose, review docs voice and tone, or check this page against the writing handbook.",
+  "summary": "Reviews docs and prose against Vercel's writing handbook, 80+ rules.",
+  "category": "product-strategy",
+  "tags": [
+    "writing",
+    "docs"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Vercel",
+    "url": "https://github.com/vercel-labs"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/writing-guidelines",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/writing-guidelines",
+    "ref": "18e8440"
+  },
+  "whenToUse": [],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add vercel-labs/agent-skills --skill writing-guidelines"
+    }
+  ],
+  "dependencies": [],
+  "examples": [],
+  "license": {
+    "spdx": "UNKNOWN",
+    "contentIncluded": false,
+    "note": "The repository declares no license, so the skill's content is not mirrored here. Read it at the source."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Read-only review."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-12-08",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 285,
+    "repoContributors": 35,
+    "skillFirstCommit": "2026-05-25",
+    "skillUpdatedAt": "2026-05-25",
+    "skillCommits": 1,
+    "skillContributors": 1,
+    "commit": "18e8440"
+  },
+  "alternatives": [],
+  "flags": [
+    "unlicensed"
+  ],
+  "addedAt": "2026-12-20",
+  "evaluation": {
+    "type": "none",
+    "rationale": "",
+    "pros": [],
+    "cons": [],
+    "community": [],
+    "history": []
+  },
+  "rationale": "UI copy and documentation quality matter to design work. Reviews prose against Vercel's handbook (voice, structure, typography). Upstream declares no license.",
+  "discoveredAt": "2026-12-20",
+  "discoveredVia": "Review of vercel-labs/agent-skills",
+  "content": null
+}

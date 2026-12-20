@@ -1,0 +1,109 @@
+{
+  "slug": "vercel-react-best-practices",
+  "name": "vercel-react-best-practices",
+  "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+  "summary": "Vercel Engineering's React and Next.js performance rules (40+ across 8 categories) prioritized by impact, from eliminating request waterfalls and bundle bloat down to micro-optimizations.",
+  "category": "performance",
+  "tags": [
+    "react",
+    "next.js",
+    "bundle-size"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Vercel",
+    "url": "https://github.com/vercel-labs"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-best-practices",
+    "ref": "18e8440"
+  },
+  "whenToUse": [
+    "Writing or reviewing React and Next.js components",
+    "Investigating slow pages, waterfalls or large bundles",
+    "Setting performance conventions for a new project"
+  ],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices"
+    }
+  ],
+  "dependencies": [
+    "Rule files in the skill's rules/ folder (at the source)"
+  ],
+  "examples": [
+    "Review this page for data-fetching waterfalls",
+    "Why is my client bundle so large?"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Guidance only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-12-08",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 285,
+    "repoContributors": 35,
+    "skillFirstCommit": "2026-01-13",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 59,
+    "skillContributors": 14,
+    "commit": "18e8440"
+  },
+  "alternatives": [
+    "vercel-composition-patterns"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Most actively maintained skill in the library (59 commits, 14 contributors to this folder) with rules ordered by impact.",
+    "pros": [
+      {
+        "text": "Prioritized by impact, so agents fix waterfalls before micro-optimizing"
+      },
+      {
+        "text": "Very active maintenance with many contributors"
+      },
+      {
+        "text": "MIT licensed"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Large rule set; full compiled document is heavy to load"
+      },
+      {
+        "text": "Next.js-centric; some rules don't apply to other React setups"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

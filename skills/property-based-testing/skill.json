@@ -1,0 +1,109 @@
+{
+  "slug": "property-based-testing",
+  "name": "property-based-testing",
+  "description": "Writes, reviews, and debugs property-based tests \u2014 Hypothesis, fast-check, proptest, jqwik, rapid, and Echidna or Medusa for Solidity invariants. Use whenever tests should cover a whole input domain instead of a hand-picked list of examples: encode/decode and serialize/deserialize pairs, parsers, canonicalizers and normalizers, validators, numeric and Decimal types, comparators and sort order, data structures, and smart-contract state invariants. Also use when adding cases to an existing @given, fast-check, or proptest suite, when judging whether existing property tests assert anything real, and when a generator has shrunk a counterexample and you need to tell a wrong property from a genuine bug. Not for coverage-guided binary fuzzing (libFuzzer, AFL), mutation-testing campaigns, static analysis, benchmarking, or end-to-end UI tests.",
+  "summary": "Writes, reviews and debugs property-based tests with Hypothesis, fast-check, proptest and others, including a property catalog and the two ways a property test can silently assert nothing.",
+  "category": "qa",
+  "tags": [
+    "testing",
+    "property-based"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "author": {
+    "name": "Trail of Bits",
+    "url": "https://github.com/trailofbits"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/trailofbits/skills/tree/main/plugins/property-based-testing/skills/property-based-testing",
+    "repo": "trailofbits/skills",
+    "path": "plugins/property-based-testing/skills/property-based-testing",
+    "ref": "c8b8821"
+  },
+  "whenToUse": [
+    "Testing parsers, serializers, validators and formatters",
+    "Checking whether existing property tests assert anything real"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add trailofbits/skills\n/plugin install property-based-testing@trailofbits"
+    },
+    {
+      "label": "Codex",
+      "agent": "codex",
+      "command": "codex plugin marketplace add trailofbits/skills\ncodex plugin add property-based-testing@trailofbits"
+    }
+  ],
+  "dependencies": [
+    "A property-testing library for your language (e.g. fast-check for TypeScript)"
+  ],
+  "examples": [
+    "Add property tests for the slugify and duplicate-detection functions"
+  ],
+  "license": {
+    "spdx": "CC-BY-SA-4.0",
+    "contentIncluded": true,
+    "note": "Mirrored unchanged with attribution. Share-alike: derivatives must use CC BY-SA 4.0."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions plus references."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-14",
+    "repoUpdatedAt": "2026-12-10",
+    "repoCommits": 238,
+    "repoContributors": 65,
+    "skillFirstCommit": "2026-01-14",
+    "skillUpdatedAt": "2026-09-16",
+    "skillCommits": 5,
+    "skillContributors": 5,
+    "commit": "c8b8821"
+  },
+  "alternatives": [
+    "test-driven-development"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Compact and expert, but property tests suit pure logic far more than UI.",
+    "pros": [
+      {
+        "text": "Short (68 lines) with a useful property catalog"
+      },
+      {
+        "text": "Explains failure modes where tests pass but assert nothing"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Limited applicability to visual and interaction work"
+      },
+      {
+        "text": "Requires adding a new test library"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

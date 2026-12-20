@@ -1,0 +1,113 @@
+{
+  "slug": "sharp-edges",
+  "name": "sharp-edges",
+  "description": "Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing API designs, configuration schemas, cryptographic library ergonomics, or evaluating whether code follows 'secure by default' and 'pit of success' principles. Triggers: footgun, misuse-resistant, secure defaults, API usability, dangerous configuration.",
+  "summary": "Finds footgun designs: error-prone APIs, dangerous defaults, configuration cliffs, silent failures and stringly-typed security. Read-only by design.",
+  "category": "security",
+  "tags": [
+    "security",
+    "api",
+    "design-review"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "author": {
+    "name": "Trail of Bits",
+    "url": "https://github.com/trailofbits"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/trailofbits/skills/tree/main/plugins/sharp-edges/skills/sharp-edges",
+    "repo": "trailofbits/skills",
+    "path": "plugins/sharp-edges/skills/sharp-edges",
+    "ref": "c8b8821"
+  },
+  "whenToUse": [
+    "Designing a public API, config schema or SDK",
+    "Reviewing whether code is secure by default"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add trailofbits/skills\n/plugin install sharp-edges@trailofbits"
+    },
+    {
+      "label": "Codex",
+      "agent": "codex",
+      "command": "codex plugin marketplace add trailofbits/skills\ncodex plugin add sharp-edges@trailofbits"
+    }
+  ],
+  "dependencies": [
+    "allowed-tools: Read Grep Glob"
+  ],
+  "examples": [
+    "Review our config schema for dangerous defaults"
+  ],
+  "license": {
+    "spdx": "CC-BY-SA-4.0",
+    "contentIncluded": true,
+    "note": "Mirrored unchanged with attribution. Share-alike: derivatives must use CC BY-SA 4.0."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Read-only tool permissions (Read, Grep, Glob)."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-14",
+    "repoUpdatedAt": "2026-12-10",
+    "repoCommits": 238,
+    "repoContributors": 65,
+    "skillFirstCommit": "2026-01-14",
+    "skillUpdatedAt": "2026-09-16",
+    "skillCommits": 5,
+    "skillContributors": 4,
+    "commit": "c8b8821"
+  },
+  "alternatives": [
+    "differential-review"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "Excellent framing that overlaps with good API design, but most valuable for people designing libraries and configs.",
+    "pros": [
+      {
+        "text": "Read-only permissions; low risk to run"
+      },
+      {
+        "text": "Concrete categories with examples"
+      },
+      {
+        "text": "Applies 'pit of success' thinking that also improves developer UX"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Niche for product UI work"
+      },
+      {
+        "text": "Long (293 lines)"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

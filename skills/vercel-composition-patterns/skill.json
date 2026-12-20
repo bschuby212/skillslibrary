@@ -1,0 +1,109 @@
+{
+  "slug": "vercel-composition-patterns",
+  "name": "vercel-composition-patterns",
+  "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+  "summary": "React composition patterns for component APIs that scale: compound components, lifted state and internal composition instead of piling on boolean props. Includes React 19 API changes.",
+  "category": "frontend",
+  "tags": [
+    "react",
+    "components",
+    "refactoring"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Vercel",
+    "url": "https://github.com/vercel-labs"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/composition-patterns",
+    "ref": "18e8440"
+  },
+  "whenToUse": [
+    "Designing a component library API",
+    "Refactoring components with too many boolean props",
+    "Reviewing component architecture in a design system"
+  ],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns"
+    }
+  ],
+  "dependencies": [
+    "Rule files in the skill's rules/ folder (at the source)"
+  ],
+  "examples": [
+    "Refactor this Button with 9 boolean props",
+    "Design the API for a composable Select component"
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Guidance only."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2025-12-08",
+    "repoUpdatedAt": "2026-12-11",
+    "repoCommits": 285,
+    "repoContributors": 35,
+    "skillFirstCommit": "2026-01-25",
+    "skillUpdatedAt": "2026-12-11",
+    "skillCommits": 12,
+    "skillContributors": 2,
+    "commit": "18e8440"
+  },
+  "alternatives": [
+    "vercel-react-best-practices"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Directly useful for design-system component APIs, which is a core design-engineering task. Smaller contributor base (2) than the performance rules.",
+    "pros": [
+      {
+        "text": "Targets a common design-system smell (boolean prop explosion)"
+      },
+      {
+        "text": "Covers React 19 changes"
+      },
+      {
+        "text": "MIT licensed"
+      }
+    ],
+    "cons": [
+      {
+        "text": "React-only"
+      },
+      {
+        "text": "Only two contributors to this skill folder"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

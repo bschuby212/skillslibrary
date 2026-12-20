@@ -1,0 +1,119 @@
+{
+  "slug": "supply-chain-risk-auditor",
+  "name": "supply-chain-risk-auditor",
+  "description": "Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher concentration, and install-time script execution. Use when asked to audit dependencies, assess supply-chain or third-party package risk, or review a dependency tree before an engagement.",
+  "summary": "Audits npm, PyPI and Go dependencies for version-matched advisories, abandoned or archived upstreams, publisher concentration and install-time scripts. Scripts do the measuring so the agent doesn't guess, and it never installs or executes the dependencies it audits.",
+  "category": "security",
+  "tags": [
+    "security",
+    "dependencies",
+    "audit"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "author": {
+    "name": "Trail of Bits",
+    "url": "https://github.com/trailofbits"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/trailofbits/skills/tree/main/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+    "repo": "trailofbits/skills",
+    "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+    "ref": "c8b8821"
+  },
+  "whenToUse": [
+    "Before adopting a new dependency-heavy template or starter",
+    "Periodic dependency risk review of an app",
+    "Checking packages that run install scripts"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add trailofbits/skills\n/plugin install supply-chain-risk-auditor@trailofbits"
+    },
+    {
+      "label": "Codex",
+      "agent": "codex",
+      "command": "codex plugin marketplace add trailofbits/skills\ncodex plugin add supply-chain-risk-auditor@trailofbits"
+    }
+  ],
+  "dependencies": [
+    "Python with uv (scripts/pyproject.toml, uv.lock)",
+    "GitHub CLI (gh), authenticated for higher rate limits",
+    "allowed-tools: Read Write Bash Glob Grep"
+  ],
+  "examples": [
+    "Audit this project's dependencies for supply-chain risk"
+  ],
+  "license": {
+    "spdx": "CC-BY-SA-4.0",
+    "contentIncluded": true,
+    "note": "Mirrored unchanged with attribution. Share-alike: derivatives must use CC BY-SA 4.0."
+  },
+  "security": {
+    "risk": "medium",
+    "notes": [
+      "Runs bundled Python collectors that call advisory and registry APIs.",
+      "Requests Bash and Write tool access.",
+      "Explicitly avoids installing or executing audited packages."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-14",
+    "repoUpdatedAt": "2026-12-10",
+    "repoCommits": 238,
+    "repoContributors": 65,
+    "skillFirstCommit": "2026-02-26",
+    "skillUpdatedAt": "2026-09-16",
+    "skillCommits": 7,
+    "skillContributors": 7,
+    "commit": "c8b8821"
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Rigorous design from a respected security firm: deterministic scripts measure and the model interprets. Setup (uv, gh) is heavier than a typical skill.",
+    "pros": [
+      {
+        "text": "Scripts produce the measurements, reducing hallucinated findings"
+      },
+      {
+        "text": "Never installs or executes audited packages"
+      },
+      {
+        "text": "Bundled tests for its own scripts"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Needs Python/uv and gh; more setup than instruction-only skills"
+      },
+      {
+        "text": "Covers npm, PyPI and Go only"
+      },
+      {
+        "text": "CC BY-SA 4.0 share-alike terms apply to derivatives"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}

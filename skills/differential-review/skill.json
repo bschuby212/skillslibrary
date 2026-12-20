@@ -1,0 +1,115 @@
+{
+  "slug": "differential-review",
+  "name": "differential-review",
+  "description": "Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for context, calculates blast radius by counting callers, checks test coverage of modified code, and generates a markdown report. Use when reviewing a PR, commit, or diff for security vulnerabilities, checking whether a change re-introduces a previously fixed bug, asking what else a change could break, or finding which modified code has no test covering it.",
+  "summary": "Security-focused review of a PR, commit or diff that scales depth to codebase size, uses git blame for context, counts callers to estimate blast radius, checks test coverage of modified code and writes a markdown report.",
+  "category": "security",
+  "tags": [
+    "security",
+    "code-review",
+    "git"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
+  "author": {
+    "name": "Trail of Bits",
+    "url": "https://github.com/trailofbits"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/trailofbits/skills/tree/main/plugins/differential-review/skills/differential-review",
+    "repo": "trailofbits/skills",
+    "path": "plugins/differential-review/skills/differential-review",
+    "ref": "c8b8821"
+  },
+  "whenToUse": [
+    "Reviewing a pull request that touches auth, payments or data handling",
+    "Checking whether a change reintroduces a previously fixed bug"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add trailofbits/skills\n/plugin install differential-review@trailofbits"
+    },
+    {
+      "label": "Codex",
+      "agent": "codex",
+      "command": "codex plugin marketplace add trailofbits/skills\ncodex plugin add differential-review@trailofbits"
+    }
+  ],
+  "dependencies": [
+    "git history available locally",
+    "allowed-tools: Read Write Grep Glob Bash"
+  ],
+  "examples": [
+    "Do a security review of the changes in this branch"
+  ],
+  "license": {
+    "spdx": "CC-BY-SA-4.0",
+    "contentIncluded": true,
+    "note": "Mirrored unchanged with attribution. Share-alike: derivatives must use CC BY-SA 4.0."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Reads code and git history and writes a report file; requests Bash access."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-01-14",
+    "repoUpdatedAt": "2026-12-10",
+    "repoCommits": 238,
+    "repoContributors": 65,
+    "skillFirstCommit": "2026-01-14",
+    "skillUpdatedAt": "2026-09-16",
+    "skillCommits": 6,
+    "skillContributors": 5,
+    "commit": "c8b8821"
+  },
+  "alternatives": [
+    "requesting-code-review",
+    "sharp-edges"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "verifiedAt": "2026-12-20",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Evidence-based method (blame, blast radius, coverage) with an explicit rationalization table. Security depth exceeds what most design-engineering PRs need.",
+    "pros": [
+      {
+        "text": "Quantifies blast radius instead of eyeballing it"
+      },
+      {
+        "text": "Adapts effort to codebase size"
+      },
+      {
+        "text": "Always produces a written report"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Heavy process for small UI changes"
+      },
+      {
+        "text": "Report quality still depends on model judgment"
+      }
+    ],
+    "community": [],
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-20"
+    },
+    "evaluatedAt": "2026-12-20",
+    "history": []
+  }
+}
