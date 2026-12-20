@@ -41,7 +41,7 @@ export default async function DiscoverPage() {
         <>
           <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-y border-border py-5">
             <Stat label="Candidates" value={entries.length} />
-            <Stat label="Fill a gap" value={gap.length} />
+            <Stat label="Fills a gap" value={gap.length} />
             <Stat label="Flagged" value={concerns} hint="Security review or no license" />
           </dl>
 

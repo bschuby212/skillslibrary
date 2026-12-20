@@ -1,0 +1,82 @@
+{
+  "slug": "research-synthesis",
+  "name": "research-synthesis",
+  "description": "Turn raw interview notes and feedback into themes, insights, and opportunity statements. Use when you have a pile of research and need to know what it says before deciding anything.",
+  "summary": "Codes raw research into traced themes, insights and opportunities.",
+  "category": "ux-design",
+  "tags": [
+    "research",
+    "synthesis",
+    "discovery"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "claude-ai",
+    "codex",
+    "cursor"
+  ],
+  "author": {
+    "name": "Dean Peters",
+    "url": "https://github.com/deanpeters"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/deanpeters/Product-Manager-Skills/tree/main/skills/research-synthesis",
+    "repo": "deanpeters/Product-Manager-Skills",
+    "path": "skills/research-synthesis",
+    "ref": "222e27f"
+  },
+  "whenToUse": [],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add deanpeters/Product-Manager-Skills\n/plugin install product-manager-skills@pm-skills"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills add deanpeters/Product-Manager-Skills --skill research-synthesis"
+    }
+  ],
+  "dependencies": [],
+  "examples": [],
+  "license": {
+    "spdx": "CC-BY-NC-SA-4.0",
+    "contentIncluded": false,
+    "note": "Licensed CC BY-NC-SA 4.0 (non-commercial, attribution, share-alike), so the content isn't mirrored here. Read it at the source."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions, a template and examples only; no scripts or network calls."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-20",
+    "repoCreatedAt": "2026-02-04",
+    "repoUpdatedAt": "2026-12-10",
+    "repoCommits": 179,
+    "repoContributors": 6,
+    "commit": "222e27f",
+    "skillFirstCommit": "2026-11-13",
+    "skillUpdatedAt": "2026-11-13",
+    "skillCommits": 1,
+    "skillContributors": 1
+  },
+  "alternatives": [],
+  "flags": [],
+  "addedAt": "2026-12-20",
+  "evaluation": {
+    "type": "none",
+    "rationale": "",
+    "pros": [],
+    "cons": [],
+    "community": [],
+    "history": []
+  },
+  "rationale": "UX research synthesis is a gap in the library. Traces every insight back to the notes behind it and lists what the research doesn't show, which suits evidence-first work. New (one commit, November 2026), so it needs testing on real notes.",
+  "discoveredAt": "2026-12-20",
+  "discoveredVia": "Research pass of deanpeters/Product-Manager-Skills"
+}

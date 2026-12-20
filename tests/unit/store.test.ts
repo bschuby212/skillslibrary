@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -20,6 +20,24 @@ describe("store", () => {
     const skills = await store.listSkills();
     expect(skills.length).toBeGreaterThan(10);
     for (const s of skills) expect(s.evaluation.type).not.toBe("community"); // seed data has no community claims
+  });
+
+  it("skips a broken skill in lists but explains it on its own page", async () => {
+    const before = (await store.listSkills()).length;
+    mkdirSync(path.join(dir, "skills", "broken-skill"), { recursive: true });
+    writeFileSync(path.join(dir, "skills", "broken-skill", "skill.json"), '{ "slug": "broken-skill", oops');
+    mkdirSync(path.join(dir, "skills", "invalid-skill"), { recursive: true });
+    writeFileSync(path.join(dir, "skills", "invalid-skill", "skill.json"), JSON.stringify({ slug: "invalid-skill" }));
+    try {
+      expect((await store.listSkills()).length).toBe(before);
+      await expect(store.getSkill("broken-skill")).rejects.toThrow(/isn't valid JSON/);
+      await expect(store.getSkill("invalid-skill")).rejects.toBeInstanceOf(store.SkillFileError);
+      // The slug stays taken, so nothing can overwrite the broken file.
+      expect(await store.uniqueSlug("broken skill")).toBe("broken-skill-2");
+    } finally {
+      rmSync(path.join(dir, "skills", "broken-skill"), { recursive: true, force: true });
+      rmSync(path.join(dir, "skills", "invalid-skill"), { recursive: true, force: true });
+    }
   });
 
   it("creates, reads, updates and deletes a skill", async () => {

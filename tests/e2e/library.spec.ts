@@ -1,4 +1,13 @@
+import { readdirSync, readFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+
+// The same throwaway data copy the server reads (see playwright.config.ts).
+const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
+type Skill = { name: string; addedAt: string; repo?: { skillUpdatedAt?: string }; evaluation: { type: string; recommendation?: string; evaluatedAt?: string; testing?: { executed?: boolean }; ratings: Record<string, { level?: string } | undefined> } };
+const loadSkills = (): Skill[] =>
+  readdirSync(path.join(DATA_DIR, "skills")).map((slug) => JSON.parse(readFileSync(path.join(DATA_DIR, "skills", slug, "skill.json"), "utf8")) as Skill);
 
 const rows = (page: Page) => page.getByRole("list", { name: "Skills" }).locator(":scope > li");
 const sortSelect = (page: Page) => page.getByLabel("Sort", { exact: true }).filter({ visible: true });
@@ -48,6 +57,28 @@ test.describe("library", () => {
     await expect(rows(page)).toHaveCount(5);
   });
 
+  test("hidden categories are reachable with arrows, and a linked category is scrolled into view", async ({ page }) => {
+    await page.goto("/skills");
+    const nav = page.getByRole("navigation", { name: "Categories" });
+    const last = nav.getByRole("button").last();
+    const arrow = (side: "left" | "right") => nav.locator(`div:has(> button[aria-hidden="true"]).${side}-0 button`);
+    await expect(last).not.toBeInViewport();
+    await expect(arrow("left")).toHaveCount(0);
+    for (let i = 0; i < 6 && (await arrow("right").count()); i++) {
+      await arrow("right").click();
+      await page.waitForTimeout(450);
+    }
+    await expect(last).toBeInViewport();
+    await expect(arrow("right")).toHaveCount(0);
+    await expect(arrow("left")).toHaveCount(1);
+
+    // Select the last category, reload from its URL: the tab starts out visible.
+    await last.click();
+    await expect(page).toHaveURL(/category=/);
+    await page.reload();
+    await expect(nav.locator('[aria-current="true"]')).toBeInViewport();
+  });
+
   test("filters show counts, disable dead ends and narrow results", async ({ page }) => {
     await page.goto("/skills");
     await page.getByRole("button", { name: "Filters" }).click();
@@ -78,6 +109,34 @@ test.describe("library", () => {
     await page.getByRole("radio", { name: "Compact view" }).click();
     await expect(page).toHaveURL(/view=compact/);
     await expect(page.getByRole("radio", { name: "Compact view" })).toHaveAttribute("aria-checked", "true");
+  });
+
+  test("every sort order puts skills in the documented order", async ({ page }) => {
+    // An independent statement of each order, checked against the rendered first page.
+    const VERDICT = ["highly-recommended", "recommended", "situational", "experimental", "not-recommended"];
+    const EVIDENCE = ["combined", "tested", "community", "analysis", "none"];
+    const rank = (s: Skill) => (s.evaluation.recommendation ? VERDICT.indexOf(s.evaluation.recommendation) : 5);
+    const strong = (s: Skill) => Object.values(s.evaluation.ratings).filter((r) => r?.level === "strong").length;
+    const byName = (a: Skill, b: Skill) => a.name.localeCompare(b.name);
+    const orders: Record<string, (a: Skill, b: Skill) => number> = {
+      recommended: (a, b) => rank(a) - rank(b) || EVIDENCE.indexOf(a.evaluation.type) - EVIDENCE.indexOf(b.evaluation.type) || strong(b) - strong(a) || byName(a, b),
+      evaluated: (a, b) =>
+        (b.evaluation.evaluatedAt ?? "").localeCompare(a.evaluation.evaluatedAt ?? "") || Number(Boolean(b.evaluation.testing?.executed)) - Number(Boolean(a.evaluation.testing?.executed)) || byName(a, b),
+      recent: (a, b) => b.addedAt.localeCompare(a.addedAt) || byName(a, b),
+      updated: (a, b) => (b.repo?.skillUpdatedAt ?? b.addedAt).localeCompare(a.repo?.skillUpdatedAt ?? a.addedAt) || byName(a, b),
+      name: byName,
+    };
+    await page.goto("/skills");
+    await expect(sortSelect(page)).toHaveValue("recommended");
+    for (const [sort, compare] of Object.entries(orders)) {
+      const expected = loadSkills().sort(compare).slice(0, 12).map((s) => s.name);
+      await sortSelect(page).selectOption(sort);
+      if (sort !== "recommended") await expect(page).toHaveURL(new RegExp(`sort=${sort}`));
+      await expect(rows(page).first().getByRole("link").first()).toHaveText(expected[0]!);
+      await expect(rows(page)).toHaveCount(12);
+      const shown = await rows(page).evaluateAll((lis) => lis.map((li) => li.querySelector("a")?.textContent?.trim()));
+      expect(shown, `sort=${sort}`).toEqual(expected);
+    }
   });
 
   test("collections scope the library and keep their curated order", async ({ page }) => {
@@ -127,6 +186,12 @@ test.describe("library", () => {
     const res = await page.goto("/skills/does-not-exist");
     expect(res?.status()).toBe(404);
     await expect(page.getByText("Skill not found")).toBeVisible();
+  });
+
+  test("unknown pages return a real 404, not a soft one", async ({ page }) => {
+    const res = await page.goto("/settings");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   });
 });
 

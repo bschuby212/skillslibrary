@@ -1,0 +1,132 @@
+# Research process
+
+How skills get into Quiver, how they are evaluated, and what the most recent research pass did and did not manage to check. Ratings have their own rules in [rating-methodology.md](rating-methodology.md).
+
+Nothing here runs on a schedule. A research pass is a manual session, by you or by an agent, following these steps.
+
+## 1. Find candidates
+
+Sources, in rough order of signal:
+
+1. Repositories you name, and the repositories of practitioners already in the library.
+2. Official skill collections from tool and platform makers (Anthropic, Vercel, Supabase, Cloudflare, Sentry, Expo, Figma, Google, OpenAI, Stripe).
+3. Directories and awesome lists. Use these to discover candidates only, never to import in bulk.
+4. Community discussion (Reddit, GitHub issues and discussions, X, blogs), mainly as evidence about skills already found.
+
+Look past popularity. A small repository with precise instructions beats a starred one with vague prompts.
+
+## 2. Verify the source
+
+Before a candidate goes anywhere:
+
+- Clone the repository with full history (`git clone --filter=blob:none`) so stats come from git, not from a page someone wrote.
+- Confirm the `SKILL.md` exists at the path you record, with `name` and `description` frontmatter.
+- Record the commit you reviewed as the pinned ref.
+- Read the license. If it doesn't allow redistribution, or attaches conditions such as NonCommercial or ShareAlike, set `contentIncluded: false` and link to the source instead of mirroring.
+- Evaluate each skill on its own, even when a repository holds dozens. Don't give a whole repository one verdict.
+
+Verified but unevaluated candidates go to `discovery/` with a one-line rationale explaining why they might matter to a design-engineering workflow.
+
+## 3. Review for safety
+
+Never run an install command, script or hook from a skill outside an isolated sandbox. Review by reading first:
+
+- **Frontmatter hooks.** These run code when the agent stops or a tool is called.
+- **Bundled scripts.** Also check what they download at first run.
+- **Instructions and permissions.** Look for prompt injection, requests for credentials or home-directory paths, and permission bypasses.
+- **Dependencies.** Check pinning, and whether any are fetched over the network.
+
+Quiver's importer runs a static scan (`src/lib/scan.ts`) on every `SKILL.md`. A clean scan means nothing obvious was found, not that a skill is safe.
+
+## 4. Gather evidence
+
+Three kinds, always kept apart on the page:
+
+| Evidence | What counts | What doesn't |
+| --- | --- | --- |
+| Community feedback | Reports from people who used the skill, each linked to the original post or issue | Anything the author or vendor published, which is recorded but marked `byAuthor` |
+| Independent test | Running the skill, or its tooling, in an isolated sandbox on a realistic task, ideally with and without it | Reading the instructions and imagining the output |
+| Instruction review | A structured reading of the instructions, structure, dependencies and history | Any claim about output quality or reliability |
+
+Never write feedback that wasn't found. If none exists, say so; the detail page shows that disclosure automatically.
+
+## 5. Decide
+
+- **Ratings:** six criteria, each with a level, the evidence behind it and a one-line reason. `npm run validate` rejects a rating whose evidence isn't recorded.
+- **Verdict:** Highly recommended, Recommended, Situational, Experimental or Not recommended, with a short explanation.
+- **Pros and cons:** specific and checkable. "Long (678 lines), so it costs context" is useful; "very powerful" is not.
+- **Alternatives:** when two skills overlap, link them and say which is stronger for which job. Don't keep redundant skills just to fill a category.
+
+## 6. Refresh
+
+When asked to refresh:
+
+1. Pull each source repository and compare against the pinned ref.
+2. Re-run `npm run refresh:stats` (GitHub API; reads `GITHUB_TOKEN`) or recompute git-history stats.
+3. Look for new skills in known repositories and new repositories from the sources above.
+4. Re-check community sources for new reports.
+5. When a verdict changes, keep the old one: the edit form's "Re-evaluated today" appends to the evaluation history instead of overwriting it.
+
+## Pass of 2026-12-20
+
+Scope: the 32 repositories you listed, plus five found while researching them.
+
+### What was checked
+
+- All 37 repositories cloned with full history. Commit counts, contributors and last-change dates come from git, for the repository and for each skill's folder.
+- Each `SKILL.md`, its frontmatter, bundled files and license read; hooks and scripts reviewed by reading.
+- 42 skills evaluated into the library. 24 verified candidates in Discover, unevaluated.
+- Two skills partly executed in an isolated sandbox with an empty environment:
+  - **Impeccable:** its detector ran on Quiver's own source.
+  - **Sentry's skill-scanner:** ran against five real skills and a planted malicious fixture.
+
+  The results, including what each tool missed, are on their detail pages.
+
+### What could not be checked
+
+- **Community feedback.** This environment's network blocks Reddit, X and the GitHub API for repositories outside the session, so no user reports could be collected. Every skill is marked as having none, and its pros and cons are labelled as Claude's own assessment.
+- **Stars, forks and issue counts.** These need the GitHub API, which was blocked for the same reason. Maintenance is judged from git history instead, and stars are left empty rather than guessed. Run `npm run refresh:stats` where the API is reachable.
+- **With/without comparisons of generated UI.** No agent could be run against a design task here, so output quality and reliability stay "Not assessed" for 40 of 42 skills.
+- **Native platforms.** No Xcode or simulator, so the SwiftUI and iOS skills are instruction-reviewed only.
+
+### Repository coverage
+
+| Repository | In library | In Discover | Notes |
+| --- | --- | --- | --- |
+| anthropics/skills | 8 | 1 | Evaluated skill by skill; the bundle installs as one plugin |
+| pbakaus/impeccable | 1 | 0 | Detector executed |
+| nextlevelbuilder/ui-ux-pro-max-skill | 1 | 0 | |
+| emilkowalski/skills | 2 | 1 | |
+| figma/mcp-server-guide | 1 | 0 | No root license, so nothing mirrored |
+| Nutlope/hallmark | 1 | 0 | |
+| Leonxlnx/taste-skill | 1 | 0 | Ships a frontmatter Stop hook; flagged |
+| ehmo/platform-design-skills | 1 | 0 | |
+| google-labs-code/stitch-skills | 0 | 1 | Most sibling skills need the Stitch MCP server |
+| AvdLee/SwiftUI-Agent-Skill | 1 | 0 | |
+| mattpocock/skills | 1 | 1 | |
+| obra/superpowers | 7 | 1 | |
+| addyosmani/agent-skills | 1 | 2 | |
+| vercel-labs/agent-skills | 4 | 3 | |
+| openai/skills | 1 | 1 | |
+| OthmanAdi/planning-with-files | 1 | 0 | Five lifecycle hooks; flagged |
+| supabase/agent-skills | 1 | 0 | |
+| cloudflare/skills | 1 | 0 | |
+| stripe/ai | 0 | 1 | Only relevant once a project takes payments |
+| getsentry/skills | 1 | 1 | Scanner executed |
+| trailofbits/skills | 4 | 1 | |
+| trailofbits/claude-code-config | 0 | 0 | Claude Code rules, commands, hooks and settings, not skills |
+| vercel-labs/agent-browser | 1 | 0 | A browser CLI; the skill is a thin pointer to it |
+| expo/skills | 1 | 0 | |
+| remotion-dev/skills | 0 | 1 | No root license |
+| deanpeters/Product-Manager-Skills | 0 | 2 | 97 skills, CC BY-NC-SA 4.0; two picked for PRDs and research synthesis, not mirrored |
+| coreyhaines31/marketingskills | 0 | 1 | |
+| AccessLint/skills | 1 | 0 | |
+| smukh/a11y-agent-skills | 0 | 1 | Overlaps AccessLint |
+| VoltAgent/claude-code-skills | 0 | 0 | A README-only directory; used for discovery |
+| finfin/awesome-frontend-skills | 0 | 0 | A README-only list with no license; used for discovery |
+| agentskills/agentskills | 0 | 0 | The Agent Skills specification, which Quiver's format follows |
+| storybookjs/skills | 0 | 1 | Found beyond the list |
+| greensock/gsap-skills | 0 | 1 | Found beyond the list |
+| cloudai-x/threejs-skills | 0 | 1 | Found beyond the list |
+| addyosmani/web-quality-skills | 0 | 1 | Found beyond the list |
+| GoogleChrome/modern-web-guidance | 0 | 1 | Found beyond the list |

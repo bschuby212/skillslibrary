@@ -50,6 +50,14 @@ async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await fs.readFile(file, "utf8")) as T;
 }
 
+/** A library file exists but can't be read as a skill. Fix the file or restore it from git. */
+export class SkillFileError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "SkillFileError";
+  }
+}
+
 async function writeJson(file: string, data: unknown): Promise<void> {
   await fs.writeFile(file, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
@@ -95,8 +103,17 @@ export async function addCategory(name: string): Promise<Category> {
 
 export async function listSkills(): Promise<Skill[]> {
   const entries = await fs.readdir(SKILLS_DIR, { withFileTypes: true }).catch(() => []);
+  // One broken file shouldn't take the whole library down: skip it here, and
+  // let its own page explain the problem.
   const skills = await Promise.all(
-    entries.filter((e) => e.isDirectory() && SLUG_PATTERN.test(e.name)).map((e) => getSkill(e.name)),
+    entries
+      .filter((e) => e.isDirectory() && SLUG_PATTERN.test(e.name))
+      .map((e) =>
+        getSkill(e.name).catch((error: unknown) => {
+          console.warn(`[skills] skipped ${e.name}:`, (error as Error).message);
+          return null;
+        }),
+      ),
   );
   return skills
     .filter((s): s is Skill => s !== null)
@@ -109,10 +126,16 @@ export async function getSkill(slug: string): Promise<Skill | null> {
   const metaFile = path.join(dir, "skill.json");
   if (!(await exists(metaFile))) return null;
 
-  const parsed = skillMetaSchema.safeParse(await readJson(metaFile));
+  let raw: unknown;
+  try {
+    raw = await readJson(metaFile);
+  } catch (error) {
+    throw new SkillFileError(`skills/${slug}/skill.json isn't valid JSON (${(error as Error).message}).`);
+  }
+  const parsed = skillMetaSchema.safeParse(raw);
   if (!parsed.success) {
-    console.warn(`[skills] ${slug}/skill.json is invalid:`, parsed.error.issues);
-    return null;
+    const issue = parsed.error.issues[0];
+    throw new SkillFileError(`skills/${slug}/skill.json doesn't match the schema: ${issue?.path.join(".") || "root"} ${issue?.message ?? ""}`.trim());
   }
 
   const contentFile = path.join(dir, "SKILL.md");
@@ -161,8 +184,9 @@ export async function listDiscovery(): Promise<DiscoveryEntry[]> {
     files
       .filter((f) => f.endsWith(".json"))
       .map(async (f) => {
-        const parsed = discoveryEntrySchema.safeParse(await readJson(path.join(DISCOVERY_DIR, f)));
-        if (!parsed.success) console.warn(`[discovery] ${f} is invalid:`, parsed.error.issues);
+        const raw = await readJson(path.join(DISCOVERY_DIR, f)).catch(() => undefined);
+        const parsed = discoveryEntrySchema.safeParse(raw);
+        if (!parsed.success) console.warn(`[discovery] skipped ${f}: not a valid entry`);
         return parsed.success ? parsed.data : null;
       }),
   );
@@ -175,7 +199,7 @@ export async function getDiscovery(slug: string): Promise<DiscoveryEntry | null>
   if (!SLUG_PATTERN.test(slug)) return null;
   const file = path.join(DISCOVERY_DIR, `${slug}.json`);
   if (!(await exists(file))) return null;
-  const parsed = discoveryEntrySchema.safeParse(await readJson(file));
+  const parsed = discoveryEntrySchema.safeParse(await readJson(file).catch(() => undefined));
   return parsed.success ? parsed.data : null;
 }
 

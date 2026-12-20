@@ -1,4 +1,9 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
+
+const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
 
 test.describe("skill detail", () => {
   test("shows verdict, ratings, pros and cons with honest disclosure", async ({ page }) => {
@@ -78,6 +83,30 @@ test.describe("skill detail", () => {
     await expect(page).toHaveURL(/web-design-guidelines$/);
   });
 
+  test("example prompts copy to the clipboard", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/skills/mcp-builder");
+    const prompt = "Build an MCP server that exposes our Figma tokens API";
+    await page.getByRole("button", { name: `Copy prompt: ${prompt}` }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(prompt);
+  });
+
+  test("Mark verified stamps today's date and saves it", async ({ page }) => {
+    const file = path.join(DATA_DIR, "skills", "theme-factory", "skill.json");
+    const data = JSON.parse(readFileSync(file, "utf8")) as { verifiedAt: string };
+    writeFileSync(file, JSON.stringify({ ...data, verifiedAt: "2026-01-05" }, null, 2));
+
+    await page.goto("/skills/theme-factory");
+    const verified = page.locator("dt", { hasText: /^Verified$/ }).locator("xpath=following-sibling::dd");
+    await expect(verified).toContainText("Jan 5, 2026");
+    await page.getByRole("button", { name: "Mark verified" }).click();
+    // The server stamps the UTC date; the page shows it as a calendar date.
+    const iso = new Date().toISOString().slice(0, 10);
+    const shown = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(new Date(`${iso}T00:00:00`));
+    await expect(verified).toContainText(shown);
+    expect((JSON.parse(readFileSync(file, "utf8")) as { verifiedAt: string }).verifiedAt).toBe(iso);
+  });
+
   test("favorite persists across reloads and appears in Favorites", async ({ page }) => {
     await page.goto("/skills/mcp-builder");
     await page.getByRole("button", { name: "Favorite", exact: true }).click();
@@ -94,5 +123,7 @@ test.describe("skill detail", () => {
     await page.waitForLoadState("networkidle");
     await page.reload();
     await expect(page.getByText("No favorites yet")).toBeVisible();
+    // Nothing is filtered, so there is nothing to clear.
+    await expect(page.getByRole("button", { name: "Clear all" })).toHaveCount(0);
   });
 });

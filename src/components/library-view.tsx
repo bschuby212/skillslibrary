@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, LayoutList, Rows3, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, LayoutList, Rows3, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { recommendationRank } from "@/lib/analyze";
@@ -148,6 +148,38 @@ export function LibraryView({ skills, categories, collections, writable, embedde
     return counts;
   }, [skills, matches]);
 
+  // Category tabs scroll sideways when they don't fit; arrows show only while some are hidden.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [tabEdges, setTabEdges] = useState({ left: false, right: false });
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const check = () => setTabEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    return () => {
+      el.removeEventListener("scroll", check);
+      observer.disconnect();
+    };
+  }, []);
+  // Bring the active category into view, e.g. when it was opened from a link.
+  useEffect(() => {
+    const el = tabsRef.current;
+    const active = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!el || !active) return;
+    const { left, right } = active.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    if (left < box.left || right > box.right) el.scrollLeft += left - box.left - box.width / 2 + (right - left) / 2;
+  }, [category, favorites]);
+  const scrollTabs = (direction: 1 | -1) => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: direction * el.clientWidth * 0.6, behavior: reduce ? "auto" : "smooth" });
+  };
+
   const results = useMemo(() => {
     const order = collection ? collection.items.map((i) => i.skill) : null;
     const list = skills.filter((s) => matches(s));
@@ -209,7 +241,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
 
       {/* Categories: the primary way to narrow, always one tap away. */}
       <nav aria-label="Categories" className="relative mt-6 border-b border-border">
-        <div className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={tabsRef} className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <CategoryTab active={!category && !favorites} onClick={() => update({ category: null, filter: null })} count={skills.length}>
             All
           </CategoryTab>
@@ -225,7 +257,8 @@ export function LibraryView({ skills, categories, collections, writable, embedde
               </CategoryTab>
             ))}
         </div>
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-bg to-transparent" />
+        {tabEdges.left ? <TabScroller side="left" onClick={() => scrollTabs(-1)} /> : null}
+        {tabEdges.right ? <TabScroller side="right" onClick={() => scrollTabs(1)} /> : null}
       </nav>
 
       {/* Toolbar */}
@@ -409,6 +442,30 @@ function CategoryTab({ active, onClick, count, children }: { active: boolean; on
       {children}
       <span className={cx("text-[12px] tabular-nums", active ? "text-fg-muted" : "text-fg-subtle")}>{count}</span>
     </button>
+  );
+}
+
+/** Mouse affordance for hidden category tabs. Keyboard users reach every tab with Tab, which scrolls it into view. */
+function TabScroller({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
+  const Icon = side === "left" ? ChevronLeft : ChevronRight;
+  return (
+    <div
+      className={cx(
+        "pointer-events-none absolute inset-y-0 flex w-20 items-center",
+        side === "left" ? "left-0 justify-start bg-gradient-to-r" : "right-0 justify-end bg-gradient-to-l",
+        "from-bg from-40% to-transparent",
+      )}
+    >
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden
+        onClick={onClick}
+        className="pointer-events-auto grid size-7 place-items-center rounded-full border border-border bg-bg text-fg-muted shadow-sm transition-colors hover:text-fg"
+      >
+        <Icon className="size-4" />
+      </button>
+    </div>
   );
 }
 

@@ -1,0 +1,113 @@
+# Requirements inventory
+
+Every requirement from the project's briefs, with its current status. Where a later brief changed an earlier one, the later brief wins and the row says so.
+
+**Status key**
+
+- **Done:** implemented and verified, by an automated test or by inspecting the rendered app.
+- **Restored:** removed in an earlier redesign and brought back.
+- **Changed:** replaced on purpose by a later brief.
+- **Partial:** implemented, with a stated gap.
+- **Blocked:** couldn't be done in this environment; the reason is given.
+
+Briefs, oldest first:
+
+1. Agent Skills Library PRD
+2. Discovery, Research and Evaluation PRD
+3. QA and Product Refinement PRD
+4. 32-repository research request
+5. Curated marketplace redesign
+6. Hero edits
+7. Simplification brief
+8. Installation and code-block brief
+9. Complete Product Redesign and Quality Recovery PRD
+
+## Library and navigation
+
+| Requirement | Brief | Status | Where or how verified |
+| --- | --- | --- | --- |
+| Add and delete your own skills at will | 1 | Done | e2e `add from pasted content, edit, then delete` |
+| Basic navigation | 1 | Done | Header: Library, Discover, Guide, search, theme, Add skill; mobile menu (e2e) |
+| Keyword search | 1, 9 | Done | Library search, hero search and ⌘K palette (e2e) |
+| Category filtering | 1, 9 | Done | Horizontal category tabs with counts; arrows appear when some are hidden (e2e) |
+| Favorites | 1, 9 | Done | Star on rows and pages, plus a Favorites tab; persists to `skill.json` (e2e) |
+| Recently added | 1 | Changed | The homepage section was removed by brief 7; available as "Recently added" and "Recently evaluated" sorts |
+| Quality indicators | 1, 9 | Restored | Verdict plus a six-criterion rating meter on every row and page |
+| Compatibility information | 1, 6 | Done | Agents on rows; "Works with" and type on the detail page |
+| Tags | 1 | Done | Searchable; listed under Technical details |
+| Grid and list views | 1, 5 | Changed | Briefs 7 and 9 replaced the card grid with detailed and compact rows (e2e `compact view`) |
+| Categories expandable | 1 | Done | New category from the skill form (e2e `create from scratch with a new category`) |
+| No permanent left sidebar | 5 | Done | Removed; horizontal categories and a toolbar instead |
+| Filters consolidated into one toolbar | 7, 9 | Done | Search, Collection, Filters menu (verdict, evidence, agent, type, with live counts), Sort and View |
+| Progressive loading instead of 40+ rows at once | 7 | Done | 12 per page with "Show 12 more" (e2e) |
+| Collections integrated into browsing | 5, 7, 9 | Done | Collection selector in the library keeps curated order; `/collections` redirects (e2e) |
+
+## Skill detail
+
+| Requirement | Brief | Status | Where or how verified |
+| --- | --- | --- | --- |
+| Name, description, author, source, repository | 1, 2 | Done | Header and Technical details |
+| What it does, when to use it, examples | 1 | Done | Lead summary; Usage section with copyable example prompts |
+| Supported agents and tools | 1 | Done | Facts list |
+| Installation instructions with copy | 1, 8 | Done | Install block with a tab or picker per agent (e2e clipboard tests) |
+| Dependencies and prerequisites | 1 | Done | Requirements, in the side column |
+| Original skill content, where licensing permits | 1 | Done | Formatted and source tabs; unlicensed skills link out instead (e2e) |
+| License, security considerations | 1, 2 | Done | Facts list; Security section with the automated scan |
+| Date added and last verified, with a Mark verified action | 1 | Done | Facts list |
+| Pros and cons, prominent | 2, 9 | Restored | Its own section directly after Evaluation |
+| Community feedback with sources, kept separate from Claude's assessment | 2, 9 | Done | Section with disclosure; none was found (see Research) |
+| Independent testing results | 2 | Partial | Two skills partly executed; the rest are labelled "Not executed: instruction-level review" |
+| GitHub statistics | 2 | Partial | Commits, contributors and activity from git history. Stars, forks and issues blocked: the GitHub API isn't reachable here |
+| Alternatives | 2 | Done | Section showing each alternative's verdict, ratings and standout strength |
+| Overall recommendation with explanation | 2 | Done | Verdict plus rationale |
+| Evaluation history preserved | 2 | Done | History section; edits append to it |
+| Wide main column, compact side column, logical mobile order | 9 | Done | Inspected at 375, 768, 1024, 1440 and 1920 |
+
+## Adding and curating
+
+| Requirement | Brief | Status | Where or how verified |
+| --- | --- | --- | --- |
+| GitHub URL import | 1 | Done | e2e imports a real skill from GitHub |
+| X/Twitter URL import | 1 | Partial | Implemented with X's public oEmbed endpoint; URL validation is tested. A live fetch couldn't run because X is blocked here |
+| Upload SKILL.md, paste content, create from scratch | 1 | Done | e2e covers paste and scratch; upload uses the same parser |
+| Metadata extraction, category and tag suggestions | 1 | Done | Unit tests (`analyze`, `importers`) |
+| Duplicate detection | 1, 2 | Done | e2e `Possible duplicate` on re-import |
+| Discovery queue with why each skill matters | 1, 2, 9 | Done | Discover page: rationale, overlaps, review status, concerns, add or dismiss (e2e) |
+| Unevaluated skills never look tested | 9 | Done | "Not yet evaluated" with a hollow marker; no ratings shown |
+
+## Evaluation and research
+
+| Requirement | Brief | Status | Where or how verified |
+| --- | --- | --- | --- |
+| Don't invent skills, repositories, URLs or reviews | 1, 2, 4 | Done | Every source cloned and verified; no community feedback written |
+| Evaluate individual skills, not whole repositories | 2, 4 | Done | See [research-process.md](research-process.md) |
+| Rating system with documented methodology, no arbitrary numbers | 2, 9 | Restored | Levels with an evidence basis per criterion; methodology doc; validator rules with unit tests |
+| Research all 32 repositories | 4 | Done | Coverage table in [research-process.md](research-process.md), including the four repositories that hold no skills |
+| Search beyond the list | 2, 4 | Done | Five more repositories found, with candidates in Discover |
+| Reddit, X and GitHub issue feedback | 2, 4 | Blocked | These hosts are blocked by this environment's network; disclosed on every skill |
+| Independent testing in isolation, with and without the skill | 2, 4 | Partial | Two skills partly executed in a sandbox. With/without comparisons need an agent to run, which wasn't possible here |
+| Flag redundant, suspicious or poorly documented skills | 1 | Done | Review flags, risk levels and security notes; overlaps grouped in Discover |
+| No automatic execution of untrusted code | 1, 2, 3 | Done | The app never runs install commands. Testing used an isolated sandbox with an empty environment |
+| Repeatable refresh, no fake automation | 2 | Done | `refresh:stats`, `validate` and the documented process; nothing scheduled, and the app says so |
+
+## Design
+
+| Requirement | Brief | Status | Where or how verified |
+| --- | --- | --- | --- |
+| Geist and Geist Mono, light and dark, responsive | 1, 9 | Done | Screenshots in both themes at five widths; e2e 375px overflow check |
+| Purple brand mark, only in the navigation | 7, 9 | Done | No other use of the logo |
+| Hero with restrained shader, search, no extra buttons | 5, 6, 9 | Done | Shader pauses offscreen and when hidden; still frame under reduced motion |
+| No eyebrow and no search button in the hero; longer body copy | 6 | Done | |
+| Featured skills showing verdict, ratings, a strength and a limitation | 5, 9 | Done | Homepage featured cards |
+| Type scale 40/32/24/20/16/14/12 | 9 | Done | One exception: the hero headline at 56–64px |
+| Code blocks: Geist Mono, copy in the top-right, label, highlighting, copied feedback, per-agent commands, long commands handled | 8 | Done | Wrapped commands use a hanging indent; e2e clipboard tests |
+| Loading, empty and error states | 9 | Done | Empty states for no results, no favorites and empty categories; error boundary (verified with a corrupted file); real 404s. No loading skeleton: pages render from local files, and a skeleton made Next return 200 for missing pages |
+| WCAG 2.2 AA | 3 | Done | axe on 11 pages in light and dark (e2e) |
+
+## QA
+
+| Requirement | Brief | Status | Where or how verified |
+| --- | --- | --- | --- |
+| Visual QA from rendered screenshots | 3, 9 | Done | Several rounds at actual resolution; see [QA_REPORT.md](../QA_REPORT.md) |
+| Automated tests, production build | 3 | Done | 50 unit and 59 e2e tests, plus validate, typecheck and build |
+| QA report with severities | 3 | Done | [QA_REPORT.md](../QA_REPORT.md) |
