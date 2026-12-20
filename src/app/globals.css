@@ -22,19 +22,21 @@
   --ok: oklch(0.55 0.13 155);
   --warn: oklch(0.65 0.15 70);
   --danger: oklch(0.58 0.2 25);
-  --code-bg: oklch(0.985 0 0);
+  --warn-text: oklch(0.5 0.12 65);
+  --danger-text: oklch(0.52 0.19 25);
+  --code-bg: oklch(0.982 0.002 286);
   color-scheme: light;
 }
 
 .dark {
-  --bg: oklch(0.145 0 0);
-  --bg-subtle: oklch(0.17 0 0);
-  --bg-muted: oklch(0.21 0 0);
-  --fg: oklch(0.96 0 0);
-  --fg-muted: oklch(0.7 0 0);
-  --fg-subtle: oklch(0.64 0 0);
-  --border: oklch(0.26 0 0);
-  --border-strong: oklch(0.34 0 0);
+  --bg: oklch(0.145 0.008 285);
+  --bg-subtle: oklch(0.17 0.009 285);
+  --bg-muted: oklch(0.205 0.011 285);
+  --fg: oklch(0.965 0.003 285);
+  --fg-muted: oklch(0.72 0.01 285);
+  --fg-subtle: oklch(0.64 0.012 285);
+  --border: oklch(0.255 0.012 285);
+  --border-strong: oklch(0.34 0.014 285);
   --brand: #8e89f2;
   --accent: #9a95f5;
   --accent-fg: oklch(0.15 0 0);
@@ -42,7 +44,9 @@
   --ok: oklch(0.72 0.13 155);
   --warn: oklch(0.8 0.13 75);
   --danger: oklch(0.7 0.17 25);
-  --code-bg: oklch(0.17 0 0);
+  --warn-text: oklch(0.82 0.12 75);
+  --danger-text: oklch(0.74 0.15 25);
+  --code-bg: oklch(0.185 0.01 285);
   color-scheme: dark;
 }
 
@@ -62,6 +66,8 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
+  --color-warn-text: var(--warn-text);
+  --color-danger-text: var(--danger-text);
   --color-code: var(--code-bg);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -114,12 +120,14 @@
 
 .code-block pre {
   margin: 0;
-  padding: 14px 16px;
+  padding: 16px 18px;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.75;
   tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .code-block[data-line-numbers="true"] code {
@@ -137,7 +145,14 @@
   user-select: none;
 }
 
+/* Install commands wrap so the whole command is visible in narrow columns. */
+.code-block [data-wrap="true"] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Shell prompts on install commands, without them being copied. */
+.code-block [data-prompt="true"] .line:not(:empty)::before,
 .code-block[data-prompt="true"] .line:not(:empty)::before {
   content: "$";
   margin-right: 0.75rem;
@@ -149,8 +164,9 @@
 /* Rendered SKILL.md                                                        */
 
 .markdown {
-  font-size: 14.5px;
-  line-height: 1.7;
+  max-width: 46rem;
+  font-size: 16px;
+  line-height: 1.75;
   color: var(--fg);
 }
 .markdown > * + * {
@@ -165,24 +181,26 @@
   line-height: 1.3;
   scroll-margin-top: 5rem;
 }
+.markdown h2 {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+}
 .markdown h2:first-child {
-  font-size: 1.5rem;
-  border: 0;
   margin-top: 0;
 }
-.markdown h2 {
-  font-size: 1.15rem;
-  margin-top: 2em;
-  padding-bottom: 0.4em;
-  border-bottom: 1px solid var(--border);
-}
 .markdown h3 {
-  font-size: 1rem;
+  font-size: 20px;
+  line-height: 28px;
+  margin-top: 1.8em;
+}
+.markdown h4 {
+  font-size: 16px;
   margin-top: 1.6em;
 }
-.markdown h4,
 .markdown h5 {
-  font-size: 0.925rem;
+  font-size: 14px;
   margin-top: 1.4em;
   color: var(--fg-muted);
 }
@@ -218,7 +236,8 @@
 }
 .markdown :not(pre) > code {
   font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.8125em;
+  overflow-wrap: anywhere;
   padding: 0.15em 0.35em;
   border-radius: 4px;
   background: var(--bg-muted);
@@ -236,19 +255,20 @@
 }
 .markdown table {
   width: 100%;
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.55;
   border-collapse: collapse;
   display: block;
   overflow-x: auto;
 }
 .markdown th,
 .markdown td {
-  border: 1px solid var(--border);
-  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px 8px 0;
   text-align: left;
   vertical-align: top;
 }
 .markdown th {
-  background: var(--bg-subtle);
-  font-weight: 500;
+  font-weight: 600;
+  border-bottom-color: var(--border-strong);
 }

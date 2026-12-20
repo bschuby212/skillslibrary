@@ -32,7 +32,7 @@
   ],
   "install": [
     {
-      "label": "Claude Code (whole bundle)",
+      "label": "Whole bundle",
       "agent": "claude-code",
       "command": "/plugin install superpowers@claude-plugins-official"
     },
@@ -95,6 +95,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Speeds up independent tasks, only where the agent supports subagents."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Instruction-only, but requires an agent with parallel subagents."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clear criteria for when to parallelize and how to brief agents."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Jul 23, 2026; 1 contributor to the skill, 44 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

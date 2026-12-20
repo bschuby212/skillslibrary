@@ -34,7 +34,7 @@ export function Collapsible({ children, collapsedHeight = 560, label = "content"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls={id}
-          className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-fg-muted hover:text-fg"
+          className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-fg-muted hover:text-fg"
         >
           <ChevronDown className={cx("size-3.5 transition-transform", open && "rotate-180")} />
           {open ? `Collapse ${label}` : `Show full ${label}`}

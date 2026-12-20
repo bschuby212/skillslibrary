@@ -55,7 +55,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
     const initial: SkillFormValues = { ...emptyForm, ...draft.values } as SkillFormValues;
     return (
       <div className="space-y-10">
-        <button type="button" onClick={() => setDraft(null)} className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted hover:text-fg">
+        <button type="button" onClick={() => setDraft(null)} className="inline-flex items-center gap-1.5 text-[14px] text-fg-muted hover:text-fg">
           <ArrowLeft className="size-3.5" />
           Start over
         </button>
@@ -101,7 +101,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
             >
               <Icon className={cx("size-4", selected ? "text-fg" : "text-fg-subtle")} aria-hidden />
               <span>
-                <span className="block text-[13.5px] font-medium">{m.label}</span>
+                <span className="block text-[14px] font-medium">{m.label}</span>
                 <span className="mt-0.5 block text-[12px] leading-snug text-fg-subtle">{m.description}</span>
               </span>
             </button>
@@ -118,7 +118,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
       >
         {method === "github" || method === "x" ? (
           <>
-            <label htmlFor="import-url" className="block text-[13px] font-medium">
+            <label htmlFor="import-url" className="block text-[14px] font-medium">
               {method === "github" ? "Repository or skill folder URL" : "Post URL"}
             </label>
             <div className="flex gap-2">
@@ -128,7 +128,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
                 autoFocus
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className={cx(inputClass, "h-9 font-mono text-[13px]")}
+                className={cx(inputClass, "h-9 font-mono text-[14px]")}
                 placeholder={method === "github" ? "https://github.com/anthropics/skills/tree/main/skills/frontend-design" : "https://x.com/user/status/1234567890"}
               />
               <Button type="submit" variant="primary" className="h-9" disabled={pending || !input.trim()}>
@@ -136,7 +136,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
                 Fetch
               </Button>
             </div>
-            <p className="text-[12.5px] text-fg-subtle">
+            <p className="text-[12px] text-fg-subtle">
               {method === "github"
                 ? "Link to the folder that contains SKILL.md. Only text is downloaded; nothing is executed."
                 : "Uses X’s public embed endpoint. If the post links to a GitHub skill, that’s imported instead."}
@@ -155,7 +155,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
           >
             <FileUp className="size-5 text-fg-subtle" aria-hidden />
             <p className="mt-3 text-[14px] font-medium">{fileName ?? "Drop a SKILL.md here"}</p>
-            <p className="mt-1 text-[12.5px] text-fg-subtle">Markdown with YAML frontmatter, up to 512 KB.</p>
+            <p className="mt-1 text-[12px] text-fg-subtle">Markdown with YAML frontmatter, up to 512 KB.</p>
             <input ref={fileRef} type="file" accept=".md,.markdown,text/markdown,text/plain" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} id="skill-file" />
             <Button size="sm" className="mt-4" onClick={() => fileRef.current?.click()} disabled={pending}>
               {pending ? <Loader2 className="animate-spin" /> : null}
@@ -166,7 +166,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
 
         {method === "paste" ? (
           <>
-            <label htmlFor="import-md" className="block text-[13px] font-medium">
+            <label htmlFor="import-md" className="block text-[14px] font-medium">
               SKILL.md content
             </label>
             <textarea
@@ -175,7 +175,7 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
               autoFocus
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className={cx(inputClass, "font-mono text-[12.5px] leading-6")}
+              className={cx(inputClass, "font-mono text-[12px] leading-6")}
               spellCheck={false}
               placeholder={"---\nname: my-skill\ndescription: …\n---"}
             />
@@ -188,8 +188,8 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
 
         {method === "scratch" ? (
           <div className="rounded-lg border border-border px-4 py-4">
-            <p className="text-[13.5px] text-fg-muted">
-              Start with an empty form. Your SKILL.md is saved to <code className="font-mono text-[12.5px] text-fg">skills/&lt;slug&gt;/SKILL.md</code>, so it works as a real skill the moment it’s
+            <p className="text-[14px] text-fg-muted">
+              Start with an empty form. Your SKILL.md is saved to <code className="font-mono text-[12px] text-fg">skills/&lt;slug&gt;/SKILL.md</code>, so it works as a real skill the moment it’s
               saved.
             </p>
             <Button type="submit" variant="primary" size="sm" className="mt-4" disabled={pending}>
@@ -199,14 +199,14 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
         ) : null}
 
         {error ? (
-          <p role="alert" className="flex items-center gap-2 text-[13px] text-danger">
+          <p role="alert" className="flex items-center gap-2 text-[14px] text-danger">
             <AlertTriangle className="size-3.5" />
             {error}
           </p>
         ) : null}
       </form>
 
-      <p className="text-[12.5px] text-fg-subtle">
+      <p className="text-[12px] text-fg-subtle">
         Adding from {current.label.toLowerCase()} · Found something better in a list? Check <Link href="/discover" className="underline underline-offset-2 hover:text-fg">Discover</Link> first, it may already be queued.
       </p>
     </div>
@@ -221,11 +221,11 @@ function ReviewPanel({ draft }: { draft: ImportDraft }) {
     <div className="divide-y divide-border rounded-lg border border-border">
       {duplicates.length ? (
         <div className="px-4 py-3">
-          <p className="flex items-center gap-2 text-[13.5px] font-medium">
+          <p className="flex items-center gap-2 text-[14px] font-medium">
             <Dot tone="warn" />
             Possible duplicate
           </p>
-          <ul className="mt-1.5 space-y-1 text-[13px] text-fg-muted">
+          <ul className="mt-1.5 space-y-1 text-[14px] text-fg-muted">
             {duplicates.map((d) => (
               <li key={d.slug}>
                 <Link href={`/skills/${d.slug}`} className="font-medium text-fg underline-offset-2 hover:underline" target="_blank">
@@ -239,21 +239,21 @@ function ReviewPanel({ draft }: { draft: ImportDraft }) {
       ) : null}
       {findings.length ? (
         <div className="px-4 py-3">
-          <p className="flex items-center gap-2 text-[13.5px] font-medium">
+          <p className="flex items-center gap-2 text-[14px] font-medium">
             <Dot tone={findings.some((f) => f.severity === "high") ? "danger" : "warn"} />
             Review before installing
           </p>
-          <ul className="mt-1.5 space-y-1 text-[13px] text-fg-muted">
+          <ul className="mt-1.5 space-y-1 text-[14px] text-fg-muted">
             {findings.map((f) => (
               <li key={f.id}>
-                {f.title} <span className="font-mono text-[11.5px] text-fg-subtle">line {f.line}</span>
+                {f.title} <span className="font-mono text-[12px] text-fg-subtle">line {f.line}</span>
               </li>
             ))}
           </ul>
         </div>
       ) : null}
       {notes.map((note) => (
-        <p key={note} className="px-4 py-3 text-[13px] text-fg-muted">
+        <p key={note} className="px-4 py-3 text-[14px] text-fg-muted">
           {note}
         </p>
       ))}

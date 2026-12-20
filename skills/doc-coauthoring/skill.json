@@ -97,6 +97,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Solid for specs and decision docs; slow for anything short."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Well-structured three-stage workflow."
+      },
+      "maintainability": {
+        "level": "weak",
+        "basis": "git-history",
+        "note": "Last changed Dec 4, 2025; 1 contributor to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

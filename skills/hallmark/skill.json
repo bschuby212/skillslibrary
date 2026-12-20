@@ -109,6 +109,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Strong for new marketing pages and sites; not meant for existing interfaces."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Core rules are instruction-only; render checks and image generation are optional extras."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Detailed rules with explicit scope and optional checks."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Nov 10, 2026; 8 contributors to the skill, 12 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

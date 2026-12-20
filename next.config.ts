@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./skills/**/*", "./discovery/**/*", "./data/**/*"],
   },
+  // Collections are scopes of the library now; keep old links working.
+  async redirects() {
+    return [
+      { source: "/collections", destination: "/skills", permanent: false },
+      { source: "/collections/:slug", destination: "/skills?collection=:slug", permanent: false },
+    ];
+  },
   experimental: {
     serverActions: { bodySizeLimit: "2mb" },
   },

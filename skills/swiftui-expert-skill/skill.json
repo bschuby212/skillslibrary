@@ -103,6 +103,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Deep SwiftUI correctness and performance guidance for native iOS work."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only for Xcode projects; trace recording is optional."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Specific, correctness-first rules with modern API references."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 14, 2026; 10 contributors to the skill, 29 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

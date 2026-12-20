@@ -97,6 +97,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Useful component API patterns for React design systems."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "SKILL.md is a short index into rule files at the source."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 11, 2026; 2 contributors to the skill, 35 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

@@ -37,7 +37,7 @@
       "command": "npx skills add vercel-labs/agent-browser"
     },
     {
-      "label": "CLI (required)",
+      "label": "CLI (install first)",
       "command": "npm i -g agent-browser\nagent-browser install"
     }
   ],
@@ -105,6 +105,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Useful when an agent must drive a real browser, but overlaps with Playwright-based skills you may already use."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Needs a global npm CLI and a browser download before the skill does anything."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "The skill is a stub that defers to the CLI's own help until installed."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Nov 13, 2026; 24 contributors to the skill, 123 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

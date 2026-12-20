@@ -95,6 +95,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "A handy HIG digest for native work, but it restates Apple's documentation rather than adding expertise."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Thorough but long, and largely restates Apple's guidelines."
+      },
+      "maintainability": {
+        "level": "weak",
+        "basis": "git-history",
+        "note": "Last changed Mar 18, 2026; 1 contributor to the skill, 1 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

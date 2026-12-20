@@ -99,6 +99,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Good for generative p5.js pieces; a narrow need for most product work."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Instruction-only, but templates live outside SKILL.md and must be installed from source."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Detailed philosophy-to-code process with templates; long for its scope."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Apr 20, 2026; 2 contributors to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

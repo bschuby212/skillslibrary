@@ -99,6 +99,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Precise grading of motion code, but only when there is motion to review."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only; invoked manually."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Ten explicit standards with pass and fail criteria."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Dec 13, 2026; 2 contributors to the skill, 5 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

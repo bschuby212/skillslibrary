@@ -21,7 +21,7 @@ export default async function EditSkillPage({ params }: Params) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 lg:px-10 lg:py-10">
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-[13px] text-fg-subtle">
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-[14px] text-fg-subtle">
         <Link href="/skills" className="hover:text-fg">Library</Link>
         <ChevronRight className="size-3.5" aria-hidden />
         <Link href={`/skills/${slug}`} className="hover:text-fg">{skill.name}</Link>
@@ -30,7 +30,7 @@ export default async function EditSkillPage({ params }: Params) {
       </nav>
       <header className="mb-10">
         <h1 className="text-2xl font-semibold tracking-tight">Edit {skill.name}</h1>
-        <p className="mt-1.5 font-mono text-[12.5px] text-fg-subtle">skills/{slug}/</p>
+        <p className="mt-1.5 font-mono text-[12px] text-fg-subtle">skills/{slug}/</p>
       </header>
       {isWritable() ? <EditSkill slug={slug} initial={skillToForm(skill)} categories={categories} /> : <ReadOnlyNotice />}
     </div>

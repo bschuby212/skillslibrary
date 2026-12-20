@@ -102,6 +102,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Strong for route transitions where React's ViewTransition API is available."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Instruction-only, but needs a React version with the ViewTransition API."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Detailed patterns with references; long (332 lines)."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 11, 2026; 3 contributors to the skill, 35 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

@@ -100,6 +100,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Core Web Vitals investigation; best results need the Chrome DevTools MCP."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Works alone, but best results need the Chrome DevTools MCP server."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clear investigation flow with fallbacks when tools are missing."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Oct 27, 2026; 4 contributors to the skill, 56 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

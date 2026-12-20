@@ -98,6 +98,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Repository-grounded threat models are valuable before launches; not an everyday task."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clear structure for boundaries, assets, attackers and mitigations."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Feb 2, 2026; 1 contributor to the skill, 36 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

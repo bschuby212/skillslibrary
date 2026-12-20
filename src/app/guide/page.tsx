@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader } from "@/components/page-header";
 import { SectionHeading } from "@/components/ui";
-import { EVALUATION_LABELS, EVALUATION_TYPES, RECOMMENDATIONS, RECOMMENDATION_LABELS } from "@/lib/types";
+import { EVALUATION_LABELS, EVALUATION_TYPES, RATING_CRITERIA, RATING_LABELS, RECOMMENDATIONS, RECOMMENDATION_LABELS } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Guide" };
 
@@ -32,6 +32,7 @@ const sections = [
   { id: "adding", label: "Adding skills" },
   { id: "managing", label: "Editing and deleting" },
   { id: "verdicts", label: "Reading a verdict" },
+  { id: "ratings", label: "How ratings work" },
   { id: "installing", label: "Installing a skill" },
   { id: "safety", label: "Safety" },
   { id: "maintenance", label: "Keeping it current" },
@@ -47,7 +48,7 @@ export default function GuidePage() {
     />
     <div className="mx-auto flex max-w-6xl gap-12 px-4 py-8 lg:px-10 lg:py-10">
       <article className="min-w-0 max-w-3xl flex-1">
-        <div className="space-y-12 text-[14.5px] leading-7 text-fg/90">
+        <div className="space-y-14 text-[16px] leading-7 text-fg/90">
           <Section id="how-it-works" title="How Quiver works">
             <p>
               The repository is the database. Each skill is a folder under <Code>skills/</Code> with the original <Code>SKILL.md</Code> and a <Code>skill.json</Code> for
@@ -99,6 +100,24 @@ export default function GuidePage() {
             </p>
           </Section>
 
+          <Section id="ratings" title="How ratings work">
+            <p>
+              Alongside the verdict, each skill is rated on six criteria. A rating is <strong>Strong</strong>, <strong>Adequate</strong> or <strong>Weak</strong>, or
+              left as <strong>Not assessed</strong>. It always names its evidence (an independent test, community reports, instruction review or git history) and
+              gives a one-line reason. There are no numbers and no averages.
+            </p>
+            <Table rows={RATING_CRITERIA.map((c) => [RATING_LABELS[c].label, RATING_LABELS[c].question])} />
+            <p>
+              Output quality and reliability can’t be judged by reading instructions, so they stay Not assessed until a skill has been executed or real users have
+              reported on it. That’s why most skills show four of six criteria rated. In lists, the six bars show the levels in this order; an empty bar means not
+              assessed.
+            </p>
+            <p>
+              Security and agent compatibility are kept out of the ratings on purpose and shown separately, so strong ratings can’t hide a risky install. The full
+              rules for each level are in <Code>docs/rating-methodology.md</Code>, and <Code>npm run validate</Code> rejects a rating whose evidence doesn’t exist.
+            </p>
+          </Section>
+
           <Section id="installing" title="Installing a skill">
             <p>
               Each skill page has install commands to copy. Quiver never runs them. For Claude Code, a skill is a folder in <Code>~/.claude/skills/</Code> (all projects) or{" "}
@@ -139,8 +158,8 @@ export default function GuidePage() {
 
       <aside className="hidden w-52 shrink-0 xl:block">
         <nav aria-label="On this page" className="sticky top-24">
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.08em] text-fg-subtle">On this page</p>
-          <ul className="space-y-1.5 text-[13px]">
+          <p className="mb-3 text-[12px] font-medium text-fg-subtle">On this page</p>
+          <ul className="space-y-1.5 text-[14px]">
             {sections.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="text-fg-muted transition-colors hover:text-fg">
@@ -184,15 +203,15 @@ function List({ items }: { items: ReactNode[] }) {
 
 function Table({ rows }: { rows: string[][] }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-border">
-      <table className="w-full text-[13.5px]">
-        <tbody className="divide-y divide-border">
+    <div className="overflow-x-auto">
+      <table className="w-full text-[14px]">
+        <tbody className="divide-y divide-border border-y border-border">
           {rows.map(([a, b]) => (
             <tr key={a}>
-              <th scope="row" className="w-48 bg-bg-subtle px-4 py-2.5 text-left font-medium">
+              <th scope="row" className="w-48 py-3 pr-6 text-left align-top font-medium">
                 {a}
               </th>
-              <td className="px-4 py-2.5 text-fg-muted">{b}</td>
+              <td className="py-3 text-fg-muted">{b}</td>
             </tr>
           ))}
         </tbody>

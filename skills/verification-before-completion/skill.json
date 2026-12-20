@@ -32,7 +32,7 @@
   ],
   "install": [
     {
-      "label": "Claude Code (whole bundle)",
+      "label": "Whole bundle",
       "agent": "claude-code",
       "command": "/plugin install superpowers@claude-plugins-official"
     },
@@ -97,6 +97,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Stops agents from claiming work is done without evidence; applies to every task."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Short, unambiguous rules."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Jul 23, 2026; 1 contributor to the skill, 44 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

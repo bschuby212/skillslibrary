@@ -82,6 +82,22 @@ async function main() {
     else fullyEvaluated++;
     if (meta.evaluation.type === "analysis" && meta.evaluation.testing?.executed) errors.push(`${slug}: "analysis only" evaluation claims the skill was executed`);
     if (meta.evaluation.type === "community" && !meta.evaluation.community.some((c) => !c.byAuthor)) errors.push(`${slug}: "community reviewed" with no independent feedback linked`);
+
+    // Ratings must rest on evidence that exists (docs/rating-methodology.md).
+    const r = meta.evaluation.ratings;
+    const executed = Boolean(meta.evaluation.testing?.executed);
+    const independent = meta.evaluation.community.some((c) => !c.byAuthor);
+    for (const [criterion, rating] of Object.entries(r)) {
+      if (!rating) continue;
+      if (rating.basis === "tested" && !executed) errors.push(`${slug}: ${criterion} rated from a test, but no executed test is recorded`);
+      if (rating.basis === "community" && !independent) errors.push(`${slug}: ${criterion} rated from community reports, but none are linked`);
+      if (rating.basis === "git-history" && !meta.repo) errors.push(`${slug}: ${criterion} rated from git history, but no repository stats are recorded`);
+    }
+    for (const criterion of ["outputQuality", "reliability"] as const) {
+      const rating = r[criterion];
+      if (rating && rating.basis !== "tested" && rating.basis !== "community") errors.push(`${slug}: ${criterion} can only be rated from tests or community reports`);
+    }
+    if (meta.evaluation.type !== "none" && Object.keys(r).length === 0) warnings.push(`${slug}: evaluated but no criterion ratings recorded`);
   }
 
   for (const file of discoveryFiles) {

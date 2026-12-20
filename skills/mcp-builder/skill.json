@@ -101,6 +101,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Strong guide when building MCP servers; low value for pure design work."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only; the SDKs it uses are what you are building with anyway."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Four clear phases with references for both SDKs."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Oct 28, 2026; 3 contributors to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

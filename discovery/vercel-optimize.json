@@ -62,7 +62,9 @@
     "skillContributors": 5,
     "commit": "18e8440"
   },
-  "alternatives": [],
+  "alternatives": [
+    "web-perf"
+  ],
   "flags": [
     "unlicensed"
   ],

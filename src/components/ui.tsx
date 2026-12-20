@@ -19,8 +19,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-7 px-2.5 text-[13px]",
-  md: "h-8 px-3 text-sm",
+  sm: "h-8 px-3 text-[14px]",
+  md: "h-9 px-3.5 text-[14px]",
 };
 
 export function buttonClass(variant: Variant = "secondary", size: Size = "md", className?: string) {
@@ -49,7 +49,7 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
   return (
     <kbd
       className={cx(
-        "inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-bg-subtle px-1 font-mono text-[10.5px] text-fg-subtle",
+        "inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-bg-subtle px-1 font-mono text-[12px] text-fg-subtle",
         className,
       )}
     >
@@ -60,7 +60,7 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
 
 /** Plain text label; no pill backgrounds unless the meaning needs color. */
 export function Tag({ children, className }: { children: ReactNode; className?: string }) {
-  return <span className={cx("font-mono text-[11.5px] text-fg-subtle", className)}>{children}</span>;
+  return <span className={cx("font-mono text-[12px] text-fg-subtle", className)}>{children}</span>;
 }
 
 export function Dot({ tone }: { tone: "ok" | "warn" | "danger" | "muted" }) {
@@ -71,7 +71,7 @@ export function Dot({ tone }: { tone: "ok" | "warn" | "danger" | "muted" }) {
 export function SectionHeading({ id, children, action }: { id: string; children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-4">
-      <h2 id={id} className="scroll-mt-20 text-[15px] font-semibold tracking-tight">
+      <h2 id={id} className="scroll-mt-20 text-[20px] font-semibold leading-7 tracking-[-0.02em]">
         <a href={`#${id}`} className="group inline-flex items-center gap-2">
           {children}
           <span aria-hidden className="text-fg-subtle opacity-0 transition-opacity group-hover:opacity-100">

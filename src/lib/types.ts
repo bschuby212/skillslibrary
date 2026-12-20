@@ -92,6 +92,54 @@ export const communityItemSchema = z.object({
   date: z.string().optional(),
 });
 
+/**
+ * Criterion ratings. Each is a level with the evidence it rests on, never a
+ * free-floating number. A missing criterion means "not assessed". Output
+ * quality and reliability can only be rated from executed tests or community
+ * reports (enforced by `npm run validate`). Methodology: docs/rating-methodology.md.
+ */
+export const RATING_CRITERIA = ["usefulness", "outputQuality", "reliability", "easeOfUse", "documentation", "maintainability"] as const;
+export type RatingCriterion = (typeof RATING_CRITERIA)[number];
+
+export const RATING_LABELS: Record<RatingCriterion, { label: string; question: string }> = {
+  usefulness: { label: "Usefulness", question: "How much does it improve real design and engineering work?" },
+  outputQuality: { label: "Output quality", question: "Are the results it produces good? Rated only from tests or user reports." },
+  reliability: { label: "Reliability", question: "Does it behave consistently? Rated only from tests or user reports." },
+  easeOfUse: { label: "Ease of use", question: "How much setup, tooling and learning does it need?" },
+  documentation: { label: "Documentation", question: "Are the instructions clear, specific and complete?" },
+  maintainability: { label: "Maintenance", question: "Is it actively maintained, by more than one person?" },
+};
+
+export const RATING_LEVELS = ["strong", "adequate", "weak"] as const;
+export type RatingLevel = (typeof RATING_LEVELS)[number];
+export const RATING_LEVEL_LABELS: Record<RatingLevel, string> = { strong: "Strong", adequate: "Adequate", weak: "Weak" };
+
+export const RATING_BASES = ["tested", "community", "analysis", "git-history"] as const;
+export type RatingBasis = (typeof RATING_BASES)[number];
+export const RATING_BASIS_LABELS: Record<RatingBasis, string> = {
+  tested: "Independent test",
+  community: "Community reports",
+  analysis: "Instruction review",
+  "git-history": "Git history",
+};
+
+export const ratingSchema = z.object({
+  level: z.enum(RATING_LEVELS),
+  basis: z.enum(RATING_BASES),
+  note: z.string().min(1),
+});
+export type Rating = z.infer<typeof ratingSchema>;
+
+export const ratingsSchema = z.object({
+  usefulness: ratingSchema.optional(),
+  outputQuality: ratingSchema.optional(),
+  reliability: ratingSchema.optional(),
+  easeOfUse: ratingSchema.optional(),
+  documentation: ratingSchema.optional(),
+  maintainability: ratingSchema.optional(),
+});
+export type Ratings = z.infer<typeof ratingsSchema>;
+
 export const evaluationSchema = z.object({
   type: z.enum(EVALUATION_TYPES).default("none"),
   recommendation: z.enum(RECOMMENDATIONS).optional(),
@@ -99,6 +147,7 @@ export const evaluationSchema = z.object({
   pros: z.array(point).default([]),
   cons: z.array(point).default([]),
   community: z.array(communityItemSchema).default([]),
+  ratings: ratingsSchema.default({}),
   testing: z
     .object({
       executed: z.boolean(),
@@ -181,7 +230,7 @@ export const skillMetaSchema = z.object({
     risk: z.enum(RISK_LEVELS).default("low"),
     notes: z.array(z.string()).default([]),
   }),
-  evaluation: evaluationSchema.default({ type: "none", rationale: "", pros: [], cons: [], community: [], history: [] }),
+  evaluation: evaluationSchema.default({ type: "none", rationale: "", pros: [], cons: [], community: [], ratings: {}, history: [] }),
   repo: repoStatsSchema.optional(),
   /** Slugs of overlapping skills (library or discovery). */
   alternatives: z.array(z.string()).default([]),

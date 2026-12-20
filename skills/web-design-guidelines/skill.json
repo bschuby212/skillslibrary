@@ -104,6 +104,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Broad UI audit rules (accessibility, forms, typography, motion) for any web interface."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only; rules load from a bundled reference."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "SKILL.md defers the rules to a bundled reference (read at the source; not mirrored)."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Nov 9, 2026; 4 contributors to the skill, 35 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

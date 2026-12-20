@@ -108,6 +108,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Pushes toward distinctive layouts, but duplicates what frontend-design and hallmark cover."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Needs Node 22 and a local Chrome, and installs a Stop hook."
+      },
+      "documentation": {
+        "level": "weak",
+        "basis": "analysis",
+        "note": "Terse to the point of being cryptic; relies heavily on assets."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 17, 2026; 13 contributors to the skill, 39 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

@@ -97,6 +97,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Valuable inside Expo projects; irrelevant outside them."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only inside an existing Expo project."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Concrete component and routing guidance with examples."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Nov 25, 2026; 6 contributors to the skill, 35 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

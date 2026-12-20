@@ -41,7 +41,7 @@ export function Tabs({ items, className, actions }: { items: TabItem[]; classNam
               onClick={() => setActive(item.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cx(
-                "whitespace-nowrap border-b-2 pb-2 pt-1 text-[13px] transition-colors",
+                "whitespace-nowrap border-b-2 pb-2 pt-1 text-[14px] transition-colors",
                 active === item.id ? "border-fg font-medium text-fg" : "border-transparent text-fg-muted hover:text-fg",
               )}
             >

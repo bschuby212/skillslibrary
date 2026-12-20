@@ -102,6 +102,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Persistent plans help long tasks, but overlap with built-in task tracking."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Installs hooks on most agent actions and needs Bash or PowerShell plus Python."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Workable, but spread across a large script and hook surface."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 19, 2026; 39 contributors to the skill, 92 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

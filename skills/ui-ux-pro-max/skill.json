@@ -104,6 +104,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Large searchable catalog of styles and palettes; catalog choices can read as generic."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Needs Python 3 for its search scripts and ships dozens of data files."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Workable, but depends on understanding its search scripts and data files."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 17, 2026; 50 contributors to the skill, 163 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

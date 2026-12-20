@@ -101,6 +101,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Good for self-contained claude.ai artifacts; tied to that delivery format."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Bundled shell scripts install Vite, Parcel and shadcn/ui."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Clear build steps, but no design method despite warning against generic styling."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Apr 20, 2026; 2 contributors to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

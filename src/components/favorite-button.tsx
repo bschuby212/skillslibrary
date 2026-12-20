@@ -31,7 +31,7 @@ export function FavoriteButton({ slug, favorite, disabled, variant = "icon" }: P
   if (variant === "button") {
     return (
       <button type="button" onClick={toggle} disabled={disabled} aria-pressed={optimistic} className={buttonClass("secondary", "sm")}>
-        <Star className={cx(optimistic && "fill-warn text-warn")} />
+        <Star className={cx(optimistic && "fill-accent text-accent")} />
         {optimistic ? "Favorited" : "Favorite"}
       </button>
     );
@@ -46,11 +46,11 @@ export function FavoriteButton({ slug, favorite, disabled, variant = "icon" }: P
       aria-label={label}
       title={label}
       className={cx(
-        "relative z-10 inline-flex size-7 items-center justify-center rounded-md transition-colors hover:bg-bg-muted disabled:opacity-40",
-        optimistic ? "text-warn" : "text-fg-subtle hover:text-fg",
+        "relative z-10 inline-flex size-9 items-center justify-center rounded-md transition-colors hover:bg-bg-muted disabled:opacity-40",
+        optimistic ? "text-accent" : "text-fg-subtle hover:text-fg",
       )}
     >
-      <Star className={cx("size-3.5", optimistic && "fill-current")} />
+      <Star className={cx("size-4", optimistic && "fill-current")} />
     </button>
   );
 }

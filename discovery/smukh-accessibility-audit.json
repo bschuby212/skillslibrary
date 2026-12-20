@@ -57,7 +57,9 @@
     "skillContributors": 1,
     "commit": "8bc24f0"
   },
-  "alternatives": [],
+  "alternatives": [
+    "accesslint-accessibility-audit"
+  ],
   "flags": [],
   "addedAt": "2026-12-20",
   "evaluation": {

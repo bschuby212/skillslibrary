@@ -32,7 +32,7 @@
   ],
   "install": [
     {
-      "label": "Claude Code (whole bundle)",
+      "label": "Whole bundle",
       "agent": "claude-code",
       "command": "/plugin install superpowers@claude-plugins-official"
     },
@@ -107,6 +107,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clarifying intent before building prevents the most expensive kind of rework."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only; the visual companion server is optional."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Explicit steps and checklists; long (355 lines)."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 11, 2026; 8 contributors to the skill, 44 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

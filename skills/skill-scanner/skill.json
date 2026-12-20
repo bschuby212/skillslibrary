@@ -98,6 +98,38 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Checking third-party skills before installing them is a habit worth automating."
+      },
+      "outputQuality": {
+        "level": "weak",
+        "basis": "tested",
+        "note": "On a planted malicious skill the script caught the prompt injection but missed a curl | bash line and a ~/.ssh read; it raised 3 false positives on impeccable."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Deterministic and offline across six inputs, with no crashes; findings depend on its pattern list."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Needs uv or Python 3 with PyYAML."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clear scan steps and severity guidance."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Sep 29, 2026; 4 contributors to the skill, 31 to the repository."
+      }
+    },
     "testing": {
       "executed": true,
       "summary": "Executed `scripts/scan_skill.py` (Python, PyYAML only, no network calls) in an isolated sandbox against five real skills and one planted malicious fixture. Results below are exactly what the scanner reported.",

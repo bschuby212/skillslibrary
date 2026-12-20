@@ -1,7 +1,7 @@
 {
   "slug": "figma-design-to-code",
   "name": "figma-design-to-code",
-  "description": "**MANDATORY prerequisite** \u2014 you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped.",
+  "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped.",
   "summary": "Figma's official workflow for implementing a Figma frame as code through the Figma MCP server: open a session, read design context, then adapt the reference to your project's existing components and tokens rather than pasting generated code.",
   "category": "design-engineering",
   "tags": [
@@ -99,6 +99,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "The official Figma-to-code workflow; central to design-to-code handoff."
+      },
+      "easeOfUse": {
+        "level": "weak",
+        "basis": "analysis",
+        "note": "Requires the Figma MCP server, a Figma account and file access."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Step-by-step MCP workflow with explicit tool order (read at the source; not mirrored)."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 15, 2026; 5 contributors to the skill, 25 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

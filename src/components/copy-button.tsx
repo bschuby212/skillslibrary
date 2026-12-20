@@ -10,9 +10,12 @@ type Props = {
   /** Icon-only button for code block headers. */
   compact?: boolean;
   className?: string;
+  variant?: "primary" | "secondary";
+  /** Text-and-icon button for code block headers. */
+  code?: boolean;
 };
 
-export function CopyButton({ value, label = "Copy", compact = false, className }: Props) {
+export function CopyButton({ value, label = "Copy", compact = false, className, variant = "secondary", code = false }: Props) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -32,6 +35,24 @@ export function CopyButton({ value, label = "Copy", compact = false, className }
 
   const Icon = copied ? Check : Copy;
 
+  if (code) {
+    return (
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? "Copied" : label}
+        className={cx(
+          "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium transition-colors",
+          copied ? "text-accent" : "text-fg-muted hover:bg-bg-muted hover:text-fg",
+          className,
+        )}
+      >
+        <Icon className="size-3.5" aria-hidden />
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      </button>
+    );
+  }
+
   if (compact) {
     return (
       <button
@@ -49,8 +70,8 @@ export function CopyButton({ value, label = "Copy", compact = false, className }
   }
 
   return (
-    <button type="button" onClick={copy} className={buttonClass("secondary", "sm", className)}>
-      <Icon className={cx(copied && "text-ok")} />
+    <button type="button" onClick={copy} className={buttonClass(variant, "sm", className)}>
+      <Icon className={cx(copied && variant === "secondary" && "text-ok")} />
       <span aria-live="polite">{copied ? "Copied" : label}</span>
     </button>
   );

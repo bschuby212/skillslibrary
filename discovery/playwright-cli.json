@@ -57,7 +57,10 @@
     "skillContributors": 3,
     "commit": "49f948f"
   },
-  "alternatives": [],
+  "alternatives": [
+    "webapp-testing",
+    "agent-browser"
+  ],
   "flags": [],
   "addedAt": "2026-12-20",
   "evaluation": {

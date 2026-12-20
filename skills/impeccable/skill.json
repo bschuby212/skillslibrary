@@ -38,10 +38,10 @@
     {
       "label": "Claude Code",
       "agent": "claude-code",
-      "command": "/plugin marketplace add pbakaus/impeccable"
+      "command": "/plugin marketplace add pbakaus/impeccable\n/plugin install impeccable@impeccable"
     },
     {
-      "label": "Any agent (project install)",
+      "label": "Any agent",
       "command": "npx impeccable install"
     }
   ],
@@ -119,6 +119,38 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Critique, polish and a deterministic anti-pattern detector cover the most common design-review tasks."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Only the detector ran: on 40 files of Quiver's source it reported 0 anti-patterns and 1 accurate advisory. Agent playbook output was not tested."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Ran cleanly once its checksum-verified native binary was installed; a single test session, so consistency over time is unknown."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Playbooks are instruction-only; the detector needs Node 22.18+ and a downloaded native binary."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Precise sub-commands backed by 40+ reference files."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Last changed Dec 14, 2026; 9 contributors to the skill, 83 to the repository."
+      }
+    },
     "testing": {
       "executed": true,
       "summary": "Partial execution. The skill's deterministic detector (the `npx impeccable detect` engine, binary v0.1.51 verified against the checksum pinned in the repo) was run in an isolated sandbox with an empty environment against a copy of Quiver's own source. The agent-facing playbooks (critique, polish, audit and so on) were not executed, and no with/without comparison of generated UI was run.",

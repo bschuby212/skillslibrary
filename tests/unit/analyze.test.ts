@@ -12,7 +12,7 @@ function skill(partial: Partial<Skill>): Skill {
     slug: "s", name: "s", description: "", summary: "", category: "qa", tags: [], kind: "skill", agents: ["claude-code"],
     author: { name: "a" }, source: { type: "custom" }, whenToUse: [], install: [], dependencies: [], examples: [],
     license: { spdx: "MIT", contentIncluded: false }, security: { risk: "low", notes: [] },
-    evaluation: { type: "none", rationale: "", pros: [], cons: [], community: [], history: [] },
+    evaluation: { type: "none", rationale: "", pros: [], cons: [], community: [], ratings: {}, history: [] },
     alternatives: [], flags: [], favorite: false, addedAt: "2026-01-01", content: null, ...partial,
   };
 }

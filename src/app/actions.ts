@@ -27,7 +27,7 @@ import {
 } from "@/lib/store";
 import type { SkillMeta } from "@/lib/types";
 
-export type ActionResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+export type ActionResult = { ok: true; slug?: string } | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -253,6 +253,8 @@ function buildEvaluation(form: SkillFormValues, previous?: SkillMeta): SkillMeta
     rationale: form.rationale,
     pros: form.pros.filter((p) => p.text).map(point),
     cons: form.cons.filter((p) => p.text).map(point),
+    // Criterion ratings are evidence-bound; the form doesn't edit them, so keep what was recorded.
+    ratings: prev?.ratings ?? {},
     community: form.community
       .filter((c) => c.title && c.url)
       .map((c) => {
@@ -373,7 +375,7 @@ export async function acceptDiscovery(slug: string): Promise<ActionResult> {
   await removeDiscovery(slug);
 
   revalidateLibrary();
-  return { ok: true };
+  return { ok: true, slug: finalSlug };
 }
 
 export async function dismissDiscovery(slug: string): Promise<ActionResult> {

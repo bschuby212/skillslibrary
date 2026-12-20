@@ -138,8 +138,8 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
         </Field>
 
         <fieldset>
-          <legend className="mb-2 text-[13px] font-medium">Supported agents</legend>
-          {errors.agents ? <p className="mb-2 text-[12.5px] text-danger">{errors.agents}</p> : null}
+          <legend className="mb-2 text-[14px] font-medium">Supported agents</legend>
+          {errors.agents ? <p className="mb-2 text-[12px] text-danger">{errors.agents}</p> : null}
           <div className="flex flex-wrap gap-2">
             {AGENTS.map((a) => {
               const checked = values.agents.includes(a);
@@ -147,7 +147,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
                 <label
                   key={a}
                   className={cx(
-                    "inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border px-3 text-[13px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring",
+                    "inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border px-3 text-[14px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring",
                     checked ? "border-fg/40 bg-bg-muted text-fg" : "border-border text-fg-muted hover:border-border-strong",
                   )}
                 >
@@ -183,13 +183,13 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
         {values.sourceType === "github" ? (
           <div className="grid gap-5 sm:grid-cols-3">
             <Field label="Repository" htmlFor="sourceRepo">
-              <input id="sourceRepo" value={values.sourceRepo} onChange={(e) => set("sourceRepo", e.target.value)} className={cx(inputClass, "font-mono text-[13px]")} placeholder="owner/repo" />
+              <input id="sourceRepo" value={values.sourceRepo} onChange={(e) => set("sourceRepo", e.target.value)} className={cx(inputClass, "font-mono text-[14px]")} placeholder="owner/repo" />
             </Field>
             <Field label="Path" htmlFor="sourcePath">
-              <input id="sourcePath" value={values.sourcePath} onChange={(e) => set("sourcePath", e.target.value)} className={cx(inputClass, "font-mono text-[13px]")} placeholder="skills/name" />
+              <input id="sourcePath" value={values.sourcePath} onChange={(e) => set("sourcePath", e.target.value)} className={cx(inputClass, "font-mono text-[14px]")} placeholder="skills/name" />
             </Field>
             <Field label="Pinned ref" hint="Commit or tag you reviewed." htmlFor="sourceRef">
-              <input id="sourceRef" value={values.sourceRef} onChange={(e) => set("sourceRef", e.target.value)} className={cx(inputClass, "font-mono text-[13px]")} placeholder="a1b2c3d" />
+              <input id="sourceRef" value={values.sourceRef} onChange={(e) => set("sourceRef", e.target.value)} className={cx(inputClass, "font-mono text-[14px]")} placeholder="a1b2c3d" />
             </Field>
           </div>
         ) : null}
@@ -203,7 +203,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
         </div>
         <div className="grid gap-5 sm:grid-cols-[10rem_1fr]">
           <Field label="License" hint="SPDX id" htmlFor="licenseSpdx">
-            <input id="licenseSpdx" value={values.licenseSpdx} onChange={(e) => set("licenseSpdx", e.target.value)} className={cx(inputClass, "font-mono text-[13px]")} placeholder="MIT" />
+            <input id="licenseSpdx" value={values.licenseSpdx} onChange={(e) => set("licenseSpdx", e.target.value)} className={cx(inputClass, "font-mono text-[14px]")} placeholder="MIT" />
           </Field>
           <Field label="License note" htmlFor="licenseNote">
             <input id="licenseNote" value={values.licenseNote} onChange={(e) => set("licenseNote", e.target.value)} className={inputClass} placeholder="Attribution required; mirrored unchanged." />
@@ -216,7 +216,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
           <LinesInput id="whenToUse" value={values.whenToUse} onChange={(v) => set("whenToUse", v)} rows={4} />
         </Field>
         <div>
-          <p className="mb-2 text-[13px] font-medium">Install steps</p>
+          <p className="mb-2 text-[14px] font-medium">Install steps</p>
           <div className="space-y-2">
             {values.install.map((step, i) => (
               <div key={i} className="grid gap-2 rounded-lg border border-border p-2 sm:grid-cols-[10rem_1fr_auto]">
@@ -232,7 +232,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
                   rows={Math.max(1, step.command.split("\n").length)}
                   value={step.command}
                   onChange={(e) => set("install", values.install.map((s, j) => (j === i ? { ...s, command: e.target.value } : s)))}
-                  className={cx(inputClass, "resize-none font-mono text-[12.5px]")}
+                  className={cx(inputClass, "resize-none font-mono text-[12px]")}
                   placeholder="npx skills add owner/repo --skill name"
                   spellCheck={false}
                 />
@@ -280,7 +280,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
             </select>
           </Field>
         </div>
-        <p className="-mt-2 text-[12.5px] text-fg-subtle">{EVALUATION_LABELS[values.evaluationType].meaning}</p>
+        <p className="-mt-2 text-[12px] text-fg-subtle">{EVALUATION_LABELS[values.evaluationType].meaning}</p>
         <Field label="Why" hint="A short explanation of the verdict." htmlFor="rationale">
           <textarea id="rationale" rows={3} value={values.rationale} onChange={(e) => set("rationale", e.target.value)} className={inputClass} />
         </Field>
@@ -289,8 +289,8 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
         <PointsEditor label="Cons" rows={values.cons} onChange={(rows) => set("cons", rows)} errors={errors} />
 
         <div>
-          <p className="mb-1 text-[13px] font-medium">Community feedback</p>
-          <p className="mb-2 text-[12.5px] text-fg-subtle">Real discussions only: Reddit threads, GitHub issues, reviews. Mark posts by the author as promotional.</p>
+          <p className="mb-1 text-[14px] font-medium">Community feedback</p>
+          <p className="mb-2 text-[12px] text-fg-subtle">Real discussions only: Reddit threads, GitHub issues, reviews. Mark posts by the author as promotional.</p>
           <div className="space-y-2">
             {values.community.map((item, i) => {
               const update = (patch: Partial<SkillFormValues["community"][number]>) =>
@@ -321,7 +321,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
                     </select>
                     <input aria-label={`Feedback ${i + 1} summary`} value={item.summary} onChange={(e) => update({ summary: e.target.value })} className={inputClass} placeholder="What they said, in a sentence" />
                   </div>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-fg-muted">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-fg-muted">
                     <input type="checkbox" checked={item.byAuthor} onChange={(e) => update({ byAuthor: e.target.checked })} className="size-3.5 accent-[var(--fg)]" />
                     Posted by the author or maintainers
                   </label>
@@ -329,7 +329,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
               );
             })}
           </div>
-          {errors.community ? <p className="mt-2 text-[12.5px] text-danger">{errors.community}</p> : null}
+          {errors.community ? <p className="mt-2 text-[12px] text-danger">{errors.community}</p> : null}
           <Button
             size="sm"
             className="mt-2"
@@ -343,7 +343,7 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
         <Field label="Independent testing" hint="What you tried, with and without the skill." htmlFor="testingSummary">
           <textarea id="testingSummary" rows={3} value={values.testingSummary} onChange={(e) => set("testingSummary", e.target.value)} className={inputClass} />
         </Field>
-        <label className="-mt-2 inline-flex cursor-pointer items-center gap-2 text-[13px] text-fg-muted">
+        <label className="-mt-2 inline-flex cursor-pointer items-center gap-2 text-[14px] text-fg-muted">
           <input type="checkbox" checked={values.testingExecuted} onChange={(e) => set("testingExecuted", e.target.checked)} className="size-3.5 accent-[var(--fg)]" />
           The skill was actually executed (not just read)
         </label>
@@ -353,16 +353,16 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
             id="alternatives"
             value={values.alternatives.join(", ")}
             onChange={(e) => set("alternatives", e.target.value.split(",").map((t) => t.trimStart()))}
-            className={cx(inputClass, "font-mono text-[13px]")}
+            className={cx(inputClass, "font-mono text-[14px]")}
             placeholder="frontend-design, web-design-guidelines"
           />
         </Field>
 
         <fieldset>
-          <legend className="mb-2 text-[13px] font-medium">Flags</legend>
+          <legend className="mb-2 text-[14px] font-medium">Flags</legend>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {FLAGS.map((flag) => (
-              <label key={flag} className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-fg-muted">
+              <label key={flag} className="inline-flex cursor-pointer items-center gap-2 text-[14px] text-fg-muted">
                 <input
                   type="checkbox"
                   checked={values.flags.includes(flag)}
@@ -397,22 +397,22 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
           rows={18}
           value={values.content}
           onChange={(e) => set("content", e.target.value)}
-          className={cx(inputClass, "font-mono text-[12.5px] leading-6")}
+          className={cx(inputClass, "font-mono text-[12px] leading-6")}
           spellCheck={false}
           placeholder={"---\nname: my-skill\ndescription: What it does and when to use it.\n---\n\n# My Skill\n\nInstructions…"}
         />
         {values.content.trim() ? (
           <div className="rounded-lg border border-border px-4 py-3" aria-live="polite">
-            <p className="text-[13px] font-medium">
+            <p className="text-[14px] font-medium">
               Automated scan · <span className="font-normal text-fg-muted">{findings.length ? `${findings.length} to review` : "nothing obvious found"}</span>
             </p>
             {findings.length ? (
               <ul className="mt-2 space-y-1.5">
                 {findings.map((f) => (
-                  <li key={f.id} className="flex items-center gap-2 text-[13px] text-fg-muted">
+                  <li key={f.id} className="flex items-center gap-2 text-[14px] text-fg-muted">
                     <Dot tone={f.severity === "high" ? "danger" : f.severity === "medium" ? "warn" : "muted"} />
                     {f.title}
-                    <span className="font-mono text-[11.5px] text-fg-subtle">line {f.line}</span>
+                    <span className="font-mono text-[12px] text-fg-subtle">line {f.line}</span>
                   </li>
                 ))}
               </ul>
@@ -423,18 +423,18 @@ export function SkillForm({ initial, categories, suggestedCategories = [], submi
 
       <div className="sticky bottom-0 -mx-4 flex flex-col-reverse gap-3 border-t border-border bg-bg/90 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between lg:-mx-10 lg:px-10">
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-5">
-        <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-fg-muted">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-[14px] text-fg-muted">
           <input type="checkbox" checked={values.markEvaluated} onChange={(e) => set("markEvaluated", e.target.checked)} className="size-3.5 accent-[var(--fg)]" />
           Re-evaluated today
         </label>
-        <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-fg-muted">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-[14px] text-fg-muted">
           <input type="checkbox" checked={values.markVerified} onChange={(e) => set("markVerified", e.target.checked)} className="size-3.5 accent-[var(--fg)]" />
           Source verified today
         </label>
         </div>
         <div className="flex items-center gap-2">
           {formError ? (
-            <p role="alert" className="mr-2 text-[13px] text-danger">
+            <p role="alert" className="mr-2 text-[14px] text-danger">
               {formError}
             </p>
           ) : null}
@@ -455,7 +455,7 @@ function FormSection({ title, description, children }: { title: string; descript
     <section className="grid gap-6 md:grid-cols-[13rem_1fr] md:gap-10">
       <div>
         <h2 className="text-[14px] font-semibold">{title}</h2>
-        <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">{description}</p>
+        <p className="mt-1 text-[14px] leading-relaxed text-fg-muted">{description}</p>
       </div>
       <div className="min-w-0 space-y-5">{children}</div>
     </section>
@@ -466,7 +466,7 @@ function Field({ label, hint, error, htmlFor, children }: { label: string; hint?
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={htmlFor} className="text-[13px] font-medium">
+        <label htmlFor={htmlFor} className="text-[14px] font-medium">
           {label}
         </label>
         {hint && !error ? <span className="text-[12px] text-fg-subtle">{hint}</span> : null}
@@ -484,7 +484,7 @@ function LinesInput({ id, value, onChange, rows, mono }: { id: string; value: st
       rows={rows}
       value={value.join("\n")}
       onChange={(e) => onChange(e.target.value.split("\n"))}
-      className={cx(inputClass, mono && "font-mono text-[12.5px]")}
+      className={cx(inputClass, mono && "font-mono text-[12px]")}
     />
   );
 }
@@ -503,8 +503,8 @@ function PointsEditor({
   const key = label.toLowerCase();
   return (
     <div>
-      <p className="mb-1 text-[13px] font-medium">{label}</p>
-      <p className="mb-2 text-[12.5px] text-fg-subtle">Add a source link when the point comes from someone else. Unlinked points read as your own assessment.</p>
+      <p className="mb-1 text-[14px] font-medium">{label}</p>
+      <p className="mb-2 text-[12px] text-fg-subtle">Add a source link when the point comes from someone else. Unlinked points read as your own assessment.</p>
       <div className="space-y-2">
         {rows.map((row, i) => (
           <div key={i} className="grid gap-2 sm:grid-cols-[1fr_14rem_auto]">
@@ -519,7 +519,7 @@ function PointsEditor({
               type="url"
               value={row.sourceUrl}
               onChange={(e) => onChange(rows.map((r, j) => (j === i ? { ...r, sourceUrl: e.target.value } : r)))}
-              className={cx(inputClass, "font-mono text-[12.5px]")}
+              className={cx(inputClass, "font-mono text-[12px]")}
               placeholder="Source URL (optional)"
             />
             <Button variant="ghost" size="sm" aria-label={`Remove ${label.toLowerCase()} ${i + 1}`} onClick={() => onChange(rows.filter((_, j) => j !== i))}>
@@ -528,7 +528,7 @@ function PointsEditor({
           </div>
         ))}
       </div>
-      {errors[key] ? <p className="mt-2 text-[12.5px] text-danger">{errors[key]}</p> : null}
+      {errors[key] ? <p className="mt-2 text-[12px] text-danger">{errors[key]}</p> : null}
       <Button size="sm" className="mt-2" onClick={() => onChange([...rows, { text: "", sourceLabel: "", sourceUrl: "" }])}>
         <Plus />
         Add {label === "Pros" ? "pro" : "con"}

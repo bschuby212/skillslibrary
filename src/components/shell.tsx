@@ -18,7 +18,6 @@ export type ShellData = {
 
 const NAV = [
   { href: "/skills", label: "Library" },
-  { href: "/collections", label: "Collections" },
   { href: "/discover", label: "Discover" },
   { href: "/guide", label: "Guide" },
 ] as const;
@@ -52,7 +51,7 @@ export function Shell({ data, children }: { data: ShellData; children: ReactNode
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/72">
+      <header className="sticky top-0 z-30 border-b border-border bg-bg">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 lg:px-10">
           <Link href="/" className="-ml-1 flex h-9 items-center rounded-md px-1 text-brand" aria-label="Quiver, home">
             <QuiverLogo className="h-[19px] w-auto" />
@@ -65,13 +64,13 @@ export function Shell({ data, children }: { data: ShellData; children: ReactNode
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cx(
-                  "relative inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] transition-colors",
+                  "relative inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[14px] transition-colors",
                   isActive(item.href) ? "text-fg" : "text-fg-muted hover:text-fg",
                 )}
               >
                 {item.label}
                 {item.href === "/discover" && data.discovery ? (
-                  <span className="font-mono text-[11px] tabular-nums text-fg-subtle">{data.discovery}</span>
+                  <span className="font-mono text-[12px] tabular-nums text-fg-subtle">{data.discovery}</span>
                 ) : null}
                 {isActive(item.href) ? <span aria-hidden className="absolute inset-x-2.5 -bottom-[11px] h-px bg-fg" /> : null}
               </Link>
@@ -113,7 +112,7 @@ export function Shell({ data, children }: { data: ShellData; children: ReactNode
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cx("flex h-12 items-center justify-between text-[15px]", isActive(item.href) ? "font-medium text-fg" : "text-fg-muted")}
+                  className={cx("flex h-12 items-center justify-between text-[16px]", isActive(item.href) ? "font-medium text-fg" : "text-fg-muted")}
                 >
                   {item.label}
                   {item.href === "/discover" && data.discovery ? (
@@ -135,18 +134,6 @@ export function Shell({ data, children }: { data: ShellData; children: ReactNode
       <main id="main" className="min-w-0 flex-1">
         {children}
       </main>
-
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-[12.5px] text-fg-subtle sm:flex-row sm:items-center sm:justify-between lg:px-10">
-          <p>
-            {data.total} skills, each traced to its source. Evaluations say whether they were tested or only reviewed.
-          </p>
-          <nav aria-label="Footer" className="flex gap-4">
-            <Link href="/guide#verdicts" className="hover:text-fg">How skills are evaluated</Link>
-            <Link href="/discover" className="hover:text-fg">Discovery queue</Link>
-          </nav>
-        </div>
-      </footer>
     </div>
   );
 }

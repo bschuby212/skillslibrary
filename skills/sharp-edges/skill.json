@@ -101,6 +101,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Finds dangerous API designs; niche for product UI work."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only, read-only tools."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Specific patterns with examples; long (293 lines)."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Sep 16, 2026; 4 contributors to the skill, 65 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

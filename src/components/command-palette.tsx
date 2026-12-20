@@ -91,7 +91,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
       <button
         type="button"
         onClick={open}
-        className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-bg-subtle px-2.5 text-[13px] text-fg-subtle transition-colors hover:border-border-strong hover:text-fg-muted md:flex"
+        className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-bg-subtle px-2.5 text-[14px] text-fg-subtle transition-colors hover:border-border-strong hover:text-fg-muted md:flex"
       >
         <Search className="size-3.5" aria-hidden />
         <span className="flex-1 text-left">Search skills…</span>
@@ -120,7 +120,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="Search by name, category or description"
-            className="h-12 flex-1 bg-transparent text-[15px] placeholder:text-fg-subtle focus:outline-none focus-visible:outline-none"
+            className="h-12 flex-1 bg-transparent text-[16px] placeholder:text-fg-subtle focus:outline-none focus-visible:outline-none"
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-results"
@@ -157,7 +157,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
           )}
         </ul>
 
-        <div className="flex items-center gap-4 border-t border-border px-4 py-2 text-[11.5px] text-fg-subtle">
+        <div className="flex items-center gap-4 border-t border-border px-4 py-2 text-[12px] text-fg-subtle">
           <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> navigate</span>
           <span className="flex items-center gap-1.5"><Kbd><CornerDownLeft className="size-3" /></Kbd> open</span>
         </div>

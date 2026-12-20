@@ -91,7 +91,7 @@
         "text": "Directly targets the generic, templated look that AI-built UI tends to have"
       },
       {
-        "text": "Includes a plan \u2192 build \u2192 critique loop instead of one-shot generation"
+        "text": "Includes a plan → build → critique loop instead of one-shot generation"
       },
       {
         "text": "No dependencies and only 71 lines, so it costs little context"
@@ -109,6 +109,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Moves generated UI away from templated defaults; applies to almost every interface task."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clear, opinionated direction; no concrete tokens or checks."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Sep 3, 2026; 3 contributors to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

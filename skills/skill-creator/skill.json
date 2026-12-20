@@ -104,6 +104,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "The reference workflow for writing skills; only needed when authoring them."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Eval tooling depends on bundled Python scripts and subagents."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Comprehensive authoring and eval workflow; long (485 lines)."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Apr 20, 2026; 5 contributors to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",

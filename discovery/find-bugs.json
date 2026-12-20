@@ -57,7 +57,10 @@
     "skillContributors": 1,
     "commit": "c6bfe45"
   },
-  "alternatives": [],
+  "alternatives": [
+    "differential-review",
+    "requesting-code-review"
+  ],
   "flags": [],
   "addedAt": "2026-12-20",
   "evaluation": {

@@ -100,6 +100,28 @@
       }
     ],
     "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "weak",
+        "basis": "analysis",
+        "note": "Preset themes trend generic, working against distinctive design."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Theme files sit outside SKILL.md and must be installed from source."
+      },
+      "documentation": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "The process is clear, but the themes themselves are outside SKILL.md."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Last changed Apr 20, 2026; 2 contributors to the skill, 17 to the repository."
+      }
+    },
     "testing": {
       "executed": false,
       "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
