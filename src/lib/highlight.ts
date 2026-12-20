@@ -5,7 +5,7 @@ const LANGS = ["bash", "shell", "markdown", "json", "yaml", "typescript", "tsx",
 let highlighter: Promise<Highlighter> | null = null;
 
 function getHighlighter() {
-  highlighter ??= createHighlighter({ themes: ["github-light", "github-dark-dimmed"], langs: [...LANGS] });
+  highlighter ??= createHighlighter({ themes: ["github-light-default", "github-dark-dimmed"], langs: [...LANGS] });
   return highlighter;
 }
 
@@ -21,7 +21,7 @@ export async function highlight(code: string, lang?: string): Promise<string> {
   const h = await getHighlighter();
   return h.codeToHtml(code, {
     lang: normalizeLang(lang),
-    themes: { light: "github-light", dark: "github-dark-dimmed" },
+    themes: { light: "github-light-default", dark: "github-dark-dimmed" },
     defaultColor: false,
   });
 }

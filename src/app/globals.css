@@ -113,6 +113,11 @@
   color: var(--shiki-light);
   background-color: transparent !important;
 }
+/* github-light-default's comment grey is 4.3:1 on the code background; use
+   Primer's muted grey so every token meets WCAG AA (4.5:1). */
+.shiki span[style*="--shiki-light:#6E7781" i] {
+  color: #59636e;
+}
 .dark .shiki,
 .dark .shiki span {
   color: var(--shiki-dark);
@@ -141,7 +146,6 @@
   margin-right: 1rem;
   text-align: right;
   color: var(--fg-subtle);
-  opacity: 0.6;
   user-select: none;
 }
 
@@ -149,6 +153,20 @@
 .code-block [data-wrap="true"] pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* A wrapped command continues on an indented line, so it never reads as two
+   commands. With a prompt, continuations line up under the command text. */
+.code-block [data-wrap="true"] .line {
+  display: inline-block;
+  width: 100%;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+.code-block [data-wrap="true"][data-prompt="true"] .line:not(:empty)::before {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 0;
+  text-indent: 0;
 }
 
 /* Shell prompts on install commands, without them being copied. */

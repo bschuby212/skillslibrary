@@ -160,7 +160,7 @@ function Group({
                         {overlaps.map((slug, i) => (
                           <span key={slug}>
                             {i ? ", " : ""}
-                            <Link href={`/skills/${slug}`} className="text-fg underline-offset-2 hover:underline">
+                            <Link href={`/skills/${slug}`} className="text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg">
                               {names.get(slug) ?? slug}
                             </Link>
                           </span>

@@ -231,7 +231,7 @@ function ReviewPanel({ draft }: { draft: ImportDraft }) {
           <ul className="mt-1.5 space-y-1 text-[14px] text-fg-muted">
             {duplicates.map((d) => (
               <li key={d.slug}>
-                <Link href={`/skills/${d.slug}`} className="font-medium text-fg underline-offset-2 hover:underline" target="_blank">
+                <Link href={`/skills/${d.slug}`} className="font-medium text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg" target="_blank">
                   {d.name}
                 </Link>{" "}
                 · {d.reason}

@@ -179,7 +179,7 @@ export default async function SkillPage({ params }: Params) {
             </div>
             <p className="mt-4 text-[14px] leading-6 text-fg-muted">
               Security and compatibility are judged separately so strong ratings can’t hide them:{" "}
-              <a href="#security" className="text-fg underline-offset-2 hover:underline">
+              <a href="#security" className="text-fg underline decoration-fg/30 underline-offset-2 hover:decoration-fg">
                 {skill.security.risk === "high" ? "high risk" : skill.security.risk === "medium" ? "review needed" : "low risk"}
               </a>
               , works with {skill.agents.map((a) => AGENT_LABELS[a]).join(", ")}.
@@ -268,8 +268,8 @@ export default async function SkillPage({ params }: Params) {
                   <h3 className="mt-10 text-[16px] font-semibold">Example prompts</h3>
                   <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-code">
                     {skill.examples.map((example) => (
-                      <li key={example} className="flex items-center justify-between gap-3 py-1.5 pl-4 pr-1.5">
-                        <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-[14px] leading-7 text-fg [scrollbar-width:none]">{example}</code>
+                      <li key={example} className="flex items-start justify-between gap-3 py-1.5 pl-4 pr-1.5">
+                        <code className="min-w-0 whitespace-pre-wrap break-words py-0.5 font-mono text-[14px] leading-6 text-fg">{example}</code>
                         <CopyButton value={example} label={`Copy prompt: ${example}`} code />
                       </li>
                     ))}

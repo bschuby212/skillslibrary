@@ -362,7 +362,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
         <>
           <div className="mt-6">
             <SkillRowHeader variant={view} />
-            <ul>
+            <ul aria-label="Skills">
               {results.slice(0, visible).map((s) => (
                 <SkillRow
                   key={s.slug}
@@ -536,6 +536,7 @@ function Select({
     <label className={cx("relative min-w-0", className)}>
       <span className="sr-only">{label}</span>
       <select
+        aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={cx(

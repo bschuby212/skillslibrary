@@ -1,54 +1,79 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("skill detail", () => {
-  test("shows verdict, evidence and honest disclosure", async ({ page }) => {
+  test("shows verdict, ratings, pros and cons with honest disclosure", async ({ page }) => {
     await page.goto("/skills/frontend-design");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("frontend-design");
-    await expect(page.getByText("Analysis only").first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Pros" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Cons" })).toBeVisible();
-    await expect(page.getByText("No independent user feedback has been found")).toBeVisible();
+
+    const evaluation = page.getByRole("region", { name: "Evaluation" });
+    await expect(evaluation.getByText("Recommended").first()).toBeVisible();
+    await expect(evaluation.getByText("Analysis only").first()).toBeVisible();
+    // Results can't be judged from instructions, so these stay unrated.
+    await expect(evaluation.getByText("Needs an executed test or independent user reports").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "How ratings work" })).toHaveAttribute("href", "/guide#ratings");
+
+    await expect(page.getByRole("heading", { name: "Pros", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Cons", exact: true })).toBeVisible();
+    await expect(page.getByText(/No independent user feedback has been found yet, so these points are Claude’s own assessment/)).toBeVisible();
     await expect(page.getByText("Not executed: instruction-level review")).toBeVisible();
-    await expect(page.getByText("Counted from the repository’s git history")).toBeVisible();
+    await expect(page.getByText(/Counted from git history/)).toBeVisible();
   });
 
-  test("copy install puts the command on the clipboard", async ({ page, context }) => {
+  test("tested skills show their executed results and test-based ratings", async ({ page }) => {
+    await page.goto("/skills/impeccable");
+    await expect(page.getByText("Executed in an isolated environment")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Evaluation" }).getByText("Independent test").first()).toBeVisible();
+    await expect(page.getByText("6 of 6 rated").first()).toBeVisible();
+  });
+
+  test("copy install puts the selected agent's command on the clipboard", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/skills/frontend-design");
-    await page.getByRole("button", { name: "Copy install" }).click();
-    await expect(page.getByRole("button", { name: "Copied" }).first()).toBeVisible();
-    const text = await page.evaluate(() => navigator.clipboard.readText());
-    expect(text).toContain("/plugin marketplace add anthropics/skills");
+    const install = page.getByRole("complementary", { name: "Install and details" });
+    await install.getByRole("button", { name: "Copy Claude Code command" }).click();
+    await expect(install.getByRole("button", { name: "Copied" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills");
+  });
+
+  test("two install options render as tabs; many render as an agent picker", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/skills/frontend-design");
+    const install = page.getByRole("complementary", { name: "Install and details" });
+    await install.getByRole("tab", { name: "Other agents" }).click();
+    await expect(install.getByRole("tab", { name: "Other agents" })).toHaveAttribute("aria-selected", "true");
+    await expect(install.getByText("npx skills add anthropics/skills --skill frontend-design")).toBeVisible();
+
+    await page.goto("/skills/brainstorming");
+    const picker = page.getByRole("complementary", { name: "Install and details" }).getByLabel("Install with");
+    await picker.selectOption({ label: "Cursor" });
+    await page.getByRole("button", { name: "Copy Cursor command" }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^npx skills add .+ -a cursor$/);
+  });
+
+  test("original instructions switch between formatted and source", async ({ page }) => {
+    await page.goto("/skills/frontend-design");
+    await page.getByRole("tab", { name: "SKILL.md source" }).click();
+    await expect(page.getByRole("tab", { name: "SKILL.md source" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("skills/frontend-design/SKILL.md").first()).toBeVisible();
   });
 
   test("external source link opens safely in a new tab", async ({ page }) => {
     await page.goto("/skills/frontend-design");
-    const link = page.getByRole("link", { name: "View source" });
+    const link = page.getByRole("link", { name: /View source/ });
     await expect(link).toHaveAttribute("href", "https://github.com/anthropics/skills/tree/main/skills/frontend-design");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
   });
 
-  test("install tabs and SKILL.md source/preview switch", async ({ page }) => {
-    await page.goto("/skills/frontend-design");
-    await page.getByRole("tab", { name: "skills CLI" }).click();
-    await expect(page.getByText("npx skills add anthropics/skills --skill frontend-design")).toBeVisible();
-
-    await page.getByRole("button", { name: "Show full SKILL.md" }).click();
-    await expect(page.getByRole("button", { name: "Collapse SKILL.md" })).toBeVisible();
-    await page.getByRole("tab", { name: "Source" }).click();
-    await expect(page.getByText("skills/frontend-design/SKILL.md")).toBeVisible();
-  });
-
   test("unlicensed skills link out instead of mirroring content", async ({ page }) => {
     await page.goto("/skills/web-design-guidelines");
-    await expect(page.getByText("Content not mirrored")).toBeVisible();
+    await expect(page.getByText(/Not mirrored\./)).toBeVisible();
     await expect(page.getByRole("button", { name: "Copy SKILL.md" })).toHaveCount(0);
   });
 
   test("alternatives link to related skills", async ({ page }) => {
     await page.goto("/skills/frontend-design");
-    const section = page.locator("section", { has: page.getByRole("heading", { name: "Alternatives" }) });
+    const section = page.getByRole("region", { name: "Alternatives" });
     await section.getByRole("link", { name: "web-design-guidelines" }).click();
     await expect(page).toHaveURL(/web-design-guidelines$/);
   });
@@ -56,16 +81,18 @@ test.describe("skill detail", () => {
   test("favorite persists across reloads and appears in Favorites", async ({ page }) => {
     await page.goto("/skills/mcp-builder");
     await page.getByRole("button", { name: "Favorite", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Favorited" })).toBeVisible();
+    const toggled = page.getByRole("button", { name: "Favorited" });
+    await expect(toggled).toHaveAttribute("aria-pressed", "true");
     await page.waitForLoadState("networkidle");
     await page.reload();
-    await expect(page.getByRole("button", { name: "Favorited" })).toBeVisible();
+    await expect(toggled).toHaveAttribute("aria-pressed", "true");
 
     await page.goto("/skills?filter=favorites");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Favorites");
     await expect(page.getByRole("link", { name: "mcp-builder" })).toBeVisible();
     await page.getByRole("button", { name: "Remove from favorites" }).click();
     await page.waitForLoadState("networkidle");
     await page.reload();
-    await expect(page.getByText("Nothing here yet")).toBeVisible();
+    await expect(page.getByText("No favorites yet")).toBeVisible();
   });
 });

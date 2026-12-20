@@ -70,7 +70,8 @@ test.describe("managing skills", () => {
     await page.getByLabel("New category name").fill("Handoff");
     await page.getByRole("button", { name: "Add to library" }).click();
     await expect(page).toHaveURL(/\/skills\/my-handoff-checklist$/);
-    await expect(page.getByRole("complementary", { name: "Library navigation" }).getByRole("link", { name: /^Handoff/ })).toBeVisible();
+    await page.goto("/skills");
+    await expect(page.getByRole("navigation", { name: "Categories" }).getByRole("button", { name: /^Handoff/ })).toBeVisible();
   });
 
   test("rejects invalid GitHub and X URLs", async ({ page }) => {
@@ -99,7 +100,7 @@ test.describe("managing skills", () => {
     await page.getByLabel("Repository or skill folder URL").fill("https://github.com/anthropics/skills/tree/main/skills/frontend-design");
     await page.getByRole("button", { name: "Fetch" }).click();
     await expect(page.getByLabel("Name")).toHaveValue("frontend-design", { timeout: 20_000 });
-    await expect(page.getByLabel("License")).toHaveValue("Apache-2.0");
+    await expect(page.getByLabel("License", { exact: true })).toHaveValue("Apache-2.0");
     await expect(page.getByText("Possible duplicate")).toBeVisible();
   });
 

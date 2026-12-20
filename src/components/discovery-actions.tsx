@@ -34,13 +34,15 @@ export function DiscoveryActions({ slug, name, writable }: { slug: string; name:
 
   return (
     <div className="flex flex-wrap items-center gap-2 lg:flex-col lg:items-stretch">
-      <Button size="md" variant="secondary" disabled={!writable || pending} onClick={add} aria-label={`Add ${name} to the library`}>
+      <Button size="md" variant="secondary" disabled={!writable || pending} onClick={add}>
         <Check />
         Add to library
+        <span className="sr-only">: {name}</span>
       </Button>
-      <Button size="md" variant="ghost" disabled={!writable || pending} onClick={dismiss} aria-label={`Dismiss ${name}`}>
+      <Button size="md" variant="ghost" disabled={!writable || pending} onClick={dismiss}>
         <X />
         Dismiss
+        <span className="sr-only">: {name}</span>
       </Button>
       {error ? (
         <span role="alert" className="text-[12px] text-danger-text">
