@@ -208,10 +208,6 @@ export function AddSkill({ categories, initialMethod }: { categories: Category[]
           </p>
         ) : null}
       </form>
-
-      <p className="text-[12px] text-fg-subtle">
-        Found it in a list or directory? Check <Link href="/discover" className="underline underline-offset-2 hover:text-fg">Discover</Link> first, it may already be queued.
-      </p>
     </div>
   );
 }

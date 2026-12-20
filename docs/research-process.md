@@ -10,7 +10,7 @@ Sources, in rough order of signal:
 
 1. Repositories you name, and the repositories of practitioners already in the library.
 2. Official skill collections from tool and platform makers (Anthropic, Vercel, Supabase, Cloudflare, Sentry, Expo, Figma, Google, OpenAI, Stripe).
-3. Directories and awesome lists. Use these to discover candidates only, never to import in bulk.
+3. Directories and awesome lists. Use these to find candidates only, never to import in bulk.
 4. Community discussion (Reddit, GitHub issues and discussions, X, blogs), mainly as evidence about skills already found.
 
 Look past popularity. A small repository with precise instructions beats a starred one with vague prompts.
@@ -25,7 +25,7 @@ Before a candidate goes anywhere:
 - Read the license. If it doesn't allow redistribution, or attaches conditions such as NonCommercial or ShareAlike, set `contentIncluded: false` and link to the source instead of mirroring.
 - Evaluate each skill on its own, even when a repository holds dozens. Don't give a whole repository one verdict.
 
-Verified but unevaluated candidates go to `discovery/` with a one-line rationale explaining why they might matter to a design-engineering workflow.
+Candidates that are verified but not worth evaluating yet aren't added to the app. They're listed under *Considered, not added* in the latest pass below, with a one-line reason.
 
 ## 3. Review for safety
 
@@ -75,7 +75,7 @@ Scope: the 32 repositories you listed, plus five found while researching them.
 
 - All 37 repositories cloned with full history. Commit counts, contributors and last-change dates come from git, for the repository and for each skill's folder.
 - Each `SKILL.md`, its frontmatter, bundled files and license read; hooks and scripts reviewed by reading.
-- 42 skills evaluated into the library. 24 verified candidates in Discover, unevaluated.
+- 42 skills evaluated into the library. 24 more verified and considered, but not added (listed below).
 - Two skills partly executed in an isolated sandbox with an empty environment:
   - **Impeccable:** its detector ran on Quiver's own source.
   - **Sentry's skill-scanner:** ran against five real skills and a planted malicious fixture.
@@ -91,7 +91,7 @@ Scope: the 32 repositories you listed, plus five found while researching them.
 
 ### Repository coverage
 
-| Repository | In library | In Discover | Notes |
+| Repository | In library | Considered | Notes |
 | --- | --- | --- | --- |
 | anthropics/skills | 8 | 1 | Evaluated skill by skill; the bundle installs as one plugin |
 | pbakaus/impeccable | 1 | 0 | Detector executed |
@@ -122,11 +122,42 @@ Scope: the 32 repositories you listed, plus five found while researching them.
 | coreyhaines31/marketingskills | 0 | 1 | |
 | AccessLint/skills | 1 | 0 | |
 | smukh/a11y-agent-skills | 0 | 1 | Overlaps AccessLint |
-| VoltAgent/claude-code-skills | 0 | 0 | A README-only directory; used for discovery |
-| finfin/awesome-frontend-skills | 0 | 0 | A README-only list with no license; used for discovery |
+| VoltAgent/claude-code-skills | 0 | 0 | A README-only directory; used to find candidates |
+| finfin/awesome-frontend-skills | 0 | 0 | A README-only list with no license; used to find candidates |
 | agentskills/agentskills | 0 | 0 | The Agent Skills specification, which Quiver's format follows |
 | storybookjs/skills | 0 | 1 | Found beyond the list |
 | greensock/gsap-skills | 0 | 1 | Found beyond the list |
 | cloudai-x/threejs-skills | 0 | 1 | Found beyond the list |
 | addyosmani/web-quality-skills | 0 | 1 | Found beyond the list |
 | GoogleChrome/modern-web-guidance | 0 | 1 | Found beyond the list |
+
+### Considered, not added
+
+Verified at their source but not evaluated: each overlaps a stronger skill already in the library, serves a narrow case, or has a license that stops it being mirrored. The reasons below were written at review time. To add one, import it from its link and evaluate it like any other skill.
+
+| Skill | Repository | Why it was considered |
+| --- | --- | --- |
+| [accessibility-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering) | addyosmani/agent-skills | Audits and fixes WCAG 2.2 AA issues with axe-core or pa11y via a bundled script. Overlaps with the AccessLint audit; compare remediation quality before adding. |
+| [animate](https://github.com/emilkowalski/skills/tree/main/skills/animate) | emilkowalski/skills | Construction counterpart to review-animations: builds motion in the order that decides whether it feels right, and sometimes concludes nothing should animate. |
+| [canvas-design](https://github.com/anthropics/skills/tree/main/skills/canvas-design) | anthropics/skills | Static visual pieces (posters, covers) with a design-philosophy-first approach. Possibly redundant with frontend-design for your work; worth comparing before adding. |
+| [copywriting](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting) | coreyhaines31/marketingskills | Landing-page copy is often what makes AI-built sites feel generic. One of 40+ marketing skills in a very active repo; worth testing on a real page. |
+| [deploy-to-vercel](https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel) | vercel-labs/agent-skills | Shortens the gap between a finished prototype and a shareable URL. Overlaps with doing it by hand, so it needs testing before earning a place. |
+| [find-bugs](https://github.com/getsentry/skills/tree/main/skills/find-bugs) | getsentry/skills | Short branch-review checklist from Sentry. Likely redundant with requesting-code-review and differential-review; keep only if it finds things they miss. |
+| [frontend-ui-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering) | addyosmani/agent-skills | Broad production-UI guidance (layout, state, WCAG). Heavy overlap with frontend-design plus impeccable; evaluate whether it adds anything distinct. |
+| [gsap-core](https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core) | greensock/gsap-skills | Found beyond the provided list (via awesome-frontend-skills). Official GreenSock skill; covers matchMedia for reduced motion. Last updated March 2026. |
+| [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) | mattpocock/skills | Finds 'deepening' refactors and renders an HTML report. Depends on sibling skills (codebase-design, grilling), so it only works with the bundle installed. |
+| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/main/skills/modern-web-guidance) | GoogleChrome/modern-web-guidance | Found beyond the provided list. Chrome team's searchable guides on current web-platform features (popover, anchor positioning, view transitions). Its description demands to run first on every frontend task, which is pushy. |
+| [playwright](https://github.com/openai/skills/tree/main/skills/.curated/playwright) | openai/skills | Drives a real browser through playwright-cli for agent-led QA. Third option alongside webapp-testing and agent-browser; worth a side-by-side. |
+| [prd-development](https://github.com/deanpeters/Product-Manager-Skills/tree/main/skills/prd-development) | deanpeters/Product-Manager-Skills | Writing PRDs is part of your own workflow, and nothing in the library covers it end to end. A 675-line workflow with a template and examples, iterated over 10 commits; the license means it's read at the source rather than mirrored. |
+| [remotion-best-practices](https://github.com/remotion-dev/skills/tree/main/skills/remotion-best-practices) | remotion-dev/skills | Official router for programmatic video in React. Relevant for product demo videos; Remotion requires a company license for larger teams, and the repo declares no license for the skills. |
+| [research-synthesis](https://github.com/deanpeters/Product-Manager-Skills/tree/main/skills/research-synthesis) | deanpeters/Product-Manager-Skills | UX research synthesis is a gap in the library. Traces every insight back to the notes behind it and lists what the research doesn't show, which suits evidence-first work. New (one commit, November 2026), so it needs testing on real notes. |
+| [semgrep-rule-creator](https://github.com/trailofbits/skills/tree/main/plugins/semgrep-rule-creator/skills/semgrep-rule-creator) | trailofbits/skills | Turns a security or code-quality concern you keep catching in review into an automated Semgrep rule with test cases. |
+| [accessibility-audit](https://github.com/smukh/a11y-agent-skills/tree/main/skills/accessibility-audit) | smukh/a11y-agent-skills | A compact (48 lines) audit skill that insists on deterministic browser evidence and explicit manual-review limits. Small project (10 commits), so maintenance is a question. |
+| [design-md](https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-utilities/skills/design-md) | google-labs-code/stitch-skills | Generates a DESIGN.md design-system file, a format impeccable and hallmark also read. Useful if you adopt Google Stitch; most other Stitch skills need the Stitch MCP server. |
+| [stripe-best-practices](https://github.com/stripe/ai/tree/main/providers/agent-plugins/plugin/skills/stripe-best-practices) | stripe/ai | Official, updated the day before review (2026-12-19). Only relevant once a project takes payments. |
+| [threejs-shaders](https://github.com/cloudai-x/threejs-skills/tree/main/skills/threejs-shaders) | cloudai-x/threejs-skills | Found beyond the provided list. Part of a Three.js skill set covering shaders, materials and performance, relevant to WebGL work like Quiver's hero. Small project. |
+| [using-git-worktrees](https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees) | obra/superpowers | Lets agents work on a feature in isolation without disturbing your main checkout, useful when running several agent tasks at once. |
+| [vercel-optimize](https://github.com/vercel-labs/agent-skills/tree/main/skills/vercel-optimize) | vercel-labs/agent-skills | Most of your shipped sites will likely deploy on Vercel. This audits real metrics (Core Web Vitals, function usage, caching) before touching code, which matches Quiver's evidence-first stance. |
+| [web-quality-audit](https://github.com/addyosmani/web-quality-skills/tree/main/skills/web-quality-audit) | addyosmani/web-quality-skills | Found beyond the provided list. Umbrella audit across performance, accessibility, SEO and best practices. Overlaps web-perf; may suit a single pre-launch pass. |
+| [write-stories](https://github.com/storybookjs/skills/tree/main/plugins/claude/skills/write-stories) | storybookjs/skills | Found beyond the provided list. Official Storybook skills for writing stories and component docs. Only five commits so far and no declared license. |
+| [writing-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/writing-guidelines) | vercel-labs/agent-skills | UI copy and documentation quality matter to design work. Reviews prose against Vercel's handbook (voice, structure, typography). Upstream declares no license. |

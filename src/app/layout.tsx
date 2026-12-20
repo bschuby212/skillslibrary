@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Shell, type ShellData } from "@/components/shell";
 import { ThemeProvider } from "@/components/theme";
-import { getCategories, isWritable, listDiscovery, listSkills } from "@/lib/store";
+import { getCategories, isWritable, listSkills } from "@/lib/store";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,12 +23,11 @@ export const viewport: Viewport = {
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [skills, discovery, categories] = await Promise.all([listSkills(), listDiscovery(), getCategories()]);
+  const [skills, categories] = await Promise.all([listSkills(), getCategories()]);
   const categoryName = new Map(categories.map((c) => [c.slug, c.name]));
 
   const data: ShellData = {
     total: skills.length,
-    discovery: discovery.length,
     palette: skills.map((s) => ({ slug: s.slug, name: s.name, description: s.description, category: categoryName.get(s.category) ?? s.category })),
     writable: isWritable(),
   };

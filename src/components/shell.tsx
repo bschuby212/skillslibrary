@@ -11,14 +11,12 @@ import { buttonClass, cx } from "./ui";
 
 export type ShellData = {
   total: number;
-  discovery: number;
   palette: PaletteItem[];
   writable: boolean;
 };
 
 const NAV = [
   { href: "/skills", label: "Library" },
-  { href: "/discover", label: "Discover" },
   { href: "/guide", label: "Guide" },
 ] as const;
 
@@ -69,9 +67,6 @@ export function Shell({ data, children }: { data: ShellData; children: ReactNode
                 )}
               >
                 {item.label}
-                {item.href === "/discover" && data.discovery ? (
-                  <span className="font-mono text-[12px] tabular-nums text-fg-subtle">{data.discovery}</span>
-                ) : null}
                 {isActive(item.href) ? <span aria-hidden className="absolute inset-x-2.5 -bottom-[11px] h-px bg-fg" /> : null}
               </Link>
             ))}
@@ -115,9 +110,6 @@ export function Shell({ data, children }: { data: ShellData; children: ReactNode
                   className={cx("flex h-12 items-center justify-between text-[16px]", isActive(item.href) ? "font-medium text-fg" : "text-fg-muted")}
                 >
                   {item.label}
-                  {item.href === "/discover" && data.discovery ? (
-                    <span className="font-mono text-[12px] tabular-nums text-fg-subtle">{data.discovery}</span>
-                  ) : null}
                 </Link>
               </li>
             ))}

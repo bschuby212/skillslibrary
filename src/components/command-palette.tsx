@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Compass, CornerDownLeft, Plus, Search } from "lucide-react";
+import { ArrowRight, CornerDownLeft, Plus, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Kbd, cx } from "./ui";
@@ -12,11 +12,10 @@ export type PaletteItem = {
   category: string;
 };
 
-type Entry = { id: string; label: string; hint: string; href: string; icon?: "go" | "add" | "discover" };
+type Entry = { id: string; label: string; hint: string; href: string; icon?: "go" | "add" };
 
 const ACTIONS: Entry[] = [
   { id: "action:new", label: "Add a skill", hint: "GitHub, X, SKILL.md or from scratch", href: "/new", icon: "add" },
-  { id: "action:discover", label: "Review discoveries", hint: "Candidates waiting for review", href: "/discover", icon: "discover" },
 ];
 
 export function CommandPalette({ items }: { items: PaletteItem[] }) {
@@ -134,7 +133,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
             <li className="px-3 py-8 text-center text-sm text-fg-subtle">No skills match “{query}”.</li>
           ) : (
             results.map((entry, i) => {
-              const Icon = entry.icon === "add" ? Plus : entry.icon === "discover" ? Compass : ArrowRight;
+              const Icon = entry.icon === "add" ? Plus : ArrowRight;
               return (
                 <li
                   key={entry.id}

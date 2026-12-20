@@ -620,18 +620,13 @@ function Empty({ favorites, refined, writable }: { favorites: boolean; refined: 
           ? "Star a skill and it will show up here."
           : refined
             ? "Try a broader search, or remove a filter."
-            : "Check Discover for candidates, or add a skill you trust."}
+            : "Add a skill you trust to start the library."}
       </p>
-      {!refined && !favorites ? (
-        <div className="mt-5 flex justify-center gap-2">
-          <ButtonLink href="/discover" size="sm">
-            Open Discover
+      {!refined && !favorites && writable ? (
+        <div className="mt-5 flex justify-center">
+          <ButtonLink href="/new" size="sm" variant="primary">
+            Add skill
           </ButtonLink>
-          {writable ? (
-            <ButtonLink href="/new" size="sm" variant="primary">
-              Add skill
-            </ButtonLink>
-          ) : null}
         </div>
       ) : null}
     </div>

@@ -1,5 +1,5 @@
 /**
- * Validates every skill and discovery entry:
+ * Validates every skill in the library:
  *   - skill.json matches the schema
  *   - mirrored SKILL.md exists, has name + description frontmatter
  *   - alternatives point at real skills
@@ -12,7 +12,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { ratingProblems } from "../src/lib/ratings";
-import { discoveryEntrySchema, skillMetaSchema, type SkillMeta } from "../src/lib/types";
+import { skillMetaSchema, type SkillMeta } from "../src/lib/types";
 
 const root = process.cwd();
 const errors: string[] = [];
@@ -41,8 +41,7 @@ async function main() {
   const categories: Array<{ slug: string }> = await readJson(path.join(root, "data/categories.json"));
   const categorySlugs = new Set(categories.map((c) => c.slug));
   const dirs = (await fs.readdir(path.join(root, "skills"), { withFileTypes: true })).filter((d) => d.isDirectory());
-  const discoveryFiles = (await fs.readdir(path.join(root, "discovery"))).filter((f) => f.endsWith(".json"));
-  const known = new Set([...dirs.map((d) => d.name), ...discoveryFiles.map((f) => f.replace(/\.json$/, ""))]);
+  const known = new Set(dirs.map((d) => d.name));
 
   let fullyEvaluated = 0;
   for (const dir of dirs) {
@@ -90,15 +89,9 @@ async function main() {
     warnings.push(...rated.warnings.map((w) => `${slug}: ${w}`));
   }
 
-  for (const file of discoveryFiles) {
-    const parsed = discoveryEntrySchema.safeParse(await readJson(path.join(root, "discovery", file)));
-    if (!parsed.success) errors.push(`discovery/${file}: ${parsed.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
-    else if (dirs.some((d) => d.name === parsed.data.slug)) warnings.push(`discovery/${file}: already in the library`);
-  }
-
   for (const w of warnings) console.log(`warn  ${w}`);
   for (const e of errors) console.log(`error ${e}`);
-  console.log(`\n${dirs.length} skills (${fullyEvaluated} fully evaluated), ${discoveryFiles.length} in discovery, ${errors.length} errors, ${warnings.length} warnings`);
+  console.log(`\n${dirs.length} skills (${fullyEvaluated} fully evaluated), ${errors.length} errors, ${warnings.length} warnings`);
   process.exit(errors.length ? 1 : 0);
 }
 

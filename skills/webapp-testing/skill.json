@@ -75,8 +75,7 @@
   },
   "alternatives": [
     "verification-before-completion",
-    "agent-browser",
-    "playwright-cli"
+    "agent-browser"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

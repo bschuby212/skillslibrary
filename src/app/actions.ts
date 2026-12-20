@@ -17,11 +17,9 @@ import {
   addCategory,
   deleteSkill,
   getCategories,
-  getDiscovery,
   getSkill,
   isWritable,
   listSkills,
-  removeDiscovery,
   saveSkill,
   uniqueSlug,
 } from "@/lib/store";
@@ -296,7 +294,7 @@ async function resolveCategory(form: SkillFormValues): Promise<SkillFormValues> 
   return form;
 }
 
-export async function createSkill(input: SkillFormValues, fromDiscovery?: string): Promise<ActionResult> {
+export async function createSkill(input: SkillFormValues): Promise<ActionResult> {
   if (!isWritable()) return readOnlyError();
   const result = validate(input);
   if (!result.ok) return result.error;
@@ -304,7 +302,6 @@ export async function createSkill(input: SkillFormValues, fromDiscovery?: string
   const form = await resolveCategory(result.data);
   const slug = await uniqueSlug(form.name);
   await saveSkill(toSkillMeta(form, slug), form.content || null);
-  if (fromDiscovery) await removeDiscovery(fromDiscovery);
 
   revalidateLibrary();
   redirect(`/skills/${slug}`);
@@ -348,39 +345,6 @@ export async function markVerified(slug: string): Promise<ActionResult> {
   if (!skill) return { ok: false, error: "That skill no longer exists." };
   const { content, ...meta } = skill;
   await saveSkill({ ...meta, verifiedAt: today() }, content);
-  revalidateLibrary();
-  return { ok: true };
-}
-
-// ---------------------------------------------------------------------------
-// Discovery
-
-export async function acceptDiscovery(slug: string): Promise<ActionResult> {
-  if (!isWritable()) return readOnlyError();
-  const entry = await getDiscovery(slug);
-  if (!entry) return { ok: false, error: "That suggestion is gone." };
-
-  const { rationale, discoveredAt, discoveredVia, content, ...meta } = entry;
-  const finalSlug = await uniqueSlug(meta.slug);
-  await saveSkill(
-    {
-      ...meta,
-      slug: finalSlug,
-      summary: meta.summary || rationale,
-      favorite: false,
-      addedAt: today(),
-    },
-    content,
-  );
-  await removeDiscovery(slug);
-
-  revalidateLibrary();
-  return { ok: true, slug: finalSlug };
-}
-
-export async function dismissDiscovery(slug: string): Promise<ActionResult> {
-  if (!isWritable()) return readOnlyError();
-  await removeDiscovery(slug);
   revalidateLibrary();
   return { ok: true };
 }

@@ -27,7 +27,7 @@ Briefs, oldest first:
 | Requirement | Brief | Status | Where or how verified |
 | --- | --- | --- | --- |
 | Add and delete your own skills at will | 1 | Done | e2e `add from pasted content, edit, then delete` |
-| Basic navigation | 1 | Done | Header: Library, Discover, Guide, search, theme, Add skill; mobile menu (e2e) |
+| Basic navigation | 1 | Done | Header: Library, Guide, search, theme, Add skill; mobile menu (e2e) |
 | Keyword search | 1, 9 | Done | Library search, hero search and ⌘K palette (e2e) |
 | Category filtering | 1, 9 | Done | Horizontal category tabs with counts; arrows appear when some are hidden (e2e) |
 | Favorites | 1, 9 | Done | Star on rows and pages, plus a Favorites tab; persists to `skill.json` (e2e) |
@@ -72,7 +72,7 @@ Briefs, oldest first:
 | Upload SKILL.md, paste content, create from scratch | 1 | Done | e2e covers paste and scratch; upload uses the same parser |
 | Metadata extraction, category and tag suggestions | 1 | Done | Unit tests (`analyze`, `importers`) |
 | Duplicate detection | 1, 2 | Done | e2e `Possible duplicate` on re-import |
-| Discovery queue with why each skill matters | 1, 2, 9 | Done | Discover page: rationale, overlaps, review status, concerns, add or dismiss (e2e) |
+| Discovery queue with why each skill matters | 1, 2, 9 | Changed | You removed the Discover page as not useful. The 24 candidates and the reasons they were considered are in [research-process.md](research-process.md) under *Considered, not added*. `/discover` redirects to the library (e2e) |
 | Unevaluated skills never look tested | 9 | Done | "Not yet evaluated" with a hollow marker; no ratings shown |
 
 ## Evaluation and research
@@ -83,10 +83,10 @@ Briefs, oldest first:
 | Evaluate individual skills, not whole repositories | 2, 4 | Done | See [research-process.md](research-process.md) |
 | Rating system with documented methodology, no arbitrary numbers | 2, 9 | Restored | Levels with an evidence basis per criterion; methodology doc; validator rules with unit tests |
 | Research all 32 repositories | 4 | Done | Coverage table in [research-process.md](research-process.md), including the four repositories that hold no skills |
-| Search beyond the list | 2, 4 | Done | Five more repositories found, with candidates in Discover |
+| Search beyond the list | 2, 4 | Done | Five more repositories found; their candidates are listed in the research doc |
 | Reddit, X and GitHub issue feedback | 2, 4 | Blocked | These hosts are blocked by this environment's network; disclosed on every skill |
 | Independent testing in isolation, with and without the skill | 2, 4 | Partial | Two skills partly executed in a sandbox. With/without comparisons need an agent to run, which wasn't possible here |
-| Flag redundant, suspicious or poorly documented skills | 1 | Done | Review flags, risk levels and security notes; overlaps grouped in Discover |
+| Flag redundant, suspicious or poorly documented skills | 1 | Done | Review flags, risk levels and security notes; overlaps listed as alternatives on each skill |
 | No automatic execution of untrusted code | 1, 2, 3 | Done | The app never runs install commands. Testing used an isolated sandbox with an empty environment |
 | Repeatable refresh, no fake automation | 2 | Done | `refresh:stats`, `validate` and the documented process; nothing scheduled, and the app says so |
 
@@ -109,5 +109,5 @@ Briefs, oldest first:
 | Requirement | Brief | Status | Where or how verified |
 | --- | --- | --- | --- |
 | Visual QA from rendered screenshots | 3, 9 | Done | Several rounds at actual resolution; see [QA_REPORT.md](../QA_REPORT.md) |
-| Automated tests, production build | 3 | Done | 50 unit and 59 e2e tests, plus validate, typecheck and build |
+| Automated tests, production build | 3 | Done | 50 unit and 57 e2e tests, plus validate, typecheck and build |
 | QA report with severities | 3 | Done | [QA_REPORT.md](../QA_REPORT.md) |

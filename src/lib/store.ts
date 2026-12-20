@@ -2,11 +2,9 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import {
   curationSchema,
-  discoveryEntrySchema,
   skillMetaSchema,
   type Category,
   type Curation,
-  type DiscoveryEntry,
   type Skill,
   type SkillMeta,
 } from "./types";
@@ -16,7 +14,6 @@ import {
  *
  *   skills/<slug>/SKILL.md     original skill content (Agent Skills format)
  *   skills/<slug>/skill.json   library metadata
- *   discovery/<slug>.json      candidates waiting for review
  *   data/categories.json       category definitions
  *   data/collections.json      featured skills and curated collections
  */
@@ -24,7 +21,6 @@ import {
 // QUIVER_DATA_DIR points the app at another copy of the data (used by e2e tests).
 const ROOT = process.env.QUIVER_DATA_DIR ?? process.cwd();
 const SKILLS_DIR = path.join(ROOT, "skills");
-const DISCOVERY_DIR = path.join(ROOT, "discovery");
 const CATEGORIES_FILE = path.join(ROOT, "data", "categories.json");
 const CURATION_FILE = path.join(ROOT, "data", "collections.json");
 
@@ -173,39 +169,6 @@ export async function uniqueSlug(base: string): Promise<string> {
   let candidate = root;
   for (let i = 2; await skillExists(candidate); i++) candidate = `${root}-${i}`;
   return candidate;
-}
-
-// ---------------------------------------------------------------------------
-// Discovery queue
-
-export async function listDiscovery(): Promise<DiscoveryEntry[]> {
-  const files = await fs.readdir(DISCOVERY_DIR).catch(() => [] as string[]);
-  const entries = await Promise.all(
-    files
-      .filter((f) => f.endsWith(".json"))
-      .map(async (f) => {
-        const raw = await readJson(path.join(DISCOVERY_DIR, f)).catch(() => undefined);
-        const parsed = discoveryEntrySchema.safeParse(raw);
-        if (!parsed.success) console.warn(`[discovery] skipped ${f}: not a valid entry`);
-        return parsed.success ? parsed.data : null;
-      }),
-  );
-  return entries
-    .filter((e): e is DiscoveryEntry => e !== null)
-    .sort((a, b) => b.discoveredAt.localeCompare(a.discoveredAt));
-}
-
-export async function getDiscovery(slug: string): Promise<DiscoveryEntry | null> {
-  if (!SLUG_PATTERN.test(slug)) return null;
-  const file = path.join(DISCOVERY_DIR, `${slug}.json`);
-  if (!(await exists(file))) return null;
-  const parsed = discoveryEntrySchema.safeParse(await readJson(file).catch(() => undefined));
-  return parsed.success ? parsed.data : null;
-}
-
-export async function removeDiscovery(slug: string): Promise<void> {
-  assertSlug(slug);
-  await fs.rm(path.join(DISCOVERY_DIR, `${slug}.json`), { force: true });
 }
 
 // ---------------------------------------------------------------------------

@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Changes you make in the app (adding, editing, favoriting, deleting) are written to the files under `skills/`, `discovery/` and `data/`. Commit them to keep a history or to undo a deletion.
+Open http://localhost:3000. Changes you make in the app (adding, editing, favoriting, deleting) are written to the files under `skills/` and `data/`. Commit them to keep a history or to undo a deletion.
 
 ## What's in it
 
@@ -22,7 +22,6 @@ Open http://localhost:3000. Changes you make in the app (adding, editing, favori
 - **Skill pages:**
   - Main column: evaluation (verdict, rationale and per-criterion ratings with their evidence), pros and cons, usage, testing results, community feedback, alternatives, security, technical details, the original `SKILL.md`, and evaluation history.
   - Side column: install commands for each supported agent, requirements and key facts.
-- **Discover:** verified candidates that haven't been evaluated yet. Each says why it might matter, what it overlaps with, and any safety or license concerns.
 - **Add a skill:** from a GitHub folder, a post on X, an uploaded or pasted `SKILL.md`, or from scratch. Metadata, category and tags are suggested; duplicates and risky patterns are flagged before anything is saved.
 
 ## How skills are judged
@@ -46,7 +45,7 @@ Quiver never runs a skill's install command, script or hook. It downloads text o
 | `npm run typecheck` | TypeScript, for the app and the e2e tests |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | End-to-end and accessibility tests (Playwright and axe) against a throwaway copy of the data. Run `npm run build` first |
-| `npm run validate` | Checks every skill and discovery entry against the schema and evaluation rules |
+| `npm run validate` | Checks every skill against the schema and evaluation rules |
 | `npm run refresh:stats` | Refreshes GitHub stars, forks, issues and activity. Reads `GITHUB_TOKEN` if set |
 
 Nothing runs on a schedule.
@@ -56,7 +55,6 @@ Nothing runs on a schedule.
 ```text
 skills/<slug>/SKILL.md      original skill, mirrored when the license allows
 skills/<slug>/skill.json    metadata, evaluation, ratings, install steps
-discovery/<slug>.json       candidates awaiting evaluation
 data/categories.json        categories (add more from the app)
 data/collections.json       featured skills and curated collections
 docs/                       rating methodology, research process, requirements

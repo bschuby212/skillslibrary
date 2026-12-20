@@ -6,6 +6,13 @@
 
 Read this report with the [requirements inventory](docs/requirements-inventory.md), which tracks every brief's requirements, and with the [research process](docs/research-process.md), which covers how skills were found and judged.
 
+## Changed since this report
+
+- **Discover removed** at your request. The page, its data and its add/dismiss actions are gone, and `/discover` redirects to the library. The 24 candidates and their reasons are kept in [docs/research-process.md](docs/research-process.md) under *Considered, not added*. Alternatives that pointed only at Discover candidates were dropped from four skills.
+- **Test counts:** 57 end-to-end tests, down from 59. The two axe scans of `/discover` are gone, and the Discover test was replaced by a redirect test. The 50 unit tests are unchanged, and all pass.
+
+The rest of this report describes the app as audited, including Discover.
+
 ## Summary
 
 - **Tests and checks:** everything passes.

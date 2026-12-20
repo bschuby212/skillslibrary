@@ -12,7 +12,7 @@ const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
 if (!process.env.TEST_WORKER_INDEX) {
   rmSync(DATA_DIR, { recursive: true, force: true });
   mkdirSync(DATA_DIR, { recursive: true });
-  for (const dir of ["skills", "discovery", "data"]) cpSync(path.join(__dirname, dir), path.join(DATA_DIR, dir), { recursive: true });
+  for (const dir of ["skills", "data"]) cpSync(path.join(__dirname, dir), path.join(DATA_DIR, dir), { recursive: true });
 }
 
 const PORT = 3200;

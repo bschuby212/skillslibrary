@@ -104,17 +104,10 @@ test.describe("managing skills", () => {
     await expect(page.getByText("Possible duplicate")).toBeVisible();
   });
 
-  test("discover: dismiss and accept candidates", async ({ page }) => {
-    await page.goto("/discover");
-    const item = (name: string) => page.locator("li", { has: page.getByRole("heading", { name }) });
-    await expect(item("canvas-design")).toBeVisible();
-    await item("canvas-design").getByRole("button", { name: "Dismiss" }).click();
-    await expect(item("canvas-design")).toHaveCount(0);
-
-    await item("using-git-worktrees").getByRole("button", { name: "Add to library" }).click();
-    await expect(item("using-git-worktrees")).toHaveCount(0);
-    await page.goto("/skills/using-git-worktrees");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("using-git-worktrees");
-    await expect(page.getByText("Not yet evaluated").first()).toBeVisible();
+  test("the removed Discover page sends old links to the library", async ({ page }) => {
+    const response = await page.goto("/discover");
+    expect(response?.ok()).toBe(true);
+    await expect(page).toHaveURL(/\/skills$/);
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: /Discover/ })).toHaveCount(0);
   });
 });

@@ -48,7 +48,7 @@ export const EVALUATION_LABELS: Record<EvaluationType, { label: string; meaning:
   tested: { label: "Independently tested", meaning: "Claude completed practical tests using the skill." },
   analysis: { label: "Analysis only", meaning: "Claude reviewed the instructions and files without executing the skill." },
   combined: { label: "Combined evaluation", meaning: "Supported by both community feedback and independent testing." },
-  none: { label: "Not yet evaluated", meaning: "Discovered but awaiting assessment." },
+  none: { label: "Not yet evaluated", meaning: "Added but not assessed yet." },
 };
 
 /** Evidence-based verdicts instead of numeric scores (PRD §9). */
@@ -232,7 +232,7 @@ export const skillMetaSchema = z.object({
   }),
   evaluation: evaluationSchema.default({ type: "none", rationale: "", pros: [], cons: [], community: [], ratings: {}, history: [] }),
   repo: repoStatsSchema.optional(),
-  /** Slugs of overlapping skills (library or discovery). */
+  /** Slugs of overlapping skills in the library. */
   alternatives: z.array(z.string()).default([]),
   flags: z.array(z.enum(FLAGS)).default([]),
   favorite: z.boolean().default(false),
@@ -247,18 +247,6 @@ export type Skill = SkillMeta & {
   /** Raw SKILL.md contents (frontmatter included), or null when not mirrored. */
   content: string | null;
 };
-
-export const discoveryEntrySchema = skillMetaSchema
-  .omit({ favorite: true })
-  .extend({
-    /** Why this skill could matter for my workflow specifically. */
-    rationale: z.string().min(1),
-    discoveredAt: z.string(),
-    discoveredVia: z.string().optional(),
-    content: z.string().nullable().default(null),
-  });
-
-export type DiscoveryEntry = z.infer<typeof discoveryEntrySchema>;
 
 export type Category = {
   slug: string;

@@ -8,7 +8,7 @@ let store: typeof import("@/lib/store");
 
 beforeAll(async () => {
   dir = mkdtempSync(path.join(os.tmpdir(), "quiver-store-"));
-  for (const d of ["skills", "discovery", "data"]) cpSync(path.join(process.cwd(), d), path.join(dir, d), { recursive: true });
+  for (const d of ["skills", "data"]) cpSync(path.join(process.cwd(), d), path.join(dir, d), { recursive: true });
   process.env.QUIVER_DATA_DIR = dir;
   store = await import("@/lib/store");
 });

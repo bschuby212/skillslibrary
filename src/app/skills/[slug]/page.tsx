@@ -17,7 +17,7 @@ import { ButtonLink, Dot, buttonClass, cx } from "@/components/ui";
 import { VerifyButton } from "@/components/verify-button";
 import { installTabs } from "@/lib/install";
 import { scanContent } from "@/lib/scan";
-import { getCategories, getSkill, isWritable, listDiscovery, listSkills } from "@/lib/store";
+import { getCategories, getSkill, isWritable, listSkills } from "@/lib/store";
 import { AGENT_LABELS, EVALUATION_LABELS, KIND_LABELS, PLATFORM_LABELS, type Ratings, type Recommendation, type Skill } from "@/lib/types";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -36,7 +36,7 @@ const KIND_NOTES: Record<Skill["kind"], string> = {
 
 export default async function SkillPage({ params }: Params) {
   const { slug } = await params;
-  const [skill, categories, library, discovery] = await Promise.all([getSkill(slug), getCategories(), listSkills(), listDiscovery()]);
+  const [skill, categories, library] = await Promise.all([getSkill(slug), getCategories(), listSkills()]);
   if (!skill) notFound();
 
   const writable = isWritable();
@@ -45,22 +45,17 @@ export default async function SkillPage({ params }: Params) {
   const alternatives = skill.alternatives
     .map((alt) => {
       const inLibrary = library.find((s) => s.slug === alt);
-      if (inLibrary)
-        return {
-          slug: alt,
-          name: inLibrary.name,
-          author: inLibrary.author.name,
-          recommendation: inLibrary.evaluation.recommendation as Recommendation | undefined,
-          ratings: inLibrary.evaluation.ratings as Ratings,
-          pro: inLibrary.evaluation.pros[0]?.text,
-          summary: plainSummary(inLibrary),
-          href: `/skills/${alt}`,
-          queued: false,
-        };
-      const queued = discovery.find((d) => d.slug === alt);
-      if (queued)
-        return { slug: alt, name: queued.name, author: queued.author.name, recommendation: undefined, ratings: {} as Ratings, pro: undefined, summary: queued.rationale, href: "/discover", queued: true };
-      return null;
+      if (!inLibrary) return null;
+      return {
+        slug: alt,
+        name: inLibrary.name,
+        author: inLibrary.author.name,
+        recommendation: inLibrary.evaluation.recommendation as Recommendation | undefined,
+        ratings: inLibrary.evaluation.ratings as Ratings,
+        pro: inLibrary.evaluation.pros[0]?.text,
+        summary: plainSummary(inLibrary),
+        href: `/skills/${alt}`,
+      };
     })
     .filter((a): a is NonNullable<typeof a> => a !== null);
 
@@ -331,14 +326,13 @@ export default async function SkillPage({ params }: Params) {
                         </Link>
                         <span className="ml-2 text-[14px] font-normal text-fg-subtle">
                           {alt.author}
-                          {alt.queued ? " · in Discover" : ""}
                         </span>
                       </p>
                       <p className="mt-1 text-[14px] leading-6 text-fg-muted">{alt.pro ? <>Stands out for: {alt.pro.charAt(0).toLowerCase() + alt.pro.slice(1)}</> : alt.summary}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:block sm:space-y-2">
                       <RecommendationLabel recommendation={alt.recommendation} />
-                      {!alt.queued ? <RatingMeter ratings={alt.ratings} showCount={false} className="relative z-10 sm:flex" /> : null}
+                      <RatingMeter ratings={alt.ratings} showCount={false} className="relative z-10 sm:flex" />
                     </div>
                   </li>
                 ))}

@@ -13,10 +13,9 @@ const TREE = `quiver/
 │   └── frontend-design/
 │       ├── SKILL.md      # the skill, in the open Agent Skills format
 │       └── skill.json    # Quiver's metadata: source, evaluation, install steps
-├── discovery/
-│   └── vercel-optimize.json   # candidates waiting for review
 └── data/
-    └── categories.json`;
+    ├── categories.json
+    └── collections.json  # featured skills and curated collections`;
 
 const SKILL_MD = `---
 name: my-skill

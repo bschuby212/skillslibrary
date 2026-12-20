@@ -202,14 +202,14 @@ test.describe("mobile", () => {
     await page.goto("/skills");
     const toggle = page.getByRole("button", { name: "Open menu" });
     await toggle.click();
-    await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: /^Discover/ }).click();
-    await expect(page).toHaveURL(/\/discover$/);
+    await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Guide" }).click();
+    await expect(page).toHaveURL(/\/guide$/);
     await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test("pages fit a 375px screen", async ({ page }) => {
-    for (const path of ["/", "/skills", "/skills/impeccable", "/discover", "/new", "/guide"]) {
+    for (const path of ["/", "/skills", "/skills/impeccable", "/new", "/guide"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path).toBe(true);
     }
