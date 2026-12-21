@@ -56,7 +56,7 @@ Briefs, oldest first:
 | Date added and last verified, with a Mark verified action | 1 | Done | Facts list |
 | Pros and cons, prominent | 2, 9 | Restored | Its own section directly after Evaluation |
 | Community feedback with sources, kept separate from Claude's assessment | 2, 9 | Partial | 78 GitHub issue reports linked across 35 skills; maintainer posts marked. Reddit, X and Hacker News blocked here |
-| Independent testing results | 2 | Partial | With/without tests for seven skills plus two detector/scanner runs; the rest are labelled "Not executed: instruction-level review" |
+| Independent testing results | 2 | Partial | With/without tests for seven skills (five on two tasks) plus two detector/scanner runs; the rest are labelled "Not executed: instruction-level review" |
 | GitHub statistics | 2 | Done | Commits, contributors and activity from git history; stars, forks and open issues from the GitHub API (21 Dec 2026) |
 | Alternatives | 2 | Done | Section showing each alternative's verdict, ratings and standout strength |
 | Overall recommendation with explanation | 2 | Done | Verdict plus rationale |
@@ -84,8 +84,8 @@ Briefs, oldest first:
 | Rating system with documented methodology, no arbitrary numbers | 2, 9 | Restored | Levels with an evidence basis per criterion; methodology doc; validator rules with unit tests |
 | Research all 32 repositories | 4 | Done | Coverage table in [research-process.md](research-process.md), including the four repositories that hold no skills |
 | Search beyond the list | 2, 4 | Done | Five more repositories found; their candidates are listed in the research doc |
-| Reddit, X and GitHub issue feedback | 2, 4 | Blocked | These hosts are blocked by this environment's network; disclosed on every skill |
-| Independent testing in isolation, with and without the skill | 2, 4 | Partial | Seven skills compared with and without, two runs per condition, in isolated headless runs; one task each |
+| Reddit, X and GitHub issue feedback | 2, 4 | Partial | GitHub issues done (78 reports across 35 skills). Reddit, X and Hacker News are blocked by this environment's network, and that is disclosed on every skill |
+| Independent testing in isolation, with and without the skill | 2, 4 | Partial | Seven skills compared with and without in isolated headless runs. Five of them were tested on two tasks (2, then 3 runs per condition); the other two on one task |
 | Flag redundant, suspicious or poorly documented skills | 1 | Done | Review flags, risk levels and security notes; overlaps listed as alternatives on each skill |
 | No automatic execution of untrusted code | 1, 2, 3 | Done | The app never runs install commands. Testing used an isolated sandbox with an empty environment |
 | Repeatable refresh, no fake automation | 2 | Done | `refresh:stats`, `validate` and the documented process; nothing scheduled, and the app says so |
