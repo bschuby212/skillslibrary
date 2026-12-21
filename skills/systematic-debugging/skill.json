@@ -59,6 +59,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 341710,
+    "forks": 30399,
+    "openIssues": 172,
+    "archived": false,
     "repoCreatedAt": "2025-10-09",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 688,
@@ -72,11 +77,11 @@
   "alternatives": [],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Targets the most common agent debugging failure (guess-and-patch) with a clear process.",
+    "rationale": "Targets the most common agent debugging failure (guess-and-patch) with a clear process. In a small with/without test both conditions found the root cause; the skill doubled the turns and cost, which matches its own warning about overhead on simple bugs. Its value should show on harder, multi-step failures, which were not tested.",
     "pros": [
       {
         "text": "Stops shotgun fixes by requiring a root cause first"
@@ -91,9 +96,22 @@
       },
       {
         "text": "Best results alongside other Superpowers skills"
+      },
+      {
+        "text": "In testing on a simple date bug, it took about twice the turns and cost for the same fix"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "systematic-debugging: hangs are mis-localised by the last log line, and one green run is taken as a fix",
+        "url": "https://github.com/obra/superpowers/issues/2789",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Reports two misdiagnoses of an intermittent CI hang (trusting the last log line, and treating one green run as a fix) and asks the skill to cover hangs and intermittent failures. Open.",
+        "byAuthor": false,
+        "date": "2026-12-11"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -114,15 +132,38 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Dec 11, 2026; 4 contributors to the skill, 44 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Fixed the planted time-zone bug correctly in 2 of 2 runs (hidden tests passed in three time zones), the same as the baseline. One simple bug."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Loaded and was followed in 2 of 2 runs; too few runs to say more."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed. Task: \"npm test fails. Find and fix the bug.\" in a small Node project whose date parser silently parsed dates as UTC, so the test failed only in a US time zone. The shell was limited to npm test and node --test. Fixes were checked with hidden tests in three time zones.",
+      "scenarios": [
+        "The skill loaded in 2 of 2 runs.",
+        "All four runs, with and without the skill, found the root cause, changed only src/dates.js, left the test file untouched and passed the hidden tests in Los Angeles, UTC and Tokyo.",
+        "With the skill, runs took 10–14 turns and $0.17–0.19, versus 6 turns and $0.09–0.10 without: about twice the effort for the same result.",
+        "No run added a regression test, with or without the skill.",
+        "Limits: one small, single-cause bug. The skill is aimed at harder, multi-step failures, which this test did not cover."
+      ],
+      "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

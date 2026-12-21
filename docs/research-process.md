@@ -67,6 +67,45 @@ When asked to refresh:
 4. Re-check community sources for new reports.
 5. When a verdict changes, keep the old one: the edit form's "Re-evaluated today" appends to the evaluation history instead of overwriting it.
 
+## Pass of 2026-12-21
+
+Scope: the work the previous pass couldn't do: repository statistics, community feedback, and with/without tests.
+
+### What was checked
+
+- **Stars, forks and open issues** for all 22 source repositories, read through GitHub's search API on 21 Dec 2026. Open issues exclude pull requests. None of the repositories is archived. Each detail page says which figures come from git history and which from the API.
+- **GitHub issues for every skill.** Each skill's repository was searched for issues naming the skill (for single-skill repositories, the most-reacted issues). Of about 300 results, 78 reports were linked: ones that describe using the skill or a concrete defect in it. Spam, marketplace promotions, translations and repository-wide audits were left out.
+  - Reports filed by maintainers are marked as from the author and carry no sentiment.
+  - Every defect that changed a rating or a con was checked against the skill's files at the pinned commit. Reports already fixed there (for example a secret-printing example in systematic-debugging) were not linked as current problems.
+  - 35 skills now have linked reports. Seven have none: accessibility-audit, figma-design-to-code, ios-design-guidelines, property-based-testing, sharp-edges, differential-review and web-perf.
+- **With/without tests** of four skills in headless Claude Code. Each run used a throwaway folder holding only the skill under test, project-only settings and no MCP servers, with shell and web access off unless the task needed tests. Each condition ran twice, and the prompts were identical apart from naming the skill.
+
+| Skill | Task | Result |
+| --- | --- | --- |
+| frontend-design | Build a landing page with pricing and a billing toggle | Both skill pages ranked above both baselines in a blinded review and had fewer generated-UI tells. Accessibility was mixed. |
+| impeccable | Critique and fix a page planted with generated-UI problems | Both skill pages won the blinded review, but Impeccable's own detector flagged one of them more heavily than either baseline. |
+| review-animations | Review and fix a dialog with nine planted motion problems | Both conditions fixed all nine. Asking for the skill by name fails: it only loads via `/review-animations`. |
+| systematic-debugging | Fix a failing test caused by a time-zone bug | Both conditions fixed the root cause; the skill doubled turns and cost. |
+
+  Test fixtures, transcripts and scoring scripts were kept outside the repository; the method and numbers are on each skill's detail page.
+
+### What changed
+
+- **Ratings from evidence:** output quality and reliability are now rated for the four tested skills (Adequate: one task each), and from linked reports for mcp-builder, web-artifacts-builder and webapp-testing (reliability Weak) and supabase-postgres-best-practices (output quality Weak).
+- **Verdicts:** supabase-postgres-best-practices moved from Recommended to Situational, because of reported correctness errors, one confirmed at the pinned commit. Every other verdict held; rationales were rewritten where the evidence changed the reasoning.
+- **Data corrections:**
+  - doc-coauthoring has no license file or field, so its license is now Unknown and its content is no longer mirrored.
+  - security-threat-model comes from a repository now marked deprecated, with no maintained copy found; it is flagged Outdated.
+  - AccessLint's MIT license is declared only in its README and marketplace file; that is now noted.
+- Each changed evaluation keeps its previous verdict in its history.
+
+### What could not be checked
+
+- **Reddit, X and Hacker News.** Still blocked by this environment's network, so no feedback from them is linked.
+- **The two X posts you sent.** Their content couldn't be read, so no skill was added from them.
+- **SwiftUI and Expo skills.** No Xcode or simulator on Linux.
+- **A screen-reader pass.** Not possible in this container.
+
 ## Pass of 2026-12-20
 
 Scope: the 32 repositories you listed, plus five found while researching them.

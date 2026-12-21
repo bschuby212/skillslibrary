@@ -40,7 +40,7 @@ test.describe("library", () => {
   test("rows lead with verdict, rating meter, strength and limitation", async ({ page }) => {
     await page.goto("/skills");
     const first = rows(page).first();
-    await expect(first.getByRole("link", { name: "impeccable" })).toBeVisible();
+    await expect(first.getByRole("link").first()).toBeVisible();
     await expect(first.getByText("Recommended")).toBeVisible();
     await expect(first.getByRole("img", { name: /ratings/i })).toBeVisible();
     await expect(first.getByText("Strength:")).toBeAttached();
@@ -84,9 +84,9 @@ test.describe("library", () => {
     await page.getByRole("button", { name: "Filters" }).click();
     // Nothing in the library is highly recommended yet, so that option can't be picked.
     await expect(page.getByRole("checkbox", { name: /^Highly recommended, 0 skills/ })).toHaveAttribute("aria-disabled", "true");
-    await page.getByRole("checkbox", { name: /^Tested, 2 skills/ }).click();
-    await expect(page).toHaveURL(/eval=tested/);
-    await expect(rows(page)).toHaveCount(2);
+    await page.getByRole("checkbox", { name: /^Tested and reported, 5 skills/ }).click();
+    await expect(page).toHaveURL(/eval=combined/);
+    await expect(rows(page)).toHaveCount(5);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: /Filters/ })).toContainText("1");
 

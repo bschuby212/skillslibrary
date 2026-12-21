@@ -19,7 +19,12 @@ describe("store", () => {
   it("lists every seeded skill with valid metadata", async () => {
     const skills = await store.listSkills();
     expect(skills.length).toBeGreaterThan(10);
-    for (const s of skills) expect(s.evaluation.type).not.toBe("community"); // seed data has no community claims
+    // A community-backed evaluation must link at least one report not written by the skill's author.
+    for (const s of skills) {
+      if (s.evaluation.type === "community" || s.evaluation.type === "combined") {
+        expect(s.evaluation.community.some((c) => !c.byAuthor && c.url.startsWith("https://"))).toBe(true);
+      }
+    }
   });
 
   it("skips a broken skill in lists but explains it on its own page", async () => {

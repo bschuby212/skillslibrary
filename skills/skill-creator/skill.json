@@ -63,6 +63,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -76,9 +81,9 @@
   "alternatives": [],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "The most complete public method for building skills with evidence, which is exactly the standard Quiver holds skills to. Heavyweight for small skills.",
     "pros": [
@@ -103,7 +108,35 @@
         "text": "Overkill for a simple personal skill"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "skill-creator eval harness: nested claude -p runs inherit installed plugins and user hooks, skewing trigger detection",
+        "url": "https://github.com/anthropics/skills/issues/2353",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The eval harness's nested `claude -p` runs inherit the user's plugins and hooks, which skewed trigger detection until the reporter isolated them. Open.",
+        "byAuthor": false,
+        "date": "2026-12-05"
+      },
+      {
+        "title": "skill-creator eval viewer: embedded eval output can break out of the <script> tag",
+        "url": "https://github.com/anthropics/skills/issues/2422",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The eval viewer embeds model output in a script tag without escaping `</script>`, so eval output can run as JavaScript when the review page is opened. Open.",
+        "byAuthor": false,
+        "date": "2026-12-19"
+      },
+      {
+        "title": "skill-creator: an optimized description can fail package validation",
+        "url": "https://github.com/anthropics/skills/issues/2411",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The description optimizer checks only length, so it can produce a description the packager rejects for containing angle brackets. Open.",
+        "byAuthor": false,
+        "date": "2026-12-18"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -132,7 +165,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

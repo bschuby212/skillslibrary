@@ -63,6 +63,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -79,11 +84,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
-    "rationale": "Addresses a real gap (agents claiming UI works without looking) with a sensible pattern. Python-only Playwright is friction in JavaScript projects.",
+    "rationale": "Addresses a real gap (agents claiming UI works without looking) with a sensible pattern. Its with_server.py helper is reported to leave servers running and to report ready when its own server crashed, so start servers yourself when results matter. Python-only Playwright is friction in JavaScript projects.",
     "pros": [
       {
         "text": "Reconnaissance-first pattern reduces guessed selectors"
@@ -104,9 +109,35 @@
       },
       {
         "text": "No guidance on visual regression or accessibility checks"
+      },
+      {
+        "text": "with_server.py can leave servers running and report ready when its server crashed",
+        "source": {
+          "label": "anthropics/skills#2317",
+          "url": "https://github.com/anthropics/skills/issues/2317"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "webapp-testing: with_server.py leaves servers running after exit (shell=True + terminate only kills the shell)",
+        "url": "https://github.com/anthropics/skills/issues/2317",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "with_server.py reports the servers stopped but leaves them running, so the next run fails or silently tests the stale server. Open.",
+        "byAuthor": false,
+        "date": "2026-11-30"
+      },
+      {
+        "title": "webapp-testing: with_server.py reports \"Server ready\" even if the server it started has crashed (port-only readiness check)",
+        "url": "https://github.com/anthropics/skills/issues/2339",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "with_server.py only checks that the port accepts connections, so it reports ready and runs tests against another process when its own server failed to start. Open.",
+        "byAuthor": false,
+        "date": "2026-12-03"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -127,6 +158,11 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Apr 20, 2026; 2 contributors to the skill, 17 to the repository."
+      },
+      "reliability": {
+        "level": "weak",
+        "basis": "community",
+        "note": "Two reports that with_server.py leaves servers running and reports ready against the wrong process (#2317, #2339); shell=True with terminate() checked at the pinned commit."
       }
     },
     "testing": {
@@ -135,7 +171,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

@@ -55,6 +55,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 1265,
+    "forks": 79,
+    "openIssues": 12,
+    "archived": false,
     "repoCreatedAt": "2026-01-05",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 278,
@@ -70,9 +75,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "tested",
+    "type": "combined",
     "recommendation": "recommended",
     "rationale": "Caught hooks and injection phrases reliably in testing, but missed dangerous shell commands written in SKILL.md prose and produced false positives on RegExp.exec. Use it as one layer, not a verdict.",
     "pros": [
@@ -95,9 +100,35 @@
       },
       {
         "text": "Relies on the agent's manual review for markdown-level threats"
+      },
+      {
+        "text": "Files in nested folders under scripts/ and references/ are not checked, so a report can look clean",
+        "source": {
+          "label": "getsentry/skills#171",
+          "url": "https://github.com/getsentry/skills/issues/171"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "skill-scanner: nested scripts are never scanned, yielding false \"clean\" results",
+        "url": "https://github.com/getsentry/skills/issues/171",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Only top-level files in scripts/ and references/ are checked, so a payload in a subfolder produces a report with no findings. A related report (#186) covers nested reference files. Open.",
+        "byAuthor": false,
+        "date": "2026-09-17"
+      },
+      {
+        "title": "[skill-scanner] Incorrectly flags MCP server config",
+        "url": "https://github.com/getsentry/skills/issues/49",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "A Sentry maintainer reports a false positive on an MCP server config (screenshot only). Open.",
+        "byAuthor": true,
+        "date": "2026-02-18"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -142,7 +173,14 @@
       ],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "tested",
+        "recommendation": "recommended",
+        "note": "Detector-only test; agent playbooks not run and no community feedback linked."
+      }
+    ]
   }
 }

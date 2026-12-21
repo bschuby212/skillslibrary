@@ -60,6 +60,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 341710,
+    "forks": 30399,
+    "openIssues": 172,
+    "archived": false,
     "repoCreatedAt": "2025-10-09",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 688,
@@ -76,9 +81,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Effective discipline for logic-heavy code; a poor fit for exploratory UI and visual work where tests come after the design settles.",
     "pros": [
@@ -95,9 +100,51 @@
       },
       {
         "text": "Slower for prototypes"
+      },
+      {
+        "text": "Tells the agent to delete code written before its test, with no exceptions",
+        "source": {
+          "label": "obra/superpowers#2798",
+          "url": "https://github.com/obra/superpowers/issues/2798"
+        }
+      },
+      {
+        "text": "Reported not to trigger on a plain \"add a function\" request",
+        "source": {
+          "label": "obra/superpowers#2386",
+          "url": "https://github.com/obra/superpowers/issues/2386"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "test-driven-development is not invoked for a plain \"add a function\" request, even with the using-superpowers injection present",
+        "url": "https://github.com/obra/superpowers/issues/2386",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "In a with/without eval, the skill was not invoked for a plain \"add a function\" request, even with the Superpowers bootstrap present. Open.",
+        "byAuthor": false,
+        "date": "2026-09-25"
+      },
+      {
+        "title": "Ask for confirmation before deleting pre-existing implementation code in test-driven-development",
+        "url": "https://github.com/obra/superpowers/issues/2798",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Objects that the skill tells the agent to delete any code written before its test, with no exceptions, even after hours of work. Closed.",
+        "byAuthor": false,
+        "date": "2026-12-15"
+      },
+      {
+        "title": "test-driven-development: a test whose arrange step silently fails passes every gate (mental mutation check, optional SDD red evidence)",
+        "url": "https://github.com/obra/superpowers/issues/2092",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A test whose setup silently never creates its condition passes all of the skill's gates. Open.",
+        "byAuthor": false,
+        "date": "2026-08-05"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -126,7 +173,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

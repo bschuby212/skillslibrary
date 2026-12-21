@@ -62,6 +62,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 56634,
+    "forks": 3970,
+    "openIssues": 103,
+    "archived": false,
     "repoCreatedAt": "2026-01-10",
     "repoUpdatedAt": "2026-12-19",
     "repoCommits": 1005,
@@ -77,9 +82,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Well-built and actively maintained, with tight tool scoping, but it's a tool dependency more than a skill, and overlaps with Playwright-based options you may already have.",
     "pros": [
@@ -104,7 +109,35 @@
         "text": "The stub gives no guidance until the CLI is installed"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "Windows: npm scripts fail to invoke binary (tries to call /bin/sh)",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/148",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "On Windows 11 with v0.5.0, the globally installed command failed because its npm shims called /bin/sh. 15 reactions; closed.",
+        "byAuthor": false,
+        "date": "2026-01-18"
+      },
+      {
+        "title": "[Bug] agent-browser fails to launch: Playwright browser revision mismatch (expects chromium_headless_shell-1200, found -1208)",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/244",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "On Apple Silicon, `agent-browser install` put Chromium in a different revision folder from the one `open` looked for, so launch failed with \"Executable doesn't exist\". A similar report (#107) had 15 reactions. Closed.",
+        "byAuthor": false,
+        "date": "2026-01-24"
+      },
+      {
+        "title": "Background Mode to prevent stealing focus when connected to already-running Chrome instance",
+        "url": "https://github.com/vercel-labs/agent-browser/issues/1247",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "When attached to the user's own Chrome, tab commands bring tabs to the front, so the agent can't work in the background without disrupting the user. 12 reactions, 14 comments; open.",
+        "byAuthor": false,
+        "date": "2026-04-16"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -133,7 +166,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

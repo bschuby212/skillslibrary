@@ -68,6 +68,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 129180,
+    "forks": 7915,
+    "openIssues": 30,
+    "archived": false,
     "repoCreatedAt": "2025-11-15",
     "repoUpdatedAt": "2026-12-19",
     "repoCommits": 5822,
@@ -85,11 +90,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "tested",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "The detector ran cleanly and its one finding was accurate, and the playbooks are specific and well organised. The agent-side critique and polish commands were not executed, so the core claim (better UI) is still unverified here.",
+    "rationale": "Evidence is mixed. In a blinded with/without test both skill-assisted redesigns ranked above the baselines, but Impeccable's own detector flagged one of them more heavily than either baseline, and both used the italic-serif, cream look it warns against. Its installer had a run of failures in September 2026, since fixed.",
     "pros": [
       {
         "text": "Precise sub-commands map to real design moves instead of vague prompts"
@@ -102,6 +107,9 @@
       },
       {
         "text": "Very actively maintained: last commit 2026-12-19"
+      },
+      {
+        "text": "In testing, both skill-assisted redesigns ranked above both baselines in a blinded review and kept every product fact"
       }
     ],
     "cons": [
@@ -116,9 +124,47 @@
       },
       {
         "text": "Overlaps heavily with frontend-design and hallmark"
+      },
+      {
+        "text": "In testing, its own detector flagged one skill-assisted page for 11 tells, including the italic serif hero and cream background it warns against"
+      },
+      {
+        "text": "Installer failures (HTTP 404, invalid zip) were reported in September 2026; all closed",
+        "source": {
+          "label": "pbakaus/impeccable#857",
+          "url": "https://github.com/pbakaus/impeccable/issues/857"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "install fails: \"Could not verify skill bundle: HTTP 404\" (skill release has no universal.zip.sha256)",
+        "url": "https://github.com/pbakaus/impeccable/issues/857",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "`npx impeccable install` failed on every retry because the release lacked the checksum file the installer verifies. 18 reactions; closed. Several duplicates were filed the same week.",
+        "byAuthor": false,
+        "date": "2026-09-25"
+      },
+      {
+        "title": "Installer fails with 'invalid zip data' — downloadFile only follows one redirect hop",
+        "url": "https://github.com/pbakaus/impeccable/issues/691",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "On a fresh Windows machine the installer failed with \"invalid zip data\" because it followed only one redirect. 15 reactions; closed.",
+        "byAuthor": false,
+        "date": "2026-09-01"
+      },
+      {
+        "title": "Bundle download 302s to skill-v4.4.0, which does not exist — `npx impeccable update` fails with HTTP 404",
+        "url": "https://github.com/pbakaus/impeccable/issues/871",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "`npx impeccable update` failed with HTTP 404 because the bundle URL redirected to a release that didn't exist. Closed.",
+        "byAuthor": false,
+        "date": "2026-09-27"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -128,12 +174,12 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Only the detector ran: on 40 files of Quiver's source it reported 0 anti-patterns and 1 accurate advisory. Agent playbook output was not tested."
+        "note": "The detector ran accurately on Quiver's source. In a with/without redesign test, skill-assisted pages won a blinded review 2 of 2, but the skill's own detector found 11 and 2 tells in them versus 3 and 4 in the baselines. One task, so not rated Strong."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Ran cleanly once its checksum-verified native binary was installed; a single test session, so consistency over time is unknown."
+        "note": "The detector ran cleanly and the skill loaded in 2 of 2 agent runs. Installer outages were reported in September 2026 and closed."
       },
       "easeOfUse": {
         "level": "adequate",
@@ -153,15 +199,27 @@
     },
     "testing": {
       "executed": true,
-      "summary": "Partial execution. The skill's deterministic detector (the `npx impeccable detect` engine, binary v0.1.51 verified against the checksum pinned in the repo) was run in an isolated sandbox with an empty environment against a copy of Quiver's own source. The agent-facing playbooks (critique, polish, audit and so on) were not executed, and no with/without comparison of generated UI was run.",
+      "summary": "Two tests. (1) 20 Dec 2026: the skill's deterministic detector (binary v0.1.51, checksum verified against the repo) was run in an isolated sandbox with an empty environment against Quiver's own source. (2) 21 Dec 2026: with/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed. Task: critique and fix a landing page planted with common generated-UI problems (gradient hero and text, emoji icons, nested cards, grey-on-grey text, a vague headline). Shell access was disabled, so the skill's own scripts could not run inside the agent; its playbooks worked as instructions only.",
       "scenarios": [
-        "Scanned 40 .css/.ts/.tsx files of Quiver's source: 0 anti-patterns, 1 advisory (a decorative two-axis hairline grid background, flagged as a common generated-UI tell). The finding was accurate: the grid was decorative.",
-        "The tool states that source-only scans skip rules needing a parsed page (contrast, tiny text), so a clean result is an undercount. It was honest about this in its own output.",
-        "The CLI tried to download its native binary at first run; with no network it failed with a clear message naming the npm package to install instead."
+        "Detector on 40 .css/.ts/.tsx files of Quiver's source: 0 anti-patterns and 1 accurate advisory (a decorative grid background). It states that source-only scans skip rules that need a rendered page.",
+        "With/without: the skill loaded in 2 of 2 runs, and each run tried to start its context script, which was blocked.",
+        "All four rebuilt pages kept the product's facts and indigo brand color and passed axe WCAG AA; the original page failed 9 contrast checks and overflowed at 375 px.",
+        "Blinded review: both skill-assisted pages ranked above both baseline pages (editorial layouts with a transcript-style product preview, versus generic quote cards with pill eyebrows).",
+        "Impeccable's own detector partly disagreed: 11 findings (8 cramped padding, cream background, italic serif hero, overused font) and 2 (cream background, italic serif hero) in the skill-assisted pages, versus 3 and 4 (icon-tile feature cards) in the baselines. The original page had 12.",
+        "Critiques were about three times longer with the skill (12–13k versus 4k characters) and included a scored audit.",
+        "Cost: $0.91–1.09 per run with the skill, versus $0.31–0.32 without.",
+        "Limits: one task, 2 runs per condition, a Claude model as visual judge, and the detector is Impeccable's own tool."
       ],
-      "date": "2026-12-20"
+      "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "tested",
+        "recommendation": "recommended",
+        "note": "Detector-only test; agent playbooks not run and no community feedback linked."
+      }
+    ]
   }
 }

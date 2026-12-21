@@ -62,6 +62,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 9077,
+    "forks": 806,
+    "openIssues": 46,
+    "archived": false,
     "repoCreatedAt": "2026-01-14",
     "repoUpdatedAt": "2026-12-10",
     "repoCommits": 238,

@@ -59,6 +59,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 67133,
+    "forks": 4091,
+    "openIssues": 10,
+    "archived": false,
     "repoCreatedAt": "2026-03-16",
     "repoUpdatedAt": "2026-12-17",
     "repoCommits": 94,
@@ -74,11 +79,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Tight scope and explicit standards make its output checkable. It is the review half of emil-design-eng; install both or neither.",
+    "rationale": "Its standards are concrete and checkable. In a with/without test both conditions fixed all nine planted motion problems, so the skill's gain showed in method (a structured Block or Approve verdict, stricter easing, keyboard-aware motion) rather than in what was fixed. It only loads when you type /review-animations.",
     "pros": [
       {
         "text": "Short (117 lines) with a separate standards file loaded on demand"
@@ -88,6 +93,9 @@
       },
       {
         "text": "Covers reduced motion and interruption, which are often missed"
+      },
+      {
+        "text": "In testing, reviews followed its verdict structure and applied its specific standards, such as skipping animation for keyboard-opened dialogs"
       }
     ],
     "cons": [
@@ -96,9 +104,34 @@
       },
       {
         "text": "Only useful when there is motion code to review"
+      },
+      {
+        "text": "In testing, asking the agent to use it by name failed twice; you must type /review-animations"
+      },
+      {
+        "text": "On planted, obvious problems the baseline fixed just as many"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "animate / find-animation-opportunities hand off to skills that can't be model-invoked; emil-design-eng description lacks a trigger",
+        "url": "https://github.com/emilkowalski/skills/issues/29",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Other skills in the repository told the model to hand off to review-animations, which only the user can invoke with /review-animations. Closed.",
+        "byAuthor": false,
+        "date": "2026-10-06"
+      },
+      {
+        "title": "`improve-animations execute` asks for a verdict but points to a file without the Block and Approve criteria",
+        "url": "https://github.com/emilkowalski/skills/issues/74",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "improve-animations points to STANDARDS.md for a verdict, but the Block and Approve criteria live in review-animations' SKILL.md. Open.",
+        "byAuthor": false,
+        "date": "2026-12-18"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -119,15 +152,39 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Dec 13, 2026; 2 contributors to the skill, 5 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Fixed all 9 planted problems in 2 of 2 runs, but so did the baseline; differences were in review structure and specific standards. One task."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both /review-animations runs completed. Asking for it by name in a prompt does not load it (disable-model-invocation)."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: review and fix a share dialog planted with nine motion problems (transition: all, animated top and height, linear easing, an 800 ms duration, a scale(0) entry, an exit slower than the entry, a delayed backdrop, a bouncy hover and no reduced-motion handling). A script checked the resulting CSS for each problem.",
+      "scenarios": [
+        "First attempt: the prompt asked the agent to use the skill by name. It failed to load in both runs, because the skill sets disable-model-invocation; one run stopped and asked the user to type /review-animations, the other reviewed without it. Both runs were set aside and the test was rerun with /review-animations.",
+        "With the skill: both runs fixed all nine problems and wrote a review in the skill's structure (a Block or Approve decision, grouped by regressions, simplifications, performance, interruptibility, origin and accessibility).",
+        "Without the skill: both runs also fixed all nine. One rebuilt the dialog on the native <dialog> element.",
+        "Differences were in method: both skill runs used its strong ease-out curve, and one skipped the animation when the dialog was opened from the keyboard, a rule from its standards.",
+        "Cost: $0.31–0.33 per run with the skill, versus $0.22–0.25 without.",
+        "Limits: one task with obvious planted problems and 2 runs per condition; subtler motion problems were not tested."
+      ],
+      "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

@@ -173,6 +173,8 @@ export const evaluationSchema = z.object({
 export const repoStatsSchema = z.object({
   method: z.enum(["git-history", "github-api"]),
   fetchedAt: z.string(),
+  /** When stars, forks and open issues were read from the GitHub API, if that differs from `fetchedAt`. */
+  apiFetchedAt: z.string().optional(),
   stars: z.number().int().optional(),
   forks: z.number().int().optional(),
   openIssues: z.number().int().optional(),

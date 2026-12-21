@@ -57,12 +57,18 @@
     "risk": "low",
     "notes": [
       "Instructions plus reference docs; may fetch SDK READMEs from raw.githubusercontent.com when following links.",
-      "Servers you build with it will run code; review them like any service."
+      "Servers you build with it will run code; review them like any service.",
+      "The v1 Node streamable-HTTP examples call app.listen() without a host and with no Host validation (#2246, checked at the pinned commit); follow the v2 guide, which binds 127.0.0.1."
     ]
   },
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -76,11 +82,11 @@
   "alternatives": [],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
-    "rationale": "Thorough, recently updated (Oct 2026) and opinionated about tool design and evals, which is where most MCP servers fall short.",
+    "rationale": "Thorough and opinionated about tool design and evals, which is where most MCP servers fall short. Users report stale API references, and its evaluation scripts fail with MCP SDK 2.x, which its requirements allow: pin mcp below 2 to run them.",
     "pros": [
       {
         "text": "Covers evaluation, not just scaffolding"
@@ -98,9 +104,51 @@
       },
       {
         "text": "Mostly relevant if you build integrations; low value for pure design work"
+      },
+      {
+        "text": "Evaluation scripts fail at import with MCP Python SDK 2.x, which requirements.txt allows",
+        "source": {
+          "label": "anthropics/skills#1668",
+          "url": "https://github.com/anthropics/skills/issues/1668"
+        }
+      },
+      {
+        "text": "Users report examples that call SDK APIs that don't exist",
+        "source": {
+          "label": "anthropics/skills#1013",
+          "url": "https://github.com/anthropics/skills/issues/1013"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "mcp-builder: requirements.txt allows mcp>=2, where connections.py fails at import (streamablehttp_client renamed)",
+        "url": "https://github.com/anthropics/skills/issues/1668",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "requirements.txt allows MCP Python SDK 2.x, which renamed an import that connections.py uses, so the evaluation scripts fail before anything runs. Open.",
+        "byAuthor": false,
+        "date": "2026-08-25"
+      },
+      {
+        "title": "mcp-builder: the v1 Node streamable-HTTP example listens on every interface with no Host validation, contradicting the skill's own best practices",
+        "url": "https://github.com/anthropics/skills/issues/2246",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The v1 Node examples listen on every interface with no Host validation, against the skill's own best-practices file; the v2 guide gets this right. Open.",
+        "byAuthor": false,
+        "date": "2026-11-19"
+      },
+      {
+        "title": "Bugs and stale API references in the mcp-builder skill",
+        "url": "https://github.com/anthropics/skills/issues/1013",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Lists a Pydantic bug and several examples that call SDK APIs that don't exist or have the wrong signature. Open.",
+        "byAuthor": false,
+        "date": "2026-04-23"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -121,6 +169,11 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Oct 28, 2026; 3 contributors to the skill, 17 to the repository."
+      },
+      "reliability": {
+        "level": "weak",
+        "basis": "community",
+        "note": "Its evaluation scripts fail at import with MCP Python SDK 2.x, which requirements.txt allows (#1668; still the case at the pinned commit)."
       }
     },
     "testing": {
@@ -129,7 +182,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

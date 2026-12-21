@@ -62,6 +62,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 3992,
+    "forks": 191,
+    "openIssues": 2,
+    "archived": false,
     "repoCreatedAt": "2026-01-21",
     "repoUpdatedAt": "2026-12-14",
     "repoCommits": 330,
@@ -78,9 +83,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Written by a well-known iOS educator, actively maintained, and refreshingly unopinionated about architecture. The rules focus on correctness, not style.",
     "pros": [
@@ -102,7 +107,26 @@
         "text": "Cannot verify its claims without Xcode, which this environment lacks"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "Determine the project's minimum iOS deployment target before suggesting any API changes",
+        "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill/issues/19",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The skill suggested replacing foregroundColor() with foregroundStyle() in a project targeting iOS 16, which broke the build. Closed.",
+        "byAuthor": false,
+        "date": "2026-02-04"
+      },
+      {
+        "title": "Installing using the plugin marketplace results in the plugin having an error",
+        "url": "https://github.com/AvdLee/SwiftUI-Agent-Skill/issues/17",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Installing through the plugin marketplace left the plugin in an error state in Claude Code's /doctor output. Closed.",
+        "byAuthor": false,
+        "date": "2026-02-02"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -131,7 +155,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

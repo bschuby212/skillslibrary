@@ -62,6 +62,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -81,11 +86,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Short, well-structured guidance that targets a real failure mode (generic UI). Value depends on the model following taste-level instructions, which can't be confirmed without side-by-side tests.",
+    "rationale": "In a blinded with/without test, both skill-assisted landing pages ranked above both baseline pages and had fewer generated-UI tells. One task and two runs per condition, so the gain is promising rather than proven. A user's eval still found pill buttons on about half of generated pages.",
     "pros": [
       {
         "text": "Directly targets the generic, templated look that AI-built UI tends to have"
@@ -95,6 +100,9 @@
       },
       {
         "text": "No dependencies and only 71 lines, so it costs little context"
+      },
+      {
+        "text": "In testing, both skill-assisted pages ranked above both baseline pages in a blinded review, with fewer generated-UI tells"
       }
     ],
     "cons": [
@@ -106,9 +114,51 @@
       },
       {
         "text": "No concrete tokens, scales or accessibility checks"
+      },
+      {
+        "text": "A user's eval found pill-shaped buttons on 10 of 21 generated pages",
+        "source": {
+          "label": "anthropics/skills#1808",
+          "url": "https://github.com/anthropics/skills/issues/1808"
+        }
+      },
+      {
+        "text": "No guidance for projects that already use a design system",
+        "source": {
+          "label": "anthropics/skills#1562",
+          "url": "https://github.com/anthropics/skills/issues/1562"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "frontend-design: pill-shaped buttons on about half of generated pages",
+        "url": "https://github.com/anthropics/skills/issues/1808",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "In the reporter's eval (7 briefs with no design direction, 3 runs each), 10 of 21 pages had pill-shaped buttons, a generated-UI tell the skill doesn't mention. Open.",
+        "byAuthor": false,
+        "date": "2026-09-23"
+      },
+      {
+        "title": "Review request: guidance for existing design systems in frontend-design skill",
+        "url": "https://github.com/anthropics/skills/issues/1562",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "The skill assumes a blank canvas and gives no guidance when a project already uses a design system; a pull request adds that section. Open.",
+        "byAuthor": false,
+        "date": "2026-08-14"
+      },
+      {
+        "title": "Clarify distinction between frontend-design and web-artifacts-builder skills",
+        "url": "https://github.com/anthropics/skills/issues/272",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "A user couldn't tell whether to use frontend-design or web-artifacts-builder, because both descriptions mention artifacts.",
+        "byAuthor": false,
+        "date": "2026-01-23"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -129,15 +179,39 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Sep 3, 2026; 3 contributors to the skill, 17 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "In one task with 2 runs per condition, both skill-assisted pages ranked above both baseline pages in a blinded review and had fewer detector findings (1 and 3 versus 7 and 4). One scenario, so not rated Strong."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Loaded and was followed in 2 of 2 runs; too few runs to say more."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill under test installed and no shell or web access. Task: build a single-file landing page with three pricing tiers, a billing toggle and an FAQ for bookkeeping software for freelance designers. Pages were scored with axe (WCAG AA), a billing-toggle check, a 375 px overflow check, Impeccable's anti-pattern detector, and a blinded review of the hero by Claude (labels hidden until the ranking was written down).",
+      "scenarios": [
+        "The skill loaded in 2 of 2 runs.",
+        "Blinded review: both skill-assisted pages ranked above both baseline pages. They built the hero around audience-specific ideas (spending categories as color swatches; a ledger card), where the baselines used pill eyebrows, checkmark rows and dashboard charts.",
+        "Impeccable's detector: 1 and 3 findings with the skill (cramped padding only) versus 7 and 4 without (icon-tile feature cards in both, plus an eyebrow chip, an italic serif hero and a hover contrast failure in one).",
+        "axe WCAG AA: 0 and 4 contrast failures with the skill, 4 and 1 without. The billing toggle changed prices and nothing overflowed at 375 px in all four pages.",
+        "Cost: $0.73–0.82 and 154–184 s per run with the skill, versus $0.59–0.61 and 116–123 s without.",
+        "Limits: one task, 2 runs per condition, and the visual judge is a Claude model like the generator."
+      ],
+      "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

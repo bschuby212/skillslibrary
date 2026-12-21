@@ -30,7 +30,7 @@
   "whenToUse": [
     "Building or reviewing a component's interactions and motion",
     "Deciding whether something should animate at all",
-    "Polishing hover, press, tooltip and popover behaviour"
+    "Polishing hover, press, tooltip and popover behavior"
   ],
   "install": [
     {
@@ -63,6 +63,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 67133,
+    "forks": 4091,
+    "openIssues": 10,
+    "archived": false,
     "repoCreatedAt": "2026-03-16",
     "repoUpdatedAt": "2026-12-17",
     "repoCommits": 94,
@@ -79,9 +84,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Concrete, opinionated rules with specific values (curves, durations, scale) that an agent can apply and a reviewer can check. Untested here, but the guidance is far more specific than typical motion advice.",
     "pros": [
@@ -106,7 +111,26 @@
         "text": "Opinionated: may conflict with an existing motion system"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "animate / find-animation-opportunities hand off to skills that can't be model-invoked; emil-design-eng description lacks a trigger",
+        "url": "https://github.com/emilkowalski/skills/issues/29",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Related skills told the model to hand off to review-animations and pick-ui-library, which only the user can invoke, and emil-design-eng's description lacked a trigger. Closed.",
+        "byAuthor": false,
+        "date": "2026-10-06"
+      },
+      {
+        "title": "ask-sonner and emil-design-eng: four verifiable errors (fix branch ready)",
+        "url": "https://github.com/emilkowalski/skills/issues/26",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A claim-by-claim audit found four checkable errors across ask-sonner and emil-design-eng, for example a Sonner method that doesn't exist. Closed.",
+        "byAuthor": false,
+        "date": "2026-08-14"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -135,7 +159,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

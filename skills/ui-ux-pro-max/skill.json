@@ -60,6 +60,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 166388,
+    "forks": 17435,
+    "openIssues": 54,
+    "archived": false,
     "repoCreatedAt": "2025-11-30",
     "repoUpdatedAt": "2026-12-20",
     "repoCommits": 386,
@@ -76,9 +81,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Broad and well-tested data tooling (the repo ships many Python tests), but catalog-driven picks trend toward the averaged look that taste-focused skills try to avoid. Useful as reference, weaker as art direction.",
     "pros": [
@@ -101,9 +106,44 @@
       },
       {
         "text": "Overlaps with frontend-design, impeccable and hallmark"
+      },
+      {
+        "text": "The README's `uipro init --global` fails: the published CLI (2.2.3) has no such option and no uninstall. Install it as a plugin instead",
+        "source": {
+          "label": "nextlevelbuilder/ui-ux-pro-max-skill#215",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/215"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "[BUG] `error: unknown option '--global'` on install",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/215",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "`uipro init --ai claude --global`, as documented, fails with \"unknown option '--global'\". 44 reactions, 21 comments; open.",
+        "byAuthor": false,
+        "date": "2026-03-29"
+      },
+      {
+        "title": "no uninstall, no --global, and messed up my opencode client...",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/304",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "No --global flag and no uninstall command, and the install broke the user's OpenCode client. 13 reactions; closed.",
+        "byAuthor": false,
+        "date": "2026-05-11"
+      },
+      {
+        "title": "The difference between the advanced version and the basic version",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/156",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "A user can't tell how the advanced version differs from the basic one, and finds no usage examples. Open.",
+        "byAuthor": false,
+        "date": "2026-02-11"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -132,7 +172,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

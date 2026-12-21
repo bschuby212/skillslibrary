@@ -60,6 +60,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 341710,
+    "forks": 30399,
+    "openIssues": 172,
+    "archived": false,
     "repoCreatedAt": "2025-10-09",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 688,
@@ -77,9 +82,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Clear, concrete planning format that makes multi-step agent work reviewable. Most valuable alongside its sibling execution skills.",
     "pros": [
@@ -98,7 +103,35 @@
         "text": "Assumes the Superpowers execution workflow"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "`writing-plans` template teaches line-number citations, which go stale by construction",
+        "url": "https://github.com/obra/superpowers/issues/2178",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The plan template demonstrates line-number citations; one multi-session plan had eleven stale citations, two pointing into an unrelated class. Open.",
+        "byAuthor": false,
+        "date": "2026-08-19"
+      },
+      {
+        "title": "brainstorming/writing-plans SKILL efficiency",
+        "url": "https://github.com/obra/superpowers/issues/512",
+        "platform": "github",
+        "sentiment": "mixed",
+        "summary": "Notes that a plan with every task in one file burns tokens, though the subagent workflow breaks it up efficiently; suggests a plan directory. 8 reactions, 17 comments; open.",
+        "byAuthor": false,
+        "date": "2026-02-20"
+      },
+      {
+        "title": "writing-plans: Self-Review never asks the planner to run the check commands the plan names",
+        "url": "https://github.com/obra/superpowers/issues/2771",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A plan named a typecheck command that didn't work in the repository; self-review never ran it, so the broken command was copied into every subagent brief. Open.",
+        "byAuthor": false,
+        "date": "2026-12-03"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -127,7 +160,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

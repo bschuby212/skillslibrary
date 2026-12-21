@@ -61,6 +61,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 126050,
+    "forks": 13135,
+    "openIssues": 56,
+    "archived": false,
     "repoCreatedAt": "2026-02-15",
     "repoUpdatedAt": "2026-12-19",
     "repoCommits": 998,
@@ -78,9 +83,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Clear and practical, but overlaps with Superpowers brainstorming and writing-plans; pick one planning stack rather than installing both.",
     "pros": [
@@ -99,7 +104,26 @@
         "text": "Redundant if you already use the Superpowers planning skills"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "[Discussion] How the pack lands on Claude 5-generation models",
+        "url": "https://github.com/addyosmani/agent-skills/issues/433",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A user of several months reviewed their setup against Anthropic's context-engineering guidance for Claude 5 models, and this pack was the biggest single thing they removed. 13 comments; open.",
+        "byAuthor": false,
+        "date": "2026-07-29"
+      },
+      {
+        "title": "Skills rarely fire when the code is already in the prompt: a small routing survey and a proposal",
+        "url": "https://github.com/addyosmani/agent-skills/issues/620",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "A maintainer's eval found that when a prompt already contains the code, the skill that should handle it stayed quiet in every run. Open.",
+        "byAuthor": true,
+        "date": "2026-09-27"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -128,7 +152,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

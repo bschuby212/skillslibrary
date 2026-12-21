@@ -61,6 +61,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 341710,
+    "forks": 30399,
+    "openIssues": 172,
+    "archived": false,
     "repoCreatedAt": "2025-10-09",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 688,
@@ -79,9 +84,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Most iterated skill in the library (88 commits, 8 contributors). The 'MUST use before any creative work' trigger is aggressive and will fire on small tasks.",
     "pros": [
@@ -104,9 +109,35 @@
       },
       {
         "text": "Designed to run with the rest of the Superpowers bundle"
+      },
+      {
+        "text": "v7's forced questions drew complaints from long-time users",
+        "source": {
+          "label": "obra/superpowers#2530",
+          "url": "https://github.com/obra/superpowers/issues/2530"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "v7's brainstorm questions are rather annoying",
+        "url": "https://github.com/obra/superpowers/issues/2530",
+        "platform": "github",
+        "sentiment": "mixed",
+        "summary": "A user who starts all work with this skill says the flow \"has worked very well\", but that v7's changes, which force the model to ask questions, lead to odd interactions. 40 reactions and 51 comments; open.",
+        "byAuthor": false,
+        "date": "2026-10-16"
+      },
+      {
+        "title": "Codex Desktop: brainstorming approval gates skipped after skill read (6.4.1)",
+        "url": "https://github.com/obra/superpowers/issues/2372",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "In an interactive Codex Desktop session (Superpowers 6.4.1), the skill's approval gates were skipped after it was read. Open.",
+        "byAuthor": false,
+        "date": "2026-09-23"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -135,7 +166,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

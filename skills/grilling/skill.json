@@ -59,6 +59,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 354476,
+    "forks": 30049,
+    "openIssues": 192,
+    "archived": false,
     "repoCreatedAt": "2026-02-03",
     "repoUpdatedAt": "2026-12-19",
     "repoCommits": 620,
@@ -75,9 +80,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Thirty lines with a clever structure (frontier rounds with recommended answers) that keeps interviews efficient. Low cost, clear purpose.",
     "pros": [
@@ -97,9 +102,44 @@
       },
       {
         "text": "Overlaps with Superpowers brainstorming"
+      },
+      {
+        "text": "Users report it re-asking questions that were already answered",
+        "source": {
+          "label": "mattpocock/skills#1106",
+          "url": "https://github.com/mattpocock/skills/issues/1106"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "grilling - lost context",
+        "url": "https://github.com/mattpocock/skills/issues/1398",
+        "platform": "github",
+        "sentiment": "mixed",
+        "summary": "The reporter says the skill helped them find many shortcomings in their prompt, but reused question numbers made long sessions hard to follow. Open.",
+        "byAuthor": false,
+        "date": "2026-11-08"
+      },
+      {
+        "title": "Grilling display options",
+        "url": "https://github.com/mattpocock/skills/issues/834",
+        "platform": "github",
+        "sentiment": "mixed",
+        "summary": "Likes the newer chunked answering, but finds inline options hard to read for long answers and misses the older per-option previews and notes. 12 reactions; open.",
+        "byAuthor": false,
+        "date": "2026-08-11"
+      },
+      {
+        "title": "Grilling is rehashing things it's already been told",
+        "url": "https://github.com/mattpocock/skills/issues/1106",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Grilling sessions often re-ask about things already settled, such as decisions stated in the GitHub issue being triaged. Open.",
+        "byAuthor": false,
+        "date": "2026-09-22"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -128,7 +168,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

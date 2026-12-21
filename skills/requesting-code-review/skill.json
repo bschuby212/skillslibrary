@@ -61,6 +61,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 341710,
+    "forks": 30399,
+    "openIssues": 172,
+    "archived": false,
     "repoCreatedAt": "2025-10-09",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 688,
@@ -76,9 +81,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Useful in agents with subagents; little value elsewhere.",
     "pros": [
@@ -95,9 +100,26 @@
       },
       {
         "text": "Review quality depends entirely on the model"
+      },
+      {
+        "text": "Defaults the review base to HEAD~1, so it reviews only the last commit of multi-commit work",
+        "source": {
+          "label": "obra/superpowers#2403",
+          "url": "https://github.com/obra/superpowers/issues/2403"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "requesting-code-review defaults BASE_SHA to HEAD~1, which other skills forbid",
+        "url": "https://github.com/obra/superpowers/issues/2403",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The skill's default review base is HEAD~1, so an agent following it alone reviews only the last commit of multi-commit work; other Superpowers skills forbid that default. Open.",
+        "byAuthor": false,
+        "date": "2026-09-27"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -126,7 +148,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

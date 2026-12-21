@@ -2,7 +2,7 @@
   "slug": "hallmark",
   "name": "hallmark",
   "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
-  "summary": "A design skill for new sites and pages with a non-waivable 'floor' (tokens for every colour and font, no `transition: all`, focus-visible on everything, reduced-motion fallbacks, no invented metrics or testimonials) and a dealt direction so consecutive builds don't converge.",
+  "summary": "A design skill for new sites and pages with a non-waivable 'floor' (tokens for every color and font, no `transition: all`, focus-visible on everything, reduced-motion fallbacks, no invented metrics or testimonials) and a dealt direction so consecutive builds don't converge.",
   "category": "web-design",
   "tags": [
     "landing-page",
@@ -64,6 +64,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 71854,
+    "forks": 4164,
+    "openIssues": 42,
+    "archived": false,
     "repoCreatedAt": "2026-04-27",
     "repoUpdatedAt": "2026-11-11",
     "repoCommits": 349,
@@ -81,9 +86,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "The floor rules are concrete, testable and accessibility-aware, a real strength. It deliberately won't touch existing designs unless named, so it's for new builds only.",
     "pros": [
@@ -106,9 +111,53 @@
       },
       {
         "text": "Last commit 2026-11-10, slower than its peers"
+      },
+      {
+        "text": "About 1 MB of combined commands and references, which users find token-heavy",
+        "source": {
+          "label": "Nutlope/hallmark#50",
+          "url": "https://github.com/Nutlope/hallmark/issues/50"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "all of it looks like slop",
+        "url": "https://github.com/Nutlope/hallmark/issues/15",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A one-line complaint calling the skill \"a slop machine\". 8 reactions and no details; closed.",
+        "byAuthor": false,
+        "date": "2026-06-01"
+      },
+      {
+        "title": "Hallmark is a ~1MB skill, consider separating the commands (redesign, audit etc.) into separate skills",
+        "url": "https://github.com/Nutlope/hallmark/issues/50",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The skill combines several commands into about 1 MB, and the model reads reference material it doesn't need for the task; the reporter suggests splitting it. 15 comments; open.",
+        "byAuthor": false,
+        "date": "2026-07-28"
+      },
+      {
+        "title": "skills add fails with \"No valid skills found\" — unquoted : in SKILL.md description breaks YAML parsing",
+        "url": "https://github.com/Nutlope/hallmark/issues/4",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "`npx skills add nutlope/hallmark` failed with \"No valid skills found\" because an unquoted colon broke SKILL.md's frontmatter. Closed.",
+        "byAuthor": false,
+        "date": "2026-05-19"
+      },
+      {
+        "title": "Installing this skill includes not relevant files.",
+        "url": "https://github.com/Nutlope/hallmark/issues/9",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Installing with the skills CLI also copied the repository's website, docs and package.json. Closed.",
+        "byAuthor": false,
+        "date": "2026-05-21"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -137,7 +186,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

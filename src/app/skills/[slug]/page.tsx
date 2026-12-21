@@ -412,7 +412,9 @@ export default async function SkillPage({ params }: Params) {
               <p className="mt-5 max-w-2xl text-[14px] leading-6 text-fg-muted">
                 {repoSentence}{" "}
                 <span className="text-fg-subtle">
-                  Counted {skill.repo.method === "git-history" ? "from git history" : "from the GitHub API"} on {formatDate(skill.repo.fetchedAt)}.
+                  {skill.repo.method === "git-history" && skill.repo.apiFetchedAt
+                    ? `Activity counted from git history on ${formatDate(skill.repo.fetchedAt)}; stars, forks and open issues from the GitHub API on ${formatDate(skill.repo.apiFetchedAt)}.`
+                    : `Counted ${skill.repo.method === "git-history" ? "from git history" : "from the GitHub API"} on ${formatDate(skill.repo.fetchedAt)}.`}
                   {skill.repo.stars === undefined ? " Stars and issue counts weren’t reachable from the research environment." : ""}
                 </span>
               </p>

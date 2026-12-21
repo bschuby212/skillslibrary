@@ -57,6 +57,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 30648,
+    "forks": 2204,
+    "openIssues": 103,
+    "archived": false,
     "repoCreatedAt": "2025-11-24",
     "repoUpdatedAt": "2026-06-23",
     "repoCommits": 114,
@@ -71,13 +76,15 @@
     "differential-review",
     "sharp-edges"
   ],
-  "flags": [],
+  "flags": [
+    "outdated"
+  ],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
-    "rationale": "Insists on repo evidence and explicit assumptions, which avoids the generic checklist output typical of security prompts. It also only triggers when explicitly asked.",
+    "rationale": "Insists on repo evidence and explicit assumptions, which avoids the generic checklist output typical of security prompts, and only triggers when asked. Its repository is now marked deprecated, and no maintained copy was found, so expect no further updates.",
     "pros": [
       {
         "text": "Evidence-anchored, not a generic checklist"
@@ -95,9 +102,26 @@
       },
       {
         "text": "Single commit since February 2026"
+      },
+      {
+        "text": "The openai/skills repository is marked deprecated; no maintained copy of this skill was found",
+        "source": {
+          "label": "openai/skills#559",
+          "url": "https://github.com/openai/skills/issues/559"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "License for skills in this (deprecated) repo",
+        "url": "https://github.com/openai/skills/issues/559",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "Asks for a license statement for the repository's skills and notes that its README marks the repository deprecated. Open.",
+        "byAuthor": false,
+        "date": "2026-12-03"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -115,9 +139,9 @@
         "note": "Clear structure for boundaries, assets, attackers and mitigations."
       },
       "maintainability": {
-        "level": "adequate",
-        "basis": "git-history",
-        "note": "Last changed Feb 2, 2026; 1 contributor to the skill, 36 to the repository."
+        "level": "weak",
+        "basis": "analysis",
+        "note": "The repository README marks it deprecated in favor of openai/plugins, where no copy of this skill was found (checked 21 Dec 2026)."
       }
     },
     "testing": {
@@ -126,7 +150,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

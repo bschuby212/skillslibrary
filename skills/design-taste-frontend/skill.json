@@ -55,12 +55,18 @@
     "risk": "medium",
     "notes": [
       "Defines a Stop hook in frontmatter that runs `scripts/gate.mjs` (up to a 600 s timeout) whenever the agent tries to stop. The gate exits immediately when no build is armed.",
-      "Launches headless Chrome for layout checks."
+      "Launches headless Chrome for layout checks.",
+      "Issues #233 and #251 report security-scanner flags on library/sites.json. At the pinned commit the file holds written site analyses and no URLs (checked 21 Dec 2026)."
     ]
   },
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 131996,
+    "forks": 8981,
+    "openIssues": 26,
+    "archived": false,
     "repoCreatedAt": "2026-02-19",
     "repoUpdatedAt": "2026-12-17",
     "repoCommits": 2111,
@@ -77,11 +83,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
-    "rationale": "Inventive approach with an enforcement gate, but the Stop hook changes agent behaviour globally while installed and the instructions are dense. Best for one-off marketing builds.",
+    "rationale": "Inventive approach with an enforcement gate, but the Stop hook changes agent behavior globally while installed and the instructions are dense. Best for one-off marketing builds.",
     "pros": [
       {
         "text": "Enforces its own checks instead of trusting the model"
@@ -107,7 +113,26 @@
         "text": "Overlaps with hallmark and frontend-design"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "Two reference URLs in library/sites.json are flagged as malicious by security scanners",
+        "url": "https://github.com/Leonxlnx/taste-skill/issues/233",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A reviewer reports that two reference URLs in library/sites.json were flagged as malicious by security scanners, and that the skills.sh audit rated the skill Fail / Critical. Closed.",
+        "byAuthor": false,
+        "date": "2026-11-29"
+      },
+      {
+        "title": "Security Concern: Critical Risk Flags in library/sites.json, External References, and Agent Execution Behavior",
+        "url": "https://github.com/Leonxlnx/taste-skill/issues/251",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A team's pre-install security review hit scanner warnings about library/sites.json, external references and agent execution behavior, which stopped them installing it. Open.",
+        "byAuthor": false,
+        "date": "2026-12-07"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -136,7 +161,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

@@ -61,6 +61,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -76,11 +81,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
-    "rationale": "Useful for rich prototypes in claude.ai, but the shell-script scaffolding and claude.ai-specific output make it a poor fit for real project codebases.",
+    "rationale": "Useful for rich prototypes in claude.ai, but the shell-script scaffolding and claude.ai-specific output make it a poor fit for real codebases, and users report the scripts break on current pnpm and ship a crashing component.",
     "pros": [
       {
         "text": "Gets a full React/Tailwind/shadcn setup without manual config"
@@ -98,9 +103,51 @@
       },
       {
         "text": "Explicitly warns against generic 'AI slop' styling but doesn't provide a design method"
+      },
+      {
+        "text": "Init and bundle scripts are reported to fail on pnpm 10.1 and later",
+        "source": {
+          "label": "anthropics/skills#1362",
+          "url": "https://github.com/anthropics/skills/issues/1362"
+        }
+      },
+      {
+        "text": "Installs react-resizable-panels unpinned; its bundled resizable component crashes on the current version",
+        "source": {
+          "label": "anthropics/skills#1893",
+          "url": "https://github.com/anthropics/skills/issues/1893"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "web-artifacts-builder: bundle/init scripts fail on pnpm ≥10.1 (ERR_PNPM_IGNORED_BUILDS); stale favicon strip; fonts not inlined",
+        "url": "https://github.com/anthropics/skills/issues/1362",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "On pnpm 10.1 and later the init and bundle scripts hard-error, so no working bundle is produced; fonts are also not inlined. Open.",
+        "byAuthor": false,
+        "date": "2026-06-27"
+      },
+      {
+        "title": "web-artifacts-builder: pre-installed resizable component crashes with React #130 against the react-resizable-panels version the script installs",
+        "url": "https://github.com/anthropics/skills/issues/1893",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The script installs react-resizable-panels unpinned, and the current major renamed the exports its bundled resizable component uses, so that component crashes. Open.",
+        "byAuthor": false,
+        "date": "2026-09-27"
+      },
+      {
+        "title": "web-artifacts-builder: init-artifact.sh fails confusingly when node is missing or the target directory already exists",
+        "url": "https://github.com/anthropics/skills/issues/2294",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "init-artifact.sh prints cascading errors and a false success message when Node.js is missing. Open.",
+        "byAuthor": false,
+        "date": "2026-11-28"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -121,6 +168,11 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Apr 20, 2026; 2 contributors to the skill, 17 to the repository."
+      },
+      "reliability": {
+        "level": "weak",
+        "basis": "community",
+        "note": "Reported failures on pnpm 10.1+ (#1362) and a bundled component that crashes against the unpinned dependency the script installs (#1893; unpinned install checked at the pinned commit)."
       }
     },
     "testing": {
@@ -129,7 +181,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

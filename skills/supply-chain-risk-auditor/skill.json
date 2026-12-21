@@ -60,12 +60,18 @@
     "notes": [
       "Runs bundled Python collectors that call advisory and registry APIs.",
       "Requests Bash and Write tool access.",
-      "Explicitly avoids installing or executing audited packages."
+      "Explicitly avoids installing or executing audited packages.",
+      "Reports copy non-registry dependency URLs verbatim, so a credential embedded in a URL ends up in the report (#521, checked at the pinned commit). Review reports before sharing them."
     ]
   },
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 9077,
+    "forks": 806,
+    "openIssues": 46,
+    "archived": false,
     "repoCreatedAt": "2026-01-14",
     "repoUpdatedAt": "2026-12-10",
     "repoCommits": 238,
@@ -81,9 +87,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Rigorous design from a respected security firm: deterministic scripts measure and the model interprets. Setup (uv, gh) is heavier than a typical skill.",
     "pros": [
@@ -106,9 +112,44 @@
       },
       {
         "text": "CC BY-SA 4.0 share-alike terms apply to derivatives"
+      },
+      {
+        "text": "Reports copy dependency URLs verbatim, including embedded credentials",
+        "source": {
+          "label": "trailofbits/skills#521",
+          "url": "https://github.com/trailofbits/skills/issues/521"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "supply-chain-risk-auditor: credentials in dependency URLs are copied into the report",
+        "url": "https://github.com/trailofbits/skills/issues/521",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "collect.py copies a dependency's source URL verbatim into the report, including any credentials embedded in it. Open.",
+        "byAuthor": false,
+        "date": "2026-11-19"
+      },
+      {
+        "title": "Fix npm release selection and false-clean install-script reports",
+        "url": "https://github.com/trailofbits/skills/issues/500",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The auditor can describe the wrong npm release and report no install script when the registry metadata has one. Open.",
+        "byAuthor": false,
+        "date": "2026-10-27"
+      },
+      {
+        "title": "supply-chain-risk-auditor: collect.py crashes on Windows (os.getuid is POSIX-only)",
+        "url": "https://github.com/trailofbits/skills/issues/273",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "collect.py crashed on Windows before collecting anything because it calls a POSIX-only function. Closed.",
+        "byAuthor": false,
+        "date": "2026-08-22"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -137,7 +178,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

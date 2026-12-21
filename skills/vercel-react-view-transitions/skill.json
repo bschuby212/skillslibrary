@@ -59,6 +59,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 36190,
+    "forks": 3181,
+    "openIssues": 84,
+    "archived": false,
     "repoCreatedAt": "2025-12-08",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 285,
@@ -74,9 +79,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Very actively developed (75 commits since March 2026) and thorough, but tied to a React API whose availability depends on your React version.",
     "pros": [
@@ -99,9 +104,26 @@
       },
       {
         "text": "332 lines; heavy context"
+      },
+      {
+        "text": "Can't be uploaded as a .zip in Claude's settings: its description contains XML-like tags",
+        "source": {
+          "label": "vercel-labs/agent-skills#214",
+          "url": "https://github.com/vercel-labs/agent-skills/issues/214"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "Upload Fails with \"SKILL.md description cannot contain XML tags\" Error",
+        "url": "https://github.com/vercel-labs/agent-skills/issues/214",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Uploading the skill as a .zip in Claude's skills settings fails because its description contains XML-like tags. Open.",
+        "byAuthor": false,
+        "date": "2026-04-03"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -130,7 +152,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

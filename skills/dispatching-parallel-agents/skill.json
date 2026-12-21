@@ -60,6 +60,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 341710,
+    "forks": 30399,
+    "openIssues": 172,
+    "archived": false,
     "repoCreatedAt": "2025-10-09",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 688,
@@ -73,9 +78,9 @@
   "alternatives": [],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Clear guidance on when parallelism helps and when it doesn't, but only applies in agents with parallel subagents.",
     "pros": [
@@ -94,7 +99,26 @@
         "text": "Uses significantly more tokens"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "dispatching-parallel-agents: a dispatched agent can re-delegate and return a status promise, silently losing the lane",
+        "url": "https://github.com/obra/superpowers/issues/2202",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "In a five-agent fan-out, one agent handed its brief to background sub-agents and returned a promise to report later instead of results, losing that lane after about 76k tokens. Open.",
+        "byAuthor": false,
+        "date": "2026-08-25"
+      },
+      {
+        "title": "Support for Claude Code Agent Teams (TeammateTool, SendMessage, TaskList)",
+        "url": "https://github.com/obra/superpowers/issues/429",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "Feature request for support of Claude Code's Agent Teams, which the Superpowers delegation skills don't use. 117 reactions; open.",
+        "byAuthor": false,
+        "date": "2026-02-05"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -123,7 +147,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

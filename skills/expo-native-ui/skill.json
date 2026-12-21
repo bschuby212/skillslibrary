@@ -60,6 +60,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 4433,
+    "forks": 304,
+    "openIssues": 36,
+    "archived": false,
     "repoCreatedAt": "2025-11-29",
     "repoUpdatedAt": "2026-12-17",
     "repoCommits": 187,
@@ -75,9 +80,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Official and current, with clean boundaries between sibling skills. Only relevant if you ship with Expo.",
     "pros": [
@@ -96,7 +101,17 @@
         "text": "Not verified here: no simulator available"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "`skills update` reports freshly installed skills as deleted upstream when source uses nested `plugins/.../skills` paths",
+        "url": "https://github.com/expo/skills/issues/93",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "After installing expo/skills with the skills CLI, `skills update` immediately reported most of them as deleted upstream because of the repository's nested plugin paths. Open.",
+        "byAuthor": false,
+        "date": "2026-06-27"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -125,7 +140,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

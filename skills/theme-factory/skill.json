@@ -60,6 +60,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -75,9 +80,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Good for fast artifact styling, but presets are generic by design and it doesn't produce real design tokens for a product codebase.",
     "pros": [
@@ -97,9 +102,35 @@
       },
       {
         "text": "Depends on bundled theme files and a PDF showcase not included in SKILL.md"
+      },
+      {
+        "text": "Ships a 124 KB PDF that broke Claude Code sessions when loaded through the document-skills plugin",
+        "source": {
+          "label": "anthropics/skills#462",
+          "url": "https://github.com/anthropics/skills/issues/462"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "document-skills plugin causes API 400 error due to binary PDF file (theme-showcase.pdf)",
+        "url": "https://github.com/anthropics/skills/issues/462",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "With the document-skills plugin enabled, the skill's binary theme-showcase.pdf caused a 400 \"request body is not valid JSON\" error at session start. Open.",
+        "byAuthor": false,
+        "date": "2026-02-24"
+      },
+      {
+        "title": "theme-factory: description says what the skill does but not when to use it",
+        "url": "https://github.com/anthropics/skills/issues/2064",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "The description says what the skill does but not when to use it, which is what the model reads to decide. Open.",
+        "byAuthor": false,
+        "date": "2026-10-22"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "weak",
@@ -128,7 +159,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

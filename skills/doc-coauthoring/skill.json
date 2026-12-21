@@ -48,8 +48,9 @@
     "Reader-test this design doc"
   ],
   "license": {
-    "spdx": "Apache-2.0",
-    "contentIncluded": true
+    "spdx": "UNKNOWN",
+    "contentIncluded": false,
+    "note": "The skill folder has no LICENSE.txt and its SKILL.md has no license field. The repository README says only that many of its skills are Apache 2.0, and issue #2274 asks to confirm this one, so the content is not mirrored here. Read it at the source."
   },
   "security": {
     "risk": "low",
@@ -60,6 +61,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -73,11 +79,13 @@
   "alternatives": [
     "brainstorming"
   ],
-  "flags": [],
+  "flags": [
+    "unlicensed"
+  ],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "The reader-testing step is a genuinely useful idea for design docs. Only one commit since Dec 2025, so it is stable but not actively developed.",
     "pros": [
@@ -94,9 +102,35 @@
       },
       {
         "text": "Single commit since publication, so no iteration on feedback yet"
+      },
+      {
+        "text": "Writes nothing in non-interactive runs, because it stops to ask for context first",
+        "source": {
+          "label": "anthropics/skills#1718",
+          "url": "https://github.com/anthropics/skills/issues/1718"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "doc-coauthoring: no LICENSE.txt and no license field — is it Apache 2.0 like the other skills?",
+        "url": "https://github.com/anthropics/skills/issues/2274",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "Points out that the skill folder has no LICENSE.txt and no license field, unlike the repository's other skills, so its license is unclear. Open.",
+        "byAuthor": false,
+        "date": "2026-11-24"
+      },
+      {
+        "title": "doc-coauthoring produces no artefact in a single-turn environment",
+        "url": "https://github.com/anthropics/skills/issues/1718",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "In a non-interactive run, the skill stops at its first stage to ask for context, so no document is written. Open.",
+        "byAuthor": false,
+        "date": "2026-09-03"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -125,7 +159,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

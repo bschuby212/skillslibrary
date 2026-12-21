@@ -57,6 +57,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 36190,
+    "forks": 3181,
+    "openIssues": 84,
+    "archived": false,
     "repoCreatedAt": "2025-12-08",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 285,
@@ -73,9 +78,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Most actively maintained skill in the library (59 commits, 14 contributors to this folder) with rules ordered by impact.",
     "pros": [
@@ -95,9 +100,35 @@
       },
       {
         "text": "Next.js-centric; some rules don't apply to other React setups"
+      },
+      {
+        "text": "Rule 5.4 is reported as misleading about how memo compares props",
+        "source": {
+          "label": "vercel-labs/agent-skills#140",
+          "url": "https://github.com/vercel-labs/agent-skills/issues/140"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "Wrong optimization suggestion for react-best-practices #5.4",
+        "url": "https://github.com/vercel-labs/agent-skills/issues/140",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Rule 5.4 claims a default non-primitive prop value breaks memo, but memo compares incoming props, so the reporter calls the rule and example misleading. Open.",
+        "byAuthor": false,
+        "date": "2026-02-17"
+      },
+      {
+        "title": "Inconsistencies in vercel-composition-patterns and vercel-react-best-practices skills",
+        "url": "https://github.com/vercel-labs/agent-skills/issues/286",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Lists inconsistencies and broken examples found in a fresh install of this skill and composition-patterns. Open.",
+        "byAuthor": false,
+        "date": "2026-06-06"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -126,7 +157,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

@@ -11,6 +11,14 @@ Read this report with the [requirements inventory](docs/requirements-inventory.m
 - **Discover removed** at your request. The page, its data and its add/dismiss actions are gone, and `/discover` redirects to the library. The 24 candidates and their reasons are kept in [docs/research-process.md](docs/research-process.md) under *Considered, not added*. Alternatives that pointed only at Discover candidates were dropped from four skills.
 - **Test counts:** 57 end-to-end tests, down from 59. The two axe scans of `/discover` are gone, and the Discover test was replaced by a redirect test. The 50 unit tests are unchanged, and all pass.
 
+### Research pass of 2026-12-21
+
+- **Stars, forks and open issues** are now filled for all 22 source repositories from the GitHub API. Detail pages say which figures come from git history and which from the API.
+- **Community feedback:** 78 GitHub issue reports are linked across 35 skills, with sources. Maintainer posts are marked as from the author. Reddit, X and Hacker News are still blocked.
+- **With/without tests** ran for frontend-design, impeccable, review-animations and systematic-debugging, two runs per condition. Results and limits are on each detail page and in [docs/research-process.md](docs/research-process.md).
+- **Data errors fixed:** doc-coauthoring was listed as Apache-2.0 with its content mirrored, but it has no license file or field. It is now Unknown and not mirrored. security-threat-model's source repository is deprecated, and it is now flagged Outdated.
+- **Verdict change:** supabase-postgres-best-practices moved from Recommended to Situational.
+
 The rest of this report describes the app as audited, including Discover.
 
 ## Summary
@@ -214,7 +222,7 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 ## Remaining limitations
 
-- **No community evidence and no GitHub stars, forks or issue data.** This needs network access to Reddit, X and the GitHub API. Maintenance ratings use git history instead.
+- **Community evidence comes from GitHub issues only.** Reddit, X and Hacker News are blocked here. GitHub stars, forks and open issues are now filled (see *Changed since this report*).
 - **No skill is rated "Highly recommended".** That verdict would claim proven value, and 40 skills have only an instruction-level review while the other 2 were only partly executed. This is my judgment, not a rule the validator enforces.
 - **X import is unverified live.** The X endpoint is blocked here.
 - **No loading skeleton.** Pages render from local files quickly. A route-level skeleton caused soft 404s, so it was removed.
@@ -223,7 +231,7 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 ## Recommended next steps
 
-1. **Run the with/without comparisons** for the most-used skills (Frontend Design, Impeccable, Superpowers' planning and debugging, Emil Kowalski). Use an agent on a fixed set of tasks. This would rate output quality and reliability properly.
-2. **Collect community feedback** once Reddit, X and the GitHub API are reachable. Record links and quotes only from real posts.
+1. **Widen the with/without tests.** Four skills were tested on one task each, with two runs per condition. More tasks per skill would allow Strong ratings, and planning skills (writing-plans, brainstorming) are untested.
+2. **Collect Reddit, X and Hacker News feedback** from a machine whose network allows it. GitHub issue reports are already linked.
 3. **Add a scheduled refresh** that runs `refresh:stats` and `validate` and opens a pull request with any changes, if you want ongoing upkeep.
 4. **Do a screen-reader pass** on the detail page and the filters menu.

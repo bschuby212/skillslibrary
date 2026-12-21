@@ -7,8 +7,9 @@ const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
 
 test.describe("skill detail", () => {
   test("shows verdict, ratings, pros and cons with honest disclosure", async ({ page }) => {
-    await page.goto("/skills/frontend-design");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("frontend-design");
+    // An instruction-only evaluation with no linked user reports.
+    await page.goto("/skills/web-perf");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("web-perf");
 
     const evaluation = page.getByRole("region", { name: "Evaluation" });
     await expect(evaluation.getByText("Recommended").first()).toBeVisible();
@@ -21,13 +22,18 @@ test.describe("skill detail", () => {
     await expect(page.getByRole("heading", { name: "Cons", exact: true })).toBeVisible();
     await expect(page.getByText(/No independent user feedback has been found yet, so these points are Claude’s own assessment/)).toBeVisible();
     await expect(page.getByText("Not executed: instruction-level review")).toBeVisible();
-    await expect(page.getByText(/Counted from git history/)).toBeVisible();
+    await expect(page.getByText(/Activity counted from git history .*; stars, forks and open issues from the GitHub API/)).toBeVisible();
   });
 
   test("tested skills show their executed results and test-based ratings", async ({ page }) => {
     await page.goto("/skills/impeccable");
     await expect(page.getByText("Executed in an isolated environment")).toBeVisible();
     await expect(page.getByRole("region", { name: "Evaluation" }).getByText("Independent test").first()).toBeVisible();
+
+    // A with/without test and linked GitHub reports, kept apart from Claude's assessment.
+    await page.goto("/skills/frontend-design");
+    await expect(page.getByText(/With\/without comparison in headless Claude Code/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /pill-shaped buttons on about half of generated pages/ })).toHaveAttribute("href", "https://github.com/anthropics/skills/issues/1808");
     await expect(page.getByText("6 of 6 rated").first()).toBeVisible();
   });
 

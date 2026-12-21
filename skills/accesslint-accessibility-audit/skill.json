@@ -44,7 +44,8 @@
   ],
   "license": {
     "spdx": "MIT",
-    "contentIncluded": true
+    "contentIncluded": true,
+    "note": "Declared MIT in the repository README and its plugin marketplace.json; the repository has no LICENSE file."
   },
   "security": {
     "risk": "low",
@@ -55,6 +56,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 130,
+    "forks": 15,
+    "openIssues": 0,
+    "archived": false,
     "repoCreatedAt": "2025-10-31",
     "repoUpdatedAt": "2026-12-19",
     "repoCommits": 133,

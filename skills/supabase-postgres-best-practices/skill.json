@@ -62,6 +62,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 3266,
+    "forks": 310,
+    "openIssues": 491,
+    "archived": false,
     "repoCreatedAt": "2026-01-16",
     "repoUpdatedAt": "2026-10-02",
     "repoCommits": 96,
@@ -75,11 +80,11 @@
   "alternatives": [],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
-    "recommendation": "recommended",
-    "rationale": "Vendor-maintained, example-driven and vendor-neutral in practice. A solid default for any app with a Postgres backend.",
+    "type": "community",
+    "recommendation": "situational",
+    "rationale": "Vendor-maintained and broad, but users report correctness errors in its reference docs, including an RLS example that fails as written, and that its references don't load for greenfield scaffolding. Use it as a review checklist and verify its SQL before copying it.",
     "pros": [
       {
         "text": "Incorrect vs. correct SQL for every rule"
@@ -97,9 +102,51 @@
       },
       {
         "text": "Backend-only; little value for UI work"
+      },
+      {
+        "text": "Its RLS helper example revokes EXECUTE from the roles the policy runs as, so the policy fails",
+        "source": {
+          "label": "supabase/agent-skills#619",
+          "url": "https://github.com/supabase/agent-skills/issues/619"
+        }
+      },
+      {
+        "text": "A code review found 13 correctness issues in the reference docs",
+        "source": {
+          "label": "supabase/agent-skills#83",
+          "url": "https://github.com/supabase/agent-skills/issues/83"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "user-feedback: RLS helper example revokes EXECUTE from the roles its policy runs as, so the policy fails with permission denied",
+        "url": "https://github.com/supabase/agent-skills/issues/619",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The RLS helper example revokes EXECUTE from the roles its policy runs as, so a policy built from it fails with permission denied. Open.",
+        "byAuthor": false,
+        "date": "2026-10-03"
+      },
+      {
+        "title": "Multiple correctness issues in supabase-postgres-best-practices reference docs",
+        "url": "https://github.com/supabase/agent-skills/issues/83",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "A code review of the vendored skill surfaced 13 correctness issues in its reference docs. Open.",
+        "byAuthor": false,
+        "date": "2026-05-15"
+      },
+      {
+        "title": "user-feedback: supabase-postgres-best-practices references never load for greenfield scaffolding prompts",
+        "url": "https://github.com/supabase/agent-skills/issues/100",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "For greenfield scaffolding tasks none of the skill's references load, so the agent falls back on stale training data for schema decisions. Open.",
+        "byAuthor": false,
+        "date": "2026-06-05"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -120,6 +167,11 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Jul 30, 2026; 4 contributors to the skill, 11 to the repository."
+      },
+      "outputQuality": {
+        "level": "weak",
+        "basis": "community",
+        "note": "Users report 13 correctness issues in the reference docs (#83) and an RLS example that fails with permission denied (#619; the example is unchanged at the pinned commit)."
       }
     },
     "testing": {
@@ -128,7 +180,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

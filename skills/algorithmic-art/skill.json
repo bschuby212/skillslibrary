@@ -61,6 +61,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 210497,
+    "forks": 24639,
+    "openIssues": 496,
+    "archived": false,
     "repoCreatedAt": "2025-10-15",
     "repoUpdatedAt": "2026-12-04",
     "repoCommits": 66,
@@ -74,9 +79,9 @@
   "alternatives": [],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Strong structure for creative coding (seeded, parameterized, interactive), but niche and long.",
     "pros": [
@@ -96,9 +101,26 @@
       },
       {
         "text": "p5.js only; no WebGL/Three.js or shader guidance"
+      },
+      {
+        "text": "The template's wrapAround() helper clamps instead of wrapping",
+        "source": {
+          "label": "anthropics/skills#1897",
+          "url": "https://github.com/anthropics/skills/issues/1897"
+        }
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "algorithmic-art: wrapAround() in generator_template.js never wraps — returns out-of-range values and discards the overshoot",
+        "url": "https://github.com/anthropics/skills/issues/1897",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "The generator template's wrapAround() helper snaps out-of-range values to the edges instead of wrapping them. Open.",
+        "byAuthor": false,
+        "date": "2026-09-27"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -127,7 +149,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

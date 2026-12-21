@@ -59,6 +59,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 36190,
+    "forks": 3181,
+    "openIssues": 84,
+    "archived": false,
     "repoCreatedAt": "2025-12-08",
     "repoUpdatedAt": "2026-12-11",
     "repoCommits": 285,
@@ -76,9 +81,9 @@
     "unlicensed"
   ],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "recommended",
     "rationale": "Concrete, checkable rules that cover exactly the details designers care about, with a pinned rule set. Upstream declares no license, so the content can't be mirrored here.",
     "pros": [
@@ -90,6 +95,13 @@
       },
       {
         "text": "Terse file:line output fits code review"
+      },
+      {
+        "text": "Rules are now bundled and pinned by commit, addressing reports that it fetched them from main at run time",
+        "source": {
+          "label": "vercel-labs/agent-skills#91",
+          "url": "https://github.com/vercel-labs/agent-skills/issues/91"
+        }
       }
     ],
     "cons": [
@@ -103,7 +115,26 @@
         "text": "Rule set reflects Vercel's conventions, which may differ from your design system"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "Potential security risk in skill fetching pattern",
+        "url": "https://github.com/vercel-labs/agent-skills/issues/91",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Fetching the rules from a GitHub file at run time opens a prompt-injection path if that file is ever changed. 7 reactions; open.",
+        "byAuthor": false,
+        "date": "2026-01-22"
+      },
+      {
+        "title": "Use pinned version for web-design-guidelines skill instead of fetching from main branch",
+        "url": "https://github.com/vercel-labs/agent-skills/issues/30",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Asks the skill to use a pinned version of its rules instead of fetching them from the main branch on every run. Open.",
+        "byAuthor": false,
+        "date": "2026-01-16"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "strong",
@@ -132,7 +163,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }

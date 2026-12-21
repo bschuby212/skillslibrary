@@ -62,6 +62,11 @@
   "repo": {
     "method": "git-history",
     "fetchedAt": "2026-12-20",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 28710,
+    "forks": 2370,
+    "openIssues": 11,
+    "archived": false,
     "repoCreatedAt": "2026-01-03",
     "repoUpdatedAt": "2026-12-19",
     "repoCommits": 788,
@@ -77,9 +82,9 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "community",
     "recommendation": "situational",
     "rationale": "Solves a real problem, but runs scripts on almost every tool call. Claude Code's own task lists and memory cover much of the same need with less machinery.",
     "pros": [
@@ -101,7 +106,35 @@
         "text": "Large script surface to audit"
       }
     ],
-    "community": [],
+    "community": [
+      {
+        "title": "When cloning this skill, the parent directory is cloned into the skills directory",
+        "url": "https://github.com/OthmanAdi/planning-with-files/issues/1",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "Following the README's git clone step nested the skill one folder too deep, so the files had to be moved by hand. 18 reactions; closed.",
+        "byAuthor": false,
+        "date": "2026-01-04"
+      },
+      {
+        "title": "For multi-step / complex tasks, how should this skill be used properly?",
+        "url": "https://github.com/OthmanAdi/planning-with-files/issues/19",
+        "platform": "github",
+        "sentiment": "neutral",
+        "summary": "After the first of five planned steps the context had reached 140K tokens, and the user asks how to continue from the plan file in a new session. 17 reactions, 29 comments; open.",
+        "byAuthor": false,
+        "date": "2026-01-12"
+      },
+      {
+        "title": "Stop hook error: Failed with non-blocking status code: '${CLAUDE_PLUGIN_ROOT}'",
+        "url": "https://github.com/OthmanAdi/planning-with-files/issues/32",
+        "platform": "github",
+        "sentiment": "negative",
+        "summary": "On Windows 11 PowerShell, the Stop hook failed with an unexpanded ${CLAUDE_PLUGIN_ROOT}. Closed.",
+        "byAuthor": false,
+        "date": "2026-01-17"
+      }
+    ],
     "ratings": {
       "usefulness": {
         "level": "adequate",
@@ -130,7 +163,14 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; no community feedback linked."
+      }
+    ]
   }
 }
