@@ -15,7 +15,7 @@ Read this report with the [requirements inventory](docs/requirements-inventory.m
 
 - **Stars, forks and open issues** are now filled for all 22 source repositories from the GitHub API. Detail pages say which figures come from git history and which from the API.
 - **Community feedback:** 78 GitHub issue reports are linked across 35 skills, with sources. Maintainer posts are marked as from the author. Reddit, X and Hacker News are still blocked.
-- **With/without tests** ran for frontend-design, impeccable, review-animations and systematic-debugging, two runs per condition. Results and limits are on each detail page and in [docs/research-process.md](docs/research-process.md).
+- **With/without tests** ran for seven skills, two runs per condition: frontend-design, impeccable, review-animations, systematic-debugging, make-interfaces-feel-better, property-based-testing and differential-review. In five of them the baseline caught every planted problem too, so the skill's gain was in method and reporting, not results. Results and limits are on each detail page and in [docs/research-process.md](docs/research-process.md).
 - **Data errors fixed:** doc-coauthoring was listed as Apache-2.0 with its content mirrored, but it has no license file or field. It is now Unknown and not mirrored. security-threat-model's source repository is deprecated, and it is now flagged Outdated.
 - **Verdict change:** supabase-postgres-best-practices moved from Recommended to Situational.
 - **Two skills added from your X posts:** make-interfaces-feel-better (Recommended) and anti-ui-slop (Situational). The library now has 44 skills. The paid "craft" pack was not added: it has no public source.

@@ -84,11 +84,11 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Evidence-based method (blame, blast radius, coverage) with an explicit rationalization table. Security depth exceeds what most design-engineering PRs need.",
+    "rationale": "Evidence-based security review with an explicit rationalization table. In a with/without test both conditions found all five planted vulnerabilities and ranked them the same way, so the gain showed in reporting: added test-coverage, blast-radius and history sections. It costs about half as much again per review. Security depth exceeds what most design-engineering PRs need.",
     "pros": [
       {
         "text": "Quantifies blast radius instead of eyeballing it"
@@ -98,6 +98,9 @@
       },
       {
         "text": "Always produces a written report"
+      },
+      {
+        "text": "In testing, reports added test-coverage gaps, blast radius and git history to the same findings, and flagged the regression of an earlier fix by its ticket"
       }
     ],
     "cons": [
@@ -106,6 +109,9 @@
       },
       {
         "text": "Report quality still depends on model judgment"
+      },
+      {
+        "text": "On a small diff with planted vulnerabilities, the baseline found the same five issues with the same severities at lower cost"
       }
     ],
     "community": [],
@@ -129,15 +135,37 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Sep 16, 2026; 5 contributors to the skill, 65 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Found all 5 planted vulnerabilities in 2 of 2 runs, but so did the baseline, with the same severity order; skill reports added coverage, blast-radius and history sections. One task."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both runs loaded the skill, wrote a report and left the code unchanged as asked."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a copy of a small Node API repository with only the skill installed, no web access and a shell limited to git. Task: review a two-commit feature branch against main for security problems, without changing code. The branch planted five: it reverts an earlier path-traversal fix during a refactor, removes a CSRF check, adds a delete endpoint with no ownership check, adds an open redirect after login, and logs every request header (cookies included) to a shared log stack. Each report was read in full.",
+      "scenarios": [
+        "With the skill: both runs found all five, ranked path traversal critical, the delete endpoint and header logging high, and CSRF and the redirect medium. Both also reported that a newline in the redirect value can crash the server. Reports added test-coverage, blast-radius, historical-context and methodology sections (about 1,750-2,000 words).",
+        "Without the skill: both runs also found all five, in the same order, and both tied the traversal to the earlier fix by its ticket. One also found the crash; both listed issues already on main separately (about 1,150-1,400 words).",
+        "Cost: $0.48-0.51 per run with the skill, versus $0.32 without.",
+        "Limits: one small diff with clear planted issues and 2 runs per condition; subtler or larger changes were not tested."
+      ],
+      "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; the skill had not been run."
+      }
+    ]
   }
 }

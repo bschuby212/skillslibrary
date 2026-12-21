@@ -86,6 +86,11 @@ Scope: the work the previous pass couldn't do: repository statistics, community 
 | impeccable | Critique and fix a page planted with generated-UI problems | Both skill pages won the blinded review, but Impeccable's own detector flagged one of them more heavily than either baseline. |
 | review-animations | Review and fix a dialog with nine planted motion problems | Both conditions fixed all nine. Asking for the skill by name fails: it only loads via `/review-animations`. |
 | systematic-debugging | Fix a failing test caused by a time-zone bug | Both conditions fixed the root cause; the skill doubled turns and cost. |
+| make-interfaces-feel-better | Review and fix a file panel with 11 planted interface-detail problems, checked in a browser | Both conditions fixed all 11. The skill's runs used its review format (coverage table, rejected candidates, unverified checks) and cost a little more. |
+| property-based-testing | Test and fix a money module with four planted bugs | Both conditions found all four and both used fast-check. Skill runs wrote more properties (7-9 versus 4-5) and fewer examples, at the same cost. |
+| differential-review | Security review of a feature branch with five planted vulnerabilities | Both conditions found all five in the same severity order. Skill reports added coverage, blast-radius and history sections at about 1.5 times the cost. |
+
+The last three were run later the same day. Like review-animations, they show no gain in what was found, because the baseline already caught every planted problem. A harder task with subtler problems would be needed to show a difference in results.
 
   Test fixtures, transcripts and scoring scripts were kept outside the repository; the method and numbers are on each skill's detail page.
 
@@ -109,7 +114,7 @@ Read through X's oEmbed service, with each short link resolved to its real targe
 
 ### What could not be checked
 
-- **Reddit, X and Hacker News.** Still blocked by this environment's network, so no feedback from them is linked.
+- **Reddit, X and Hacker News.** Still blocked by this environment's network, so no feedback from them is linked. A request to create an environment that allows them was rejected by the environment service without a reason.
 - **SwiftUI and Expo skills.** No Xcode or simulator on Linux.
 - **A screen-reader pass.** Not possible in this container.
 

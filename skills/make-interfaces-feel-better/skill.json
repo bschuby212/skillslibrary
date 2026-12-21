@@ -82,9 +82,9 @@
   "addedAt": "2026-12-21",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Short, specific and grounded in what a person sees: each rule names a symptom and a check, and it tells the agent to reuse the project's tokens rather than impose a taste. It complements Emil Kowalski's motion skill rather than replacing it. Untested here.",
+    "rationale": "Specific, symptom-first guidance with a strict review format. In a with/without test both conditions fixed all 11 planted interface-detail problems, so the gain showed in method: a scoped review that lists what was checked, rejected candidates and unverified checks. It costs a little more per run.",
     "pros": [
       {
         "text": "Every rule starts from a visible symptom and a way to check it, so fixes stay small and verifiable"
@@ -94,6 +94,9 @@
       },
       {
         "text": "Review format records rejected candidates and what couldn't be verified, and never fills a quota"
+      },
+      {
+        "text": "In testing, reviews followed its format: a coverage table across all seven categories, rejected candidates and a list of checks it could not run"
       }
     ],
     "cons": [
@@ -105,6 +108,9 @@
       },
       {
         "text": "Overlaps with emil-design-eng on motion and press states"
+      },
+      {
+        "text": "On planted, obvious problems the baseline fixed just as many, at somewhat lower cost"
       }
     ],
     "community": [],
@@ -128,15 +134,38 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Changed Dec 18, 2026, but a single contributor to the skill and the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Fixed all 11 planted problems in 2 of 2 runs, but so did the baseline; differences were in review structure. One task."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both runs loaded the skill, read all seven reference files and completed."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: review and fix a shared-files panel (HTML, CSS and JavaScript) planted with 11 interface-detail problems: Cancel shifts when Save shows a spinner, Copy reports success before the clipboard write, proportional digits on a live timer and percentage, mismatched nested corner radii, a Delete button visible only on hover, removed focus rings, a disabled button that still acts, a menu that scales from its center, a long file name that pushes actions out, transition: all, and a star icon that grows when selected. A browser script checked each one; the untouched panel scores 0 of 11 and a hand-fixed copy 11 of 11.",
+      "scenarios": [
+        "With the skill: both runs fixed all 11. Both read every reference file and wrote the skill's review format: a coverage table for all seven categories, findings with severity, considered-but-rejected candidates, and a verdict that lists checks it could not run without a browser.",
+        "Without the skill: both runs also fixed all 11, and also caught issues beyond the planted ones (a hidden menu still reachable by Tab, double-submitting Save, a timer that never stops). They additionally suggested an undo for Delete.",
+        "Differences were in method and reporting, not in what was fixed.",
+        "Cost: $0.57-0.78 per run with the skill, versus $0.46-0.58 without.",
+        "Limits: one task, 2 runs per condition; checks ran on the final code, not on motion at real speed."
+      ],
       "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
-    "history": []
+    "history": [
+      {
+        "date": "2026-12-21",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; the skill had not been run."
+      }
+    ]
   }
 }

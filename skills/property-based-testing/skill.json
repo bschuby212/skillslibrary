@@ -80,17 +80,20 @@
   ],
   "flags": [],
   "addedAt": "2026-12-20",
-  "verifiedAt": "2026-12-20",
+  "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "situational",
-    "rationale": "Compact and expert, but property tests suit pure logic far more than UI.",
+    "rationale": "A thorough guide to finding properties worth testing, from Trail of Bits. In a with/without test both conditions found all four planted bugs, so the gain showed in method: suites built around more named invariants and fewer hand-written examples, at about the same cost. Most valuable where code has clear invariants, such as money, parsing and serialization.",
     "pros": [
       {
         "text": "Short (68 lines) with a useful property catalog"
       },
       {
         "text": "Explains failure modes where tests pass but assert nothing"
+      },
+      {
+        "text": "In testing, suites centered on more named invariants (for example, each share within a cent of its exact proportion, and negation symmetry) at no extra cost"
       }
     ],
     "cons": [
@@ -99,6 +102,9 @@
       },
       {
         "text": "Requires adding a new test library"
+      },
+      {
+        "text": "On a small module with planted bugs, the baseline also reached for fast-check and found every bug"
       }
     ],
     "community": [],
@@ -122,15 +128,38 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Sep 16, 2026; 5 contributors to the skill, 65 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Found and fixed all 4 planted bugs in 2 of 2 runs, but so did the baseline; skill runs wrote more properties (7-9 versus 4-5) and fewer example tests. One task."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both runs loaded the skill and completed with a passing suite."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed, no web access and a shell limited to running tests. fast-check was preinstalled in both conditions. Task: write a thorough test suite for a bill-splitting money module and fix any bugs, planted with four: the rounding remainder always goes to the first party (even with zero weight), small negative amounts lose their sign, only the first thousands separator is stripped when parsing, and parsing truncates floats (0.29 becomes 28 cents). Hidden tests checked each bug, and each run's suite was also run against the original buggy code to see whether it catches them.",
+      "scenarios": [
+        "With the skill: both runs fixed all four bugs. Suites had 10-13 tests built around 7-9 fast-check properties, such as round-tripping, each share within a cent of its exact proportion, and negation symmetry. Run against the original code, they failed 8-11 tests.",
+        "Without the skill: both runs also fixed all four bugs and also used fast-check, with 4-5 properties plus many example tests (29 and 57 tests in total). Run against the original code, they failed 15-24 tests.",
+        "All four runs noticed the fixture's test script did not work on Node 22 and fixed it.",
+        "Cost: $0.33-0.36 per run with the skill, versus $0.36-0.38 without.",
+        "Limits: one small module, 2 runs per condition, and fast-check was already installed, which made property tests easy for the baseline too."
+      ],
+      "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-21",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Instruction-level review only; the skill had not been run."
+      }
+    ]
   }
 }
