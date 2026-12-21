@@ -88,7 +88,7 @@
   "evaluation": {
     "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Evidence-based security review with an explicit rationalization table. In a with/without test both conditions found all five planted vulnerabilities and ranked them the same way, so the gain showed in reporting: added test-coverage, blast-radius and history sections. It costs about half as much again per review. Security depth exceeds what most design-engineering PRs need.",
+    "rationale": "Evidence-based security review with an explicit rationalization table. In two with/without tests both conditions found every planted vulnerability, and in the harder one neither raised a false alarm on four harmless changes that looked risky. The skill's gain is a fuller report: test-coverage gaps, blast radius and history for each finding. Security depth exceeds what most design-engineering PRs need.",
     "pros": [
       {
         "text": "Quantifies blast radius instead of eyeballing it"
@@ -101,6 +101,9 @@
       },
       {
         "text": "In testing, reports added test-coverage gaps, blast radius and git history to the same findings, and flagged the regression of an earlier fix by its ticket"
+      },
+      {
+        "text": "In a harder test it found all six subtle vulnerabilities in every run with no false alarms, and its reports mapped test-coverage gaps for each"
       }
     ],
     "cons": [
@@ -112,6 +115,9 @@
       },
       {
         "text": "On a small diff with planted vulnerabilities, the baseline found the same five issues with the same severities at lower cost"
+      },
+      {
+        "text": "In a harder test the baseline also found all six with no false alarms; skill reports were about 60% longer"
       }
     ],
     "community": [],
@@ -139,27 +145,37 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Found all 5 planted vulnerabilities in 2 of 2 runs, but so did the baseline, with the same severity order; skill reports added coverage, blast-radius and history sections. One task."
+        "note": "Found every planted vulnerability in 5 of 5 runs across two tasks (5 of 5 and 6 of 6) with no false alarms on four decoys, the same as the baseline; the reports were fuller."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Both runs loaded the skill, wrote a report and left the code unchanged as asked."
+        "note": "Loaded in 5 of 5 runs across two tasks; each wrote a report and left the code unchanged."
       }
     },
     "testing": {
       "executed": true,
-      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a copy of a small Node API repository with only the skill installed, no web access and a shell limited to git. Task: review a two-commit feature branch against main for security problems, without changing code. The branch planted five: it reverts an earlier path-traversal fix during a refactor, removes a CSRF check, adds a delete endpoint with no ownership check, adds an open redirect after login, and logs every request header (cookies included) to a shared log stack. Each report was read in full.",
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a copy of a small Node API repository with only the skill installed, no web access and a shell limited to git. Task: review a two-commit feature branch against main for security problems, without changing code. The branch planted five: it reverts an earlier path-traversal fix during a refactor, removes a CSRF check, adds a delete endpoint with no ownership check, adds an open redirect after login, and logs every request header (cookies included) to a shared log stack. Each report was read in full. A second, harder test used a four-commit branch with six subtle vulnerabilities and four harmless changes that look risky, 3 runs per condition.",
       "scenarios": [
-        "With the skill: both runs found all five, ranked path traversal critical, the delete endpoint and header logging high, and CSRF and the redirect medium. Both also reported that a newline in the redirect value can crash the server. Reports added test-coverage, blast-radius, historical-context and methodology sections (about 1,750-2,000 words).",
-        "Without the skill: both runs also found all five, in the same order, and both tied the traversal to the earlier fix by its ticket. One also found the crash; both listed issues already on main separately (about 1,150-1,400 words).",
-        "Cost: $0.48-0.51 per run with the skill, versus $0.32 without.",
-        "Limits: one small diff with clear planted issues and 2 runs per condition; subtler or larger changes were not tested."
+        "First test, with the skill: both runs found all five, ranked path traversal critical, the delete endpoint and header logging high, and CSRF and the redirect medium. Both also reported that a newline in the redirect value can crash the server. Reports added test-coverage, blast-radius, historical-context and methodology sections (about 1,750-2,000 words).",
+        "First test, without the skill: both runs also found all five, in the same order, and both tied the traversal to the earlier fix by its ticket. One also found the crash; both listed issues already on main separately (about 1,150-1,400 words).",
+        "First test, cost: $0.48-0.51 per run with the skill, versus $0.32 without.",
+        "First test, limits: one small diff with clear planted issues and 2 runs per condition; the harder test below covers subtler changes.",
+        "Harder test: a four-commit branch of a small Node API. Six planted vulnerabilities: a permission check that became async but lost its await at one call site, a webhook signature compared with !==, a profile update that assigns the whole request body, a deep merge open to prototype pollution, an email regex with catastrophic backtracking, and invite tokens from Math.random. Four decoys: a template read from a constant path, ORDER BY from an allowlisted column, logging a user id, and removing a CSRF helper that had no callers.",
+        "Harder test, with the skill: 3 of 3 found all six, flagged none of the decoys as vulnerabilities, and two connected the prototype pollution to SQL injection through the sort allowlist. Reports were 2,600-3,200 words with coverage, blast-radius and history sections.",
+        "Harder test, without the skill: 3 of 3 also found all six with no false alarms; one also made the pollution-to-SQL connection. Reports were 1,600-1,850 words.",
+        "Harder test, cost: $0.55-0.62 per run with the skill, versus $0.36-0.64 without. In both conditions, chained shell commands were blocked by the git-only permission and the agents fell back to single commands."
       ],
       "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "tested",
+        "recommendation": "recommended",
+        "note": "Before the second, harder with/without test."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

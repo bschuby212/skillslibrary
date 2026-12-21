@@ -84,7 +84,7 @@
   "evaluation": {
     "type": "tested",
     "recommendation": "situational",
-    "rationale": "A thorough guide to finding properties worth testing, from Trail of Bits. In a with/without test both conditions found all four planted bugs, so the gain showed in method: suites built around more named invariants and fewer hand-written examples, at about the same cost. Most valuable where code has clear invariants, such as money, parsing and serialization.",
+    "rationale": "A thorough guide to finding properties worth testing, from Trail of Bits. It reliably changes how the agent tests: in a harder test every run installed fast-check and wrote about a dozen properties, while the baseline wrote example tests only. But in two tests the baseline found every planted bug as well, including Unicode and boundary cases. Most valuable where code has clear invariants and you want those invariants kept as tests.",
     "pros": [
       {
         "text": "Short (68 lines) with a useful property catalog"
@@ -94,6 +94,9 @@
       },
       {
         "text": "In testing, suites centered on more named invariants (for example, each share within a cent of its exact proportion, and negation symmetry) at no extra cost"
+      },
+      {
+        "text": "In a harder test every run installed fast-check unprompted and built the suite on about a dozen properties"
       }
     ],
     "cons": [
@@ -105,6 +108,9 @@
       },
       {
         "text": "On a small module with planted bugs, the baseline also reached for fast-check and found every bug"
+      },
+      {
+        "text": "In a harder test, example tests without the skill found all five edge-case bugs too"
       }
     ],
     "community": [],
@@ -132,28 +138,38 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Found and fixed all 4 planted bugs in 2 of 2 runs, but so did the baseline; skill runs wrote more properties (7-9 versus 4-5) and fewer example tests. One task."
+        "note": "Found and fixed every planted bug in 5 of 5 runs across two tasks, the same as the baseline; it changed the method (property suites) rather than the result."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Both runs loaded the skill and completed with a passing suite."
+        "note": "Loaded in 5 of 5 runs across two tasks and finished with a passing suite each time."
       }
     },
     "testing": {
       "executed": true,
-      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed, no web access and a shell limited to running tests. fast-check was preinstalled in both conditions. Task: write a thorough test suite for a bill-splitting money module and fix any bugs, planted with four: the rounding remainder always goes to the first party (even with zero weight), small negative amounts lose their sign, only the first thousands separator is stripped when parsing, and parsing truncates floats (0.29 becomes 28 cents). Hidden tests checked each bug, and each run's suite was also run against the original buggy code to see whether it catches them.",
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed, no web access and a shell limited to running tests. fast-check was preinstalled in both conditions. Task: write a thorough test suite for a bill-splitting money module and fix any bugs, planted with four: the rounding remainder always goes to the first party (even with zero weight), small negative amounts lose their sign, only the first thousands separator is stripped when parsing, and parsing truncates floats (0.29 becomes 28 cents). Hidden tests checked each bug, and each run's suite was also run against the original buggy code to see whether it catches them. A second, harder test removed fast-check from the project and planted five edge-case bugs, 3 runs per condition, with npm install allowed.",
       "scenarios": [
-        "With the skill: both runs fixed all four bugs. Suites had 10-13 tests built around 7-9 fast-check properties, such as round-tripping, each share within a cent of its exact proportion, and negation symmetry. Run against the original code, they failed 8-11 tests.",
-        "Without the skill: both runs also fixed all four bugs and also used fast-check, with 4-5 properties plus many example tests (29 and 57 tests in total). Run against the original code, they failed 15-24 tests.",
-        "All four runs noticed the fixture's test script did not work on Node 22 and fixed it.",
-        "Cost: $0.33-0.36 per run with the skill, versus $0.36-0.38 without.",
-        "Limits: one small module, 2 runs per condition, and fast-check was already installed, which made property tests easy for the baseline too."
+        "First test, with the skill: both runs fixed all four bugs. Suites had 10-13 tests built around 7-9 fast-check properties, such as round-tripping, each share within a cent of its exact proportion, and negation symmetry. Run against the original code, they failed 8-11 tests.",
+        "First test, without the skill: both runs also fixed all four bugs and also used fast-check, with 4-5 properties plus many example tests (29 and 57 tests in total). Run against the original code, they failed 15-24 tests.",
+        "First test, all four runs noticed the fixture's test script did not work on Node 22 and fixed it.",
+        "First test, cost: $0.33-0.36 per run with the skill, versus $0.36-0.38 without.",
+        "First test, limits: one small module, 2 runs per condition, and fast-check was already installed, which made property tests easy for the baseline too.",
+        "Harder test: booking-slot helpers with five edge-case bugs: touching intervals not merged, a contained interval shrinking the merged one, empty or inverted free slots, truncation that exceeds its limit, and truncation that splits an emoji. fast-check was not installed; the prompt allowed installing dev dependencies.",
+        "Harder test, with the skill: all 3 runs fixed all five bugs, installed fast-check and wrote 12 properties each. Their suites failed 9-11 tests against the original code.",
+        "Harder test, without the skill: all 3 runs also fixed all five, without installing fast-check, using example tests only. Their suites failed 19-25 tests against the original code.",
+        "Harder test, cost: $0.44-0.48 per run with the skill, versus $0.28-0.49 without."
       ],
       "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "tested",
+        "recommendation": "situational",
+        "note": "Before the second, harder with/without test."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

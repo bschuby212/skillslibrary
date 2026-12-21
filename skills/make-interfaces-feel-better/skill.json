@@ -84,7 +84,7 @@
   "evaluation": {
     "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Specific, symptom-first guidance with a strict review format. In a with/without test both conditions fixed all 11 planted interface-detail problems, so the gain showed in method: a scoped review that lists what was checked, rejected candidates and unverified checks. It costs a little more per run.",
+    "rationale": "Specific, symptom-first guidance with a strict review format, and the clearest measured gain in any Quiver test so far. On a vague \"polish pass\" request over a bottom bar with nine subtle problems, runs with the skill fixed 9, 8 and 9 of them; without it, 6, 4 and 5. On an easier task with obvious problems both conditions fixed everything. It costs about 30% more per run.",
     "pros": [
       {
         "text": "Every rule starts from a visible symptom and a way to check it, so fixes stay small and verifiable"
@@ -97,6 +97,9 @@
       },
       {
         "text": "In testing, reviews followed its format: a coverage table across all seven categories, rejected candidates and a list of checks it could not run"
+      },
+      {
+        "text": "On a vague polish request it fixed subtle problems the baseline missed in every run: a count badge that pushed the next tab when it gained a digit, keyframe motion that could not be interrupted, and tab movement animated through left and width"
       }
     ],
     "cons": [
@@ -138,28 +141,39 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Fixed all 11 planted problems in 2 of 2 runs, but so did the baseline; differences were in review structure. One task."
+        "note": "Adequate by Quiver's rule, which needs a clear gain in more than one scenario: on a subtle polish task it fixed 8.7 of 9 problems on average against 5.0 without (3 runs each); on an easier task both fixed 11 of 11."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Both runs loaded the skill, read all seven reference files and completed."
+        "note": "5 of 5 runs across two tasks loaded the skill, read its references and completed."
       }
     },
     "testing": {
       "executed": true,
-      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: review and fix a shared-files panel (HTML, CSS and JavaScript) planted with 11 interface-detail problems: Cancel shifts when Save shows a spinner, Copy reports success before the clipboard write, proportional digits on a live timer and percentage, mismatched nested corner radii, a Delete button visible only on hover, removed focus rings, a disabled button that still acts, a menu that scales from its center, a long file name that pushes actions out, transition: all, and a star icon that grows when selected. A browser script checked each one; the untouched panel scores 0 of 11 and a hand-fixed copy 11 of 11.",
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: review and fix a shared-files panel (HTML, CSS and JavaScript) planted with 11 interface-detail problems: Cancel shifts when Save shows a spinner, Copy reports success before the clipboard write, proportional digits on a live timer and percentage, mismatched nested corner radii, a Delete button visible only on hover, removed focus rings, a disabled button that still acts, a menu that scales from its center, a long file name that pushes actions out, transition: all, and a star icon that grows when selected. A browser script checked each one; the untouched panel scores 0 of 11 and a hand-fixed copy 11 of 11. A second, harder test used a vague prompt (\"give the editor's bottom bar a polish pass\") over nine subtle problems, with 3 runs per condition and a third condition using review-animations.",
       "scenarios": [
-        "With the skill: both runs fixed all 11. Both read every reference file and wrote the skill's review format: a coverage table for all seven categories, findings with severity, considered-but-rejected candidates, and a verdict that lists checks it could not run without a browser.",
-        "Without the skill: both runs also fixed all 11, and also caught issues beyond the planted ones (a hidden menu still reachable by Tab, double-submitting Save, a timer that never stops). They additionally suggested an undo for Delete.",
-        "Differences were in method and reporting, not in what was fixed.",
-        "Cost: $0.57-0.78 per run with the skill, versus $0.46-0.58 without.",
-        "Limits: one task, 2 runs per condition; checks ran on the final code, not on motion at real speed."
+        "First test, with the skill: both runs fixed all 11. Both read every reference file and wrote the skill's review format: a coverage table for all seven categories, findings with severity, considered-but-rejected candidates, and a verdict that lists checks it could not run without a browser.",
+        "First test, without the skill: both runs also fixed all 11, and also caught issues beyond the planted ones (a hidden menu still reachable by Tab, double-submitting Save, a timer that never stops). They additionally suggested an undo for Delete.",
+        "First test, differences were in method and reporting, not in what was fixed.",
+        "First test, cost: $0.57-0.78 per run with the skill, versus $0.46-0.58 without.",
+        "First test, limits: one task, 2 runs per condition; checks ran on the final code, not on motion at real speed.",
+        "Harder test: a bottom bar with tabs, a live comment count, an icon button, a menu that flips above its trigger and a toast. Nine subtle problems: the count badge pushes the next tab when it gains a digit, the tab indicator animates left and width, a 16 px icon button, the menu scales from the wrong corner when flipped, keyframe open and close that can't be interrupted, Escape neither closes the menu nor returns focus, hover styles that stick on touch, a toast that leaves slower than it arrives, and no reduced-motion path. A browser script checked each; the untouched bar scores 0 of 9 and a hand-fixed copy 9 of 9.",
+        "Harder test, with the skill: 9, 8 and 9 of 9. Every run reserved space for a second digit, made the menu interruptible and gated hover to real pointers. The 8 left the indicator on left and width.",
+        "Harder test, without a skill: 6, 4 and 5 of 9. No run fixed the badge shift, the indicator or the keyframe menu.",
+        "Harder test, with review-animations instead: 6, 5 and 5 of 9 (see that skill's record).",
+        "Harder test, cost: $0.75-0.79 per run with the skill, versus $0.53-0.61 without. Screenshots showed no layout breakage in any version."
       ],
       "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "tested",
+        "recommendation": "recommended",
+        "note": "Before the second, harder with/without test."
+      },
       {
         "date": "2026-12-21",
         "type": "analysis",

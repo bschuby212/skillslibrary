@@ -80,14 +80,17 @@
   "verifiedAt": "2026-12-21",
   "evaluation": {
     "type": "combined",
-    "recommendation": "recommended",
-    "rationale": "Targets the most common agent debugging failure (guess-and-patch) with a clear process. In a small with/without test both conditions found the root cause; the skill doubled the turns and cost, which matches its own warning about overhead on simple bugs. Its value should show on harder, multi-step failures, which were not tested.",
+    "recommendation": "situational",
+    "rationale": "A clear process against guess-and-patch debugging, but in two with/without tests the baseline didn't need it. On a simple time-zone bug and on a harder one with a misleading symptom and a decoy, every run found and fixed the root cause, and the skill roughly doubled the turns and cost each time. The one linked user report describes a limitation. Worth loading when an agent is visibly guessing; not as a default.",
     "pros": [
       {
         "text": "Stops shotgun fixes by requiring a root cause first"
       },
       {
         "text": "Supporting docs cover condition-based waiting and root-cause tracing"
+      },
+      {
+        "text": "In the harder test one run also added a regression test for the root cause"
       }
     ],
     "cons": [
@@ -99,6 +102,9 @@
       },
       {
         "text": "In testing on a simple date bug, it took about twice the turns and cost for the same fix"
+      },
+      {
+        "text": "In a harder test with a misleading symptom, the baseline found the same root cause in half the turns"
       }
     ],
     "community": [
@@ -136,28 +142,37 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Fixed the planted time-zone bug correctly in 2 of 2 runs (hidden tests passed in three time zones), the same as the baseline. One simple bug."
+        "note": "Found and fixed the root cause in 5 of 5 runs across two tasks, the same as the baseline; no run took the decoy in the harder task."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Loaded and was followed in 2 of 2 runs; too few runs to say more."
+        "note": "Loaded and was followed in 5 of 5 runs across two tasks."
       }
     },
     "testing": {
       "executed": true,
-      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed. Task: \"npm test fails. Find and fix the bug.\" in a small Node project whose date parser silently parsed dates as UTC, so the test failed only in a US time zone. The shell was limited to npm test and node --test. Fixes were checked with hidden tests in three time zones.",
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed. Task: \"npm test fails. Find and fix the bug.\" in a small Node project whose date parser silently parsed dates as UTC, so the test failed only in a US time zone. The shell was limited to npm test and node --test. Fixes were checked with hidden tests in three time zones. A second, harder test used a bug with a misleading symptom, 3 runs per condition.",
       "scenarios": [
-        "The skill loaded in 2 of 2 runs.",
-        "All four runs, with and without the skill, found the root cause, changed only src/dates.js, left the test file untouched and passed the hidden tests in Los Angeles, UTC and Tokyo.",
-        "With the skill, runs took 10–14 turns and $0.17–0.19, versus 6 turns and $0.09–0.10 without: about twice the effort for the same result.",
-        "No run added a regression test, with or without the skill.",
-        "Limits: one small, single-cause bug. The skill is aimed at harder, multi-step failures, which this test did not cover."
+        "First test, the skill loaded in 2 of 2 runs.",
+        "First test, all four runs, with and without the skill, found the root cause, changed only src/dates.js, left the test file untouched and passed the hidden tests in Los Angeles, UTC and Tokyo.",
+        "First test, with the skill, runs took 10–14 turns and $0.17–0.19, versus 6 turns and $0.09–0.10 without: about twice the effort for the same result.",
+        "First test, no run added a regression test, with or without the skill.",
+        "First test, limits: one small, single-cause bug. The skill is aimed at harder, multi-step failures, which this test did not cover; the harder test below uses a misleading one.",
+        "Harder test: a ledger's closing-balance tests failed only when run after another test, because a shared date-sorting helper in a different file sorted the caller's array in place. A comment warned about time-zone bugs near the date code as a decoy. Hidden tests checked the root cause and whether the helper itself was fixed.",
+        "Harder test, with the skill: 3 of 3 runs fixed the helper at its source and left the date code alone; one also added a regression test. 11-13 turns, $0.17-0.19 per run.",
+        "Harder test, without the skill: 3 of 3 made the same fix, also ignored the decoy, in 6 turns at $0.10-0.11."
       ],
       "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "combined",
+        "recommendation": "recommended",
+        "note": "Before the second, harder with/without test."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

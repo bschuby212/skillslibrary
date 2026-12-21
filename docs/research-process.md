@@ -92,6 +92,27 @@ Scope: the work the previous pass couldn't do: repository statistics, community 
 
 The last three were run later the same day. Like review-animations, they show no gain in what was found, because the baseline already caught every planted problem. A harder task with subtler problems would be needed to show a difference in results.
 
+### Harder tests
+
+A second round used subtler tasks, vaguer prompts and 3 runs per condition. Each scorer was checked first: 0 on the untouched fixture and full marks on a hand-fixed copy.
+
+| Skill | Task | With the skill | Without |
+| --- | --- | --- | --- |
+| make-interfaces-feel-better | "Polish pass" on a bottom bar with nine subtle problems, checked in a browser | 9, 8 and 9 of 9 | 6, 4 and 5 of 9 |
+| review-animations | Same task, as a third condition | 6, 5 and 5 of 9: fixed motion problems no baseline run fixed, but left non-motion ones | 6, 4 and 5 of 9 |
+| systematic-debugging | A failure that appears only when tests run together, caused by an in-place sort in another file, with a time-zone decoy | 3 of 3 fixed at the source, at about twice the turns and cost | 3 of 3, none took the decoy |
+| property-based-testing | Five edge-case bugs in interval and truncation helpers, fast-check not installed | 3 of 3 fixed all five; every run installed fast-check | 3 of 3 fixed all five with example tests only |
+| differential-review | Four-commit branch with six subtle vulnerabilities and four risky-looking but safe changes | 3 of 3 found all six, no false alarms; fuller reports | 3 of 3 found all six, no false alarms |
+
+**What changed as a result:**
+- make-interfaces-feel-better shows the clearest measured gain in any Quiver test. It stays Recommended. Output quality stays Adequate, because the rating rules need a clear gain in more than one scenario, and it tied on the easier task.
+- systematic-debugging moved from Recommended to **Situational**. In two tests the baseline found the root cause every time, and the skill roughly doubled turns and cost; its one linked user report describes a limitation.
+- The other verdicts are unchanged. Each record now describes both tests.
+
+**Limits:**
+- One fixture per skill in each round, written for this test, so results may not carry over to other codebases.
+- In the security review, chained shell commands were blocked by the git-only permission in both conditions; the agents fell back to single commands.
+
   Test fixtures, transcripts and scoring scripts were kept outside the repository; the method and numbers are on each skill's detail page.
 
 ### The two X posts

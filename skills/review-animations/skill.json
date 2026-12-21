@@ -83,7 +83,7 @@
   "evaluation": {
     "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Its standards are concrete and checkable. In a with/without test both conditions fixed all nine planted motion problems, so the skill's gain showed in method (a structured Block or Approve verdict, stricter easing, keyboard-aware motion) rather than in what was fixed. It only loads when you type /review-animations.",
+    "rationale": "Its standards are concrete and checkable, and it stays in its lane. In two with/without tests it made motion measurably better where the baseline didn't: on a general polish task every run moved animation off layout properties and made a menu interruptible, which no baseline run did. It left non-motion problems alone, so its overall score there matched the baseline. It only loads when you type /review-animations.",
     "pros": [
       {
         "text": "Short (117 lines) with a separate standards file loaded on demand"
@@ -96,6 +96,9 @@
       },
       {
         "text": "In testing, reviews followed its verdict structure and applied its specific standards, such as skipping animation for keyboard-opened dialogs"
+      },
+      {
+        "text": "On a general polish task, every run moved animation off left and width and replaced non-interruptible keyframes; no baseline run did either"
       }
     ],
     "cons": [
@@ -110,6 +113,9 @@
       },
       {
         "text": "On planted, obvious problems the baseline fixed just as many"
+      },
+      {
+        "text": "Narrow by design: on a general polish task it ignored non-motion problems the baseline fixed, such as a 16 px icon button"
       }
     ],
     "community": [
@@ -156,29 +162,39 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Fixed all 9 planted problems in 2 of 2 runs, but so did the baseline; differences were in review structure and specific standards. One task."
+        "note": "Better than the baseline on motion in a subtle polish task (layout-property animation and interruptible menus fixed in 3 of 3 runs versus 0 of 3), equal overall (5.3 versus 5.0 of 9) because it skipped non-motion problems; tied on an easier motion task."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Both /review-animations runs completed. Asking for it by name in a prompt does not load it (disable-model-invocation)."
+        "note": "All 5 /review-animations runs completed. Asking for it by name in a prompt does not load it (disable-model-invocation)."
       }
     },
     "testing": {
       "executed": true,
-      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: review and fix a share dialog planted with nine motion problems (transition: all, animated top and height, linear easing, an 800 ms duration, a scale(0) entry, an exit slower than the entry, a delayed backdrop, a bouncy hover and no reduced-motion handling). A script checked the resulting CSS for each problem.",
+      "summary": "With/without comparison in headless Claude Code, 2 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: review and fix a share dialog planted with nine motion problems (transition: all, animated top and height, linear easing, an 800 ms duration, a scale(0) entry, an exit slower than the entry, a delayed backdrop, a bouncy hover and no reduced-motion handling). A script checked the resulting CSS for each problem. A second, harder test ran it as a third condition on a general polish task (see make-interfaces-feel-better), 3 runs, invoked with /review-animations.",
       "scenarios": [
-        "First attempt: the prompt asked the agent to use the skill by name. It failed to load in both runs, because the skill sets disable-model-invocation; one run stopped and asked the user to type /review-animations, the other reviewed without it. Both runs were set aside and the test was rerun with /review-animations.",
-        "With the skill: both runs fixed all nine problems and wrote a review in the skill's structure (a Block or Approve decision, grouped by regressions, simplifications, performance, interruptibility, origin and accessibility).",
-        "Without the skill: both runs also fixed all nine. One rebuilt the dialog on the native <dialog> element.",
-        "Differences were in method: both skill runs used its strong ease-out curve, and one skipped the animation when the dialog was opened from the keyboard, a rule from its standards.",
-        "Cost: $0.31–0.33 per run with the skill, versus $0.22–0.25 without.",
-        "Limits: one task with obvious planted problems and 2 runs per condition; subtler motion problems were not tested."
+        "First test, first attempt: the prompt asked the agent to use the skill by name. It failed to load in both runs, because the skill sets disable-model-invocation; one run stopped and asked the user to type /review-animations, the other reviewed without it. Both runs were set aside and the test was rerun with /review-animations.",
+        "First test, with the skill: both runs fixed all nine problems and wrote a review in the skill's structure (a Block or Approve decision, grouped by regressions, simplifications, performance, interruptibility, origin and accessibility).",
+        "First test, without the skill: both runs also fixed all nine. One rebuilt the dialog on the native <dialog> element.",
+        "First test, differences were in method: both skill runs used its strong ease-out curve, and one skipped the animation when the dialog was opened from the keyboard, a rule from its standards.",
+        "First test, cost: $0.31–0.33 per run with the skill, versus $0.22–0.25 without.",
+        "First test, limits: one task with obvious planted problems and 2 runs per condition; the harder test below covers subtler motion problems.",
+        "Harder test, as a third condition on a vague polish request with nine subtle problems: 6, 5 and 5 of 9, against 6, 4 and 5 without a skill and 9, 8 and 9 with make-interfaces-feel-better.",
+        "Harder test, on motion it beat the baseline: all three runs moved the tab indicator to transforms and made the menu interruptible, which no baseline run did.",
+        "Harder test, it left non-motion problems alone: no run enlarged the 16 px icon button (the baseline did in 3 of 3), and Escape handling was fixed in 2 of 3 runs versus 3 of 3.",
+        "Harder test, cost: $0.49-0.57 per run, versus $0.53-0.61 without."
       ],
       "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "combined",
+        "recommendation": "recommended",
+        "note": "Before the second, harder with/without test."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",
