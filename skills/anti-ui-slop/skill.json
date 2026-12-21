@@ -1,0 +1,155 @@
+{
+  "slug": "anti-ui-slop",
+  "name": "anti-ui-slop",
+  "description": "Stop coding agents from shipping generic UI. Use UIZZE's 800,000+ real web and iOS screens to build product-specific interfaces, define a design contract, cover required states, and run a hard finish gate. Use when designing, implementing, redesigning, critiquing, or pre-ship reviewing a web or iOS interface in Codex, Claude Code, Cursor, Copilot, or another coding agent. Trigger with \"anti-ui-slop\", \"stop UI slop\", \"ground this UI in real screens\", or \"run the UI finish gate\".",
+  "summary": "UIZZE's design workflow: write a design contract, show the product's own idea on the first screen, build every state, then pass a countable finish gate (one accent hue, one radius scale, no emoji or unjustified gradients) and a critique from a separate context. Its playbooks are adapted from Impeccable. A paid UIZZE MCP can add reference screens but isn't required.",
+  "category": "ui-visual-design",
+  "tags": [
+    "anti-slop",
+    "design-review",
+    "polish",
+    "ios"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "copilot"
+  ],
+  "author": {
+    "name": "UIZZE",
+    "url": "https://github.com/uizze"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop",
+    "repo": "uizze/uizze",
+    "path": "skills/anti-ui-slop",
+    "ref": "f313e57"
+  },
+  "whenToUse": [
+    "Building a new screen that must not look templated",
+    "A pre-ship check with countable rules rather than taste",
+    "Web or iOS work where a separate critique pass is practical"
+  ],
+  "install": [
+    {
+      "label": "Claude Code",
+      "agent": "claude-code",
+      "command": "/plugin marketplace add uizze/uizze\n/plugin install uizze@uizze"
+    },
+    {
+      "label": "skills CLI",
+      "command": "npx skills@latest add uizze/uizze --skill anti-ui-slop"
+    }
+  ],
+  "dependencies": [
+    "None required. Node.js runs its optional finish-gate counter.",
+    "Optional: the paid UIZZE MCP for reference screens."
+  ],
+  "examples": [
+    "Run the UI finish gate on the pages I changed",
+    "Redesign this settings screen; don't make it look like every other SaaS app"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "contentIncluded": true,
+    "note": "The skill declares Apache-2.0 and bundles playbooks adapted from Impeccable (Apache-2.0), with a NOTICE; the rest of the repository is MIT. See the repository's LICENSING.md."
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Declares allowed-tools Read, Glob, Grep and WebFetch.",
+      "Two bundled Node scripts (count-finish.mjs, verify-visual-evidence.mjs) only read the files passed to them: no network, child processes, environment access or writes (read at the pinned commit).",
+      "Points to a paid UIZZE MCP; the skill says it works without an account."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-21",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 425,
+    "forks": 32,
+    "openIssues": 0,
+    "archived": false,
+    "repoCreatedAt": "2026-07-15",
+    "repoUpdatedAt": "2026-12-17",
+    "repoCommits": 478,
+    "repoContributors": 4,
+    "skillFirstCommit": "2026-07-15",
+    "skillUpdatedAt": "2026-12-02",
+    "skillCommits": 25,
+    "skillContributors": 3,
+    "commit": "f313e57"
+  },
+  "alternatives": [
+    "impeccable",
+    "hallmark",
+    "frontend-design"
+  ],
+  "flags": [
+    "redundant"
+  ],
+  "addedAt": "2026-12-21",
+  "verifiedAt": "2026-12-21",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "situational",
+    "rationale": "The countable finish gate and the separate-context critique are genuinely useful ideas. But most of its playbooks are adapted from Impeccable, which is already in the library, and it nudges toward a paid reference service. Choose it over Impeccable only if you want the hard counts and contract-first process.",
+    "pros": [
+      {
+        "text": "A countable finish gate (one accent hue, one radius scale, zero emoji in chrome) turns taste into checks"
+      },
+      {
+        "text": "Asks for critique from a separate context instead of grading its own render"
+      },
+      {
+        "text": "Forbids invented customers, testimonials and statistics"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Most playbooks are adapted from Impeccable, so the two largely overlap"
+      },
+      {
+        "text": "Points to a paid MCP for reference screens"
+      },
+      {
+        "text": "Heavier process (contract, image target, critique rounds) than a quick fix needs"
+      }
+    ],
+    "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Useful for new screens, but overlaps heavily with Impeccable, which is already in the library."
+      },
+      "easeOfUse": {
+        "level": "adequate",
+        "basis": "analysis",
+        "note": "Works as instructions; the finish gate needs Node.js and the full process expects an image tool and a subagent."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Clear quick path, explicit counts, and a manifest recording where each adapted playbook came from."
+      },
+      "maintainability": {
+        "level": "strong",
+        "basis": "git-history",
+        "note": "Skill changed Dec 2, 2026; 3 contributors to the skill, 478 commits to the repository since July 2026."
+      }
+    },
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-21"
+    },
+    "evaluatedAt": "2026-12-21",
+    "history": []
+  }
+}

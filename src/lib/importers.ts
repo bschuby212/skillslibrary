@@ -168,18 +168,33 @@ export async function fetchXPost(input: string): Promise<{ text: string; author:
     return null;
   }
 
-  const html = data.html ?? "";
-  const paragraph = html.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
-  const text = decodeEntities(paragraph.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "")).trim();
-  const hrefs = [...paragraph.matchAll(/href="([^"]+)"/g)].map((m) => m[1]!).filter((h) => !/twitter\.com\/hashtag|x\.com\/hashtag/.test(h));
-
+  const { text, hrefs } = parseXEmbedHtml(data.html ?? "");
   const links = await Promise.all(hrefs.map(resolveShortLink));
   return {
-    text,
+    // Show where each short link really goes.
+    text: hrefs.reduce((t, href, i) => t.split(href).join(links[i]!), text),
     author: data.author_name ?? "",
     authorUrl: data.author_url ?? "",
     links: [...new Set(links.filter((l) => !/(twitter|x)\.com\/[^/]+\/status/.test(l)))],
   };
+}
+
+/**
+ * Pulls the post text and its links out of X's oEmbed HTML. A link written
+ * out as a URL stays in the text, separated from the word before it.
+ */
+export function parseXEmbedHtml(html: string): { text: string; hrefs: string[] } {
+  const paragraph = html.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+  const hrefs = [...paragraph.matchAll(/href="([^"]+)"/g)].map((m) => m[1]!).filter((h) => !/twitter\.com\/hashtag|x\.com\/hashtag/.test(h));
+  const withLinks = paragraph.replace(/<a\s[^>]*>([\s\S]*?)<\/a>/g, (_, inner: string) => {
+    const label = inner.replace(/<[^>]+>/g, "");
+    return /^(https?:\/\/|pic\.twitter\.com)/.test(label) ? ` ${label}` : label;
+  });
+  const text = decodeEntities(withLinks.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, ""))
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .trim();
+  return { text, hrefs };
 }
 
 async function resolveShortLink(href: string): Promise<string> {

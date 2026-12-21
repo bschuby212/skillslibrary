@@ -68,7 +68,7 @@ Briefs, oldest first:
 | Requirement | Brief | Status | Where or how verified |
 | --- | --- | --- | --- |
 | GitHub URL import | 1 | Done | e2e imports a real skill from GitHub |
-| X/Twitter URL import | 1 | Partial | Implemented with X's public oEmbed endpoint; URL validation is tested. A live fetch couldn't run because X is blocked here |
+| X/Twitter URL import | 1 | Done | Uses X's public oEmbed endpoint and resolves t.co links. Verified live on 21 Dec 2026 against both posts you sent; text parsing and URL validation are unit-tested |
 | Upload SKILL.md, paste content, create from scratch | 1 | Done | e2e covers paste and scratch; upload uses the same parser |
 | Metadata extraction, category and tag suggestions | 1 | Done | Unit tests (`analyze`, `importers`) |
 | Duplicate detection | 1, 2 | Done | e2e `Possible duplicate` on re-import |

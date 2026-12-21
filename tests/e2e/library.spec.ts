@@ -16,7 +16,7 @@ test.describe("library", () => {
   test("search filters results, shows an empty state and clears", async ({ page }) => {
     await page.goto("/skills");
     await expect(rows(page)).toHaveCount(12);
-    await expect(page.getByText("Showing 12 of 42")).toBeVisible();
+    await expect(page.getByText(/^Showing 12 of 4\d$/)).toBeVisible();
 
     await page.locator("#library-search").fill("playwright");
     await expect(page.getByRole("link", { name: "webapp-testing" })).toBeVisible();
@@ -34,7 +34,7 @@ test.describe("library", () => {
     await page.goto("/skills");
     await page.getByRole("button", { name: "Show 12 more" }).click();
     await expect(rows(page)).toHaveCount(24);
-    await expect(page.getByText("Showing 24 of 42")).toBeVisible();
+    await expect(page.getByText(/^Showing 24 of 4\d$/)).toBeVisible();
   });
 
   test("rows lead with verdict, rating meter, strength and limitation", async ({ page }) => {

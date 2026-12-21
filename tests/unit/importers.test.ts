@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectSpdx, githubWebUrl, isXUrl, parseGithubUrl, parseSkillMarkdown } from "@/lib/importers";
+import { detectSpdx, githubWebUrl, isXUrl, parseGithubUrl, parseXEmbedHtml, parseSkillMarkdown } from "@/lib/importers";
 
 describe("parseGithubUrl", () => {
   it("parses repository roots", () => {
@@ -58,5 +58,20 @@ describe("isXUrl", () => {
     expect(isXUrl("https://twitter.com/u/status/1")).toBe(true);
     expect(isXUrl("https://github.com/x")).toBe(false);
     expect(isXUrl("x.com")).toBe(false);
+  });
+});
+
+describe("parseXEmbedHtml", () => {
+  // Shape of X's oEmbed HTML, as returned for a real post on 21 Dec 2026.
+  const html =
+    '<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Install taste. 7 skills:<br><br>1. Impeccable<a href="https://t.co/54rUGNEQAP">https://t.co/54rUGNEQAP</a><br><br>2. Taste &amp; more <a href="https://twitter.com/hashtag/ui?src=hash">#ui</a> <a href="https://t.co/6wIo0yJC36">pic.twitter.com/6wIo0yJC36</a></p>&mdash; stopslopai (@stopslopai) <a href="https://twitter.com/stopslopai/status/1">December 20, 2026</a></blockquote>';
+
+  it("keeps each link apart from the word before it", () => {
+    const { text } = parseXEmbedHtml(html);
+    expect(text).toBe("Install taste. 7 skills:\n\n1. Impeccable https://t.co/54rUGNEQAP\n\n2. Taste & more #ui pic.twitter.com/6wIo0yJC36");
+  });
+
+  it("lists the post's links but not hashtags or the post's own permalink", () => {
+    expect(parseXEmbedHtml(html).hrefs).toEqual(["https://t.co/54rUGNEQAP", "https://t.co/6wIo0yJC36"]);
   });
 });

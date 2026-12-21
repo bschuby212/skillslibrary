@@ -80,7 +80,8 @@
   },
   "alternatives": [
     "review-animations",
-    "vercel-react-view-transitions"
+    "vercel-react-view-transitions",
+    "make-interfaces-feel-better"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

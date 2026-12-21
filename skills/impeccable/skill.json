@@ -86,7 +86,8 @@
   "alternatives": [
     "frontend-design",
     "hallmark",
-    "design-taste-frontend"
+    "design-taste-frontend",
+    "anti-ui-slop"
   ],
   "flags": [],
   "addedAt": "2026-12-20",

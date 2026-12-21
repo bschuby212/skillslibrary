@@ -89,7 +89,15 @@ Scope: the work the previous pass couldn't do: repository statistics, community 
 
   Test fixtures, transcripts and scoring scripts were kept outside the repository; the method and numbers are on each skill's detail page.
 
-### What changed
+### The two X posts
+
+Read through X's oEmbed service, with each short link resolved to its real target. Both posts were dated 20 Dec 2026.
+
+- **@stopslopai, "Install taste. 7 skills":** Impeccable, Vercel's web interface guidelines, Anti UI Slop, Make Interfaces Feel Better, Taste Skill and Emil Kowalski's skill. The seventh is cut off in the embed. Four were already in the library; the post links Vercel's guidelines repository, whose rules Quiver's web-design-guidelines skill already bundles.
+  - **Added: make-interfaces-feel-better** (`jakubkrehel/make-interfaces-feel-better`, MIT). The post links Jakub Krehel's article; this is his skill of the same name. Instruction-only, specific, and complementary to emil-design-eng. Recommended.
+  - **Added: anti-ui-slop** (`uizze/uizze`, Apache-2.0). The post links uizze.com; this is UIZZE's skill of that name. Its finish gate is useful, but most playbooks are adapted from Impeccable and it points to a paid MCP. Situational, flagged as redundant.
+- **@saurra3h, "craft":** nine design skills sold with a paid product (pro.beui.dev). There is no public source to verify or mirror, so nothing was added. The post's with/without video is the seller's own material, not independent evidence.
+
 
 - **Ratings from evidence:** output quality and reliability are now rated for the four tested skills (Adequate: one task each), and from linked reports for mcp-builder, web-artifacts-builder and webapp-testing (reliability Weak) and supabase-postgres-best-practices (output quality Weak).
 - **Verdicts:** supabase-postgres-best-practices moved from Recommended to Situational, because of reported correctness errors, one confirmed at the pinned commit. Every other verdict held; rationales were rewritten where the evidence changed the reasoning.
@@ -102,7 +110,6 @@ Scope: the work the previous pass couldn't do: repository statistics, community 
 ### What could not be checked
 
 - **Reddit, X and Hacker News.** Still blocked by this environment's network, so no feedback from them is linked.
-- **The two X posts you sent.** Their content couldn't be read, so no skill was added from them.
 - **SwiftUI and Expo skills.** No Xcode or simulator on Linux.
 - **A screen-reader pass.** Not possible in this container.
 

@@ -1,0 +1,142 @@
+{
+  "slug": "make-interfaces-feel-better",
+  "name": "make-interfaces-feel-better",
+  "description": "Polish an existing interface or component when it feels off, jumps between states, looks uneven or responds awkwardly. Use for visual details, interaction feedback, typography, icons, surfaces and motion, or a quick or full UI polish review.",
+  "summary": "Jakub Krehel's checklist for the small details that make an interface feel right: stable buttons while saving, concentric corners, optically centered icons, popups that open from their trigger, and numbers that don't shift. It starts from the moment that feels wrong, reuses the project's own tokens, and reports reviews with evidence and a verdict.",
+  "category": "design-engineering",
+  "tags": [
+    "polish",
+    "interaction",
+    "design-review",
+    "design-engineering"
+  ],
+  "kind": "skill",
+  "agents": [
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "author": {
+    "name": "Jakub Krehel",
+    "url": "https://github.com/jakubkrehel"
+  },
+  "source": {
+    "type": "github",
+    "url": "https://github.com/jakubkrehel/make-interfaces-feel-better/tree/main/skills/make-interfaces-feel-better",
+    "repo": "jakubkrehel/make-interfaces-feel-better",
+    "path": "skills/make-interfaces-feel-better",
+    "ref": "2a1d3af"
+  },
+  "whenToUse": [
+    "A component works but feels off: it jumps, pinches or responds late",
+    "A quick or full polish review before shipping a screen",
+    "Fixing one specific interaction detail without redesigning"
+  ],
+  "install": [
+    {
+      "label": "skills CLI",
+      "command": "npx skills add jakubkrehel/make-interfaces-feel-better"
+    }
+  ],
+  "dependencies": [
+    "None. Pure instructions."
+  ],
+  "examples": [
+    "Use make-interfaces-feel-better to fix this dropdown. It feels disconnected from its trigger when it opens above the button.",
+    "Quick review of the save flow. Check what happens when I submit twice or the request fails."
+  ],
+  "license": {
+    "spdx": "MIT",
+    "contentIncluded": true
+  },
+  "security": {
+    "risk": "low",
+    "notes": [
+      "Instructions only: no scripts or network access."
+    ]
+  },
+  "repo": {
+    "method": "git-history",
+    "fetchedAt": "2026-12-21",
+    "apiFetchedAt": "2026-12-21",
+    "stars": 4687,
+    "forks": 209,
+    "openIssues": 0,
+    "archived": false,
+    "repoCreatedAt": "2026-03-13",
+    "repoUpdatedAt": "2026-12-18",
+    "repoCommits": 30,
+    "repoContributors": 1,
+    "skillFirstCommit": "2026-03-13",
+    "skillUpdatedAt": "2026-12-18",
+    "skillCommits": 14,
+    "skillContributors": 1,
+    "commit": "2a1d3af"
+  },
+  "alternatives": [
+    "emil-design-eng",
+    "impeccable",
+    "web-design-guidelines"
+  ],
+  "flags": [],
+  "addedAt": "2026-12-21",
+  "verifiedAt": "2026-12-21",
+  "evaluation": {
+    "type": "analysis",
+    "recommendation": "recommended",
+    "rationale": "Short, specific and grounded in what a person sees: each rule names a symptom and a check, and it tells the agent to reuse the project's tokens rather than impose a taste. It complements Emil Kowalski's motion skill rather than replacing it. Untested here.",
+    "pros": [
+      {
+        "text": "Every rule starts from a visible symptom and a way to check it, so fixes stay small and verifiable"
+      },
+      {
+        "text": "Reuses the project's existing tokens and styling system instead of imposing a new look"
+      },
+      {
+        "text": "Review format records rejected candidates and what couldn't be verified, and never fills a quota"
+      }
+    ],
+    "cons": [
+      {
+        "text": "Single maintainer"
+      },
+      {
+        "text": "Polish only: it doesn't help with layout, art direction or new designs"
+      },
+      {
+        "text": "Overlaps with emil-design-eng on motion and press states"
+      }
+    ],
+    "community": [],
+    "ratings": {
+      "usefulness": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Interaction and surface details are where agent-built UI most often feels unfinished, and no other skill in the library covers them as a checklist."
+      },
+      "easeOfUse": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "Instruction-only; one install command."
+      },
+      "documentation": {
+        "level": "strong",
+        "basis": "analysis",
+        "note": "75-line entry point with seven focused reference files, concrete values and a common-mistakes table."
+      },
+      "maintainability": {
+        "level": "adequate",
+        "basis": "git-history",
+        "note": "Changed Dec 18, 2026, but a single contributor to the skill and the repository."
+      }
+    },
+    "testing": {
+      "executed": false,
+      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
+      "scenarios": [],
+      "date": "2026-12-21"
+    },
+    "evaluatedAt": "2026-12-21",
+    "history": []
+  }
+}

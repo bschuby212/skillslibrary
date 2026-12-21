@@ -18,6 +18,7 @@ Read this report with the [requirements inventory](docs/requirements-inventory.m
 - **With/without tests** ran for frontend-design, impeccable, review-animations and systematic-debugging, two runs per condition. Results and limits are on each detail page and in [docs/research-process.md](docs/research-process.md).
 - **Data errors fixed:** doc-coauthoring was listed as Apache-2.0 with its content mirrored, but it has no license file or field. It is now Unknown and not mirrored. security-threat-model's source repository is deprecated, and it is now flagged Outdated.
 - **Verdict change:** supabase-postgres-best-practices moved from Recommended to Situational.
+- **Two skills added from your X posts:** make-interfaces-feel-better (Recommended) and anti-ui-slop (Situational). The library now has 44 skills. The paid "craft" pack was not added: it has no public source.
 
 The rest of this report describes the app as audited, including Discover.
 
@@ -224,7 +225,7 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 - **Community evidence comes from GitHub issues only.** Reddit, X and Hacker News are blocked here. GitHub stars, forks and open issues are now filled (see *Changed since this report*).
 - **No skill is rated "Highly recommended".** That verdict would claim proven value, and 40 skills have only an instruction-level review while the other 2 were only partly executed. This is my judgment, not a rule the validator enforces.
-- **X import is unverified live.** The X endpoint is blocked here.
+- **X import was verified live on 21 Dec 2026** against both posts you sent, once X's embed hosts were allowed. Fixed along the way: links ran into the preceding word and showed t.co addresses; the post text now shows each link's real target.
 - **No loading skeleton.** Pages render from local files quickly. A route-level skeleton caused soft 404s, so it was removed.
 - **Single user, file-backed.** Edits write to the repository's files, which suits a personal library in git. Deploying it for several people would need a database.
 - **Discover is a manual queue.** Nothing runs on a schedule, and the app doesn't claim otherwise.
