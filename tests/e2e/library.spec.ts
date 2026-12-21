@@ -84,9 +84,10 @@ test.describe("library", () => {
     await page.getByRole("button", { name: "Filters" }).click();
     // Nothing in the library is highly recommended yet, so that option can't be picked.
     await expect(page.getByRole("checkbox", { name: /^Highly recommended, 0 skills/ })).toHaveAttribute("aria-disabled", "true");
-    await page.getByRole("checkbox", { name: /^Tested and reported, 5 skills/ }).click();
+    const combined = loadSkills().filter((s) => s.evaluation.type === "combined").length;
+    await page.getByRole("checkbox", { name: new RegExp(`^Tested and reported, ${combined} skills`) }).click();
     await expect(page).toHaveURL(/eval=combined/);
-    await expect(rows(page)).toHaveCount(5);
+    await expect(rows(page)).toHaveCount(Math.min(combined, 12));
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: /Filters/ })).toContainText("1");
 

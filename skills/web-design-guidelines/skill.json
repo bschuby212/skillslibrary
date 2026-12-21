@@ -83,9 +83,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Concrete, checkable rules that cover exactly the details designers care about, with a pinned rule set. Upstream declares no license, so the content can't be mirrored here.",
+    "rationale": "Vercel's broad UI rulebook, bundled with the skill so it needs no network. In testing it gave a consistent but moderate gain: on a vague polish request with nine subtle problems every run fixed 7, against 4-6 without a skill, but none caught the shifting count badge or hover that sticks on touch. On an easier task every condition fixed everything. Good as a checklist review; the two design-engineering skills did better on subtle interaction detail.",
     "pros": [
       {
         "text": "Specific, checkable rules instead of vague 'make it accessible' advice"
@@ -102,6 +102,9 @@
           "label": "vercel-labs/agent-skills#91",
           "url": "https://github.com/vercel-labs/agent-skills/issues/91"
         }
+      },
+      {
+        "text": "Consistent in testing: 7 of 9 subtle problems fixed in all three runs, against 4-6 without a skill"
       }
     ],
     "cons": [
@@ -113,6 +116,9 @@
       },
       {
         "text": "Rule set reflects Vercel's conventions, which may differ from your design system"
+      },
+      {
+        "text": "In testing, no run caught a count badge that shifts its neighbor or hover styles that stick on touch; emil-design-eng and make-interfaces-feel-better fixed both"
       }
     ],
     "community": [
@@ -155,16 +161,38 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Nov 9, 2026; 4 contributors to the skill, 35 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Better than the baseline on a subtle polish task (7 of 9 in every run against 5.0 on average) and tied on an easier task (11 of 11); below the two design-engineering skills on the subtle task."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "5 of 5 runs across two tasks loaded the skill, read its bundled rules and completed."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, each run in a throwaway folder with only the skill installed and no shell or web access. Two tasks, each scored by a browser script that checks every planted problem: a shared-files panel planted with 11 interface-detail problems (Cancel shifting when Save shows a spinner, Copy reporting success early, proportional digits on a live timer, mismatched nested radii, a hover-only Delete button, removed focus rings, a disabled button that still acts, a menu scaling from its center, a long file name pushing actions out, transition: all, and a star icon that grows when selected), 2 runs; and a vague \"polish pass\" request over an editor's bottom bar with nine subtle problems (a count badge that pushes the next tab when it gains a digit, a tab indicator animated through left and width, a 16 px icon button, a flipped menu scaling from the wrong corner, keyframe motion that can't be interrupted, Escape not closing the menu or returning focus, hover styles that stick on touch, a toast that leaves slower than it arrives, and no reduced-motion path), 3 runs. The baselines were run the same day with the same prompts and settings.",
+      "scenarios": [
+        "Easier task: 11 of 11 in both runs. Baseline runs also fixed 11 of 11.",
+        "Harder task: 7, 7 and 7 of 9. Every run fixed the motion problems, focus handling, icon size and toast timing; none reserved space for the badge's second digit or gated hover for touch.",
+        "Harder task, without a skill: 6, 4 and 5 of 9. With emil-design-eng: 9, 9 and 8. With make-interfaces-feel-better: 9, 8 and 9.",
+        "Cost: $0.47-0.59 per run on the harder task, versus $0.53-0.61 without; $0.50-0.53 on the easier task, versus $0.46-0.58 without.",
+        "Limits: one fixture per task, written for this test; the baseline runs were reused from earlier the same day."
+      ],
+      "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Before with/without testing; the skill had not been run."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

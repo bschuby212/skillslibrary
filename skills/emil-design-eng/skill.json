@@ -87,9 +87,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Concrete, opinionated rules with specific values (curves, durations, scale) that an agent can apply and a reviewer can check. Untested here, but the guidance is far more specific than typical motion advice.",
+    "rationale": "A deep, opinionated guide to interaction polish from Emil Kowalski, and one of the two strongest performers in Quiver's tests. On a vague polish request with nine subtle problems, runs with it fixed 9, 9 and 8, against 6, 4 and 5 without a skill, at no extra cost. On an easier task with obvious problems, every condition fixed everything. It matched make-interfaces-feel-better's score on the harder task for about a quarter less per run.",
     "pros": [
       {
         "text": "Gives concrete values and a decision order instead of vague 'add delight' advice"
@@ -99,6 +99,9 @@
       },
       {
         "text": "Strong bias against unnecessary animation, which suits product UI"
+      },
+      {
+        "text": "On a vague polish request it fixed subtle problems the baseline missed (keyframe motion that can't be interrupted, tab movement animated through left and width, hover that sticks on touch) at no extra cost"
       }
     ],
     "cons": [
@@ -110,6 +113,9 @@
       },
       {
         "text": "Opinionated: may conflict with an existing motion system"
+      },
+      {
+        "text": "On an easy task with obvious problems the baseline fixed just as many"
       }
     ],
     "community": [
@@ -152,16 +158,39 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Dec 13, 2026; 2 contributors to the skill, 5 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Adequate by Quiver's rule, which needs a clear gain in more than one scenario: on a subtle polish task it fixed 8.7 of 9 problems on average against 5.0 without (3 runs each); on an easier task both fixed 11 of 11."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "5 of 5 runs across two tasks loaded the skill and completed."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, each run in a throwaway folder with only the skill installed and no shell or web access. Two tasks, each scored by a browser script that checks every planted problem: a shared-files panel planted with 11 interface-detail problems (Cancel shifting when Save shows a spinner, Copy reporting success early, proportional digits on a live timer, mismatched nested radii, a hover-only Delete button, removed focus rings, a disabled button that still acts, a menu scaling from its center, a long file name pushing actions out, transition: all, and a star icon that grows when selected), 2 runs; and a vague \"polish pass\" request over an editor's bottom bar with nine subtle problems (a count badge that pushes the next tab when it gains a digit, a tab indicator animated through left and width, a 16 px icon button, a flipped menu scaling from the wrong corner, keyframe motion that can't be interrupted, Escape not closing the menu or returning focus, hover styles that stick on touch, a toast that leaves slower than it arrives, and no reduced-motion path), 3 runs. The baselines were run the same day with the same prompts and settings.",
+      "scenarios": [
+        "Easier task: 11 of 11 in both runs. Baseline runs also fixed 11 of 11.",
+        "Harder task: 9, 9 and 8 of 9. Every run made the menu interruptible, moved the tab indicator to transforms and gated hover to real pointers; one run left the count badge able to shift.",
+        "Harder task, without a skill: 6, 4 and 5 of 9. With make-interfaces-feel-better: 9, 8 and 9. With web-design-guidelines: 7, 7 and 7.",
+        "Cost: $0.49-0.59 per run on the harder task, versus $0.53-0.61 without a skill and $0.75-0.79 with make-interfaces-feel-better; $0.55-0.60 on the easier task, versus $0.46-0.58 without.",
+        "Screenshots showed no layout breakage.",
+        "Limits: one fixture per task, written for this test; the baseline runs were reused from earlier the same day."
+      ],
+      "date": "2026-12-21"
     },
     "evaluatedAt": "2026-12-21",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Before with/without testing; the skill had not been run."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

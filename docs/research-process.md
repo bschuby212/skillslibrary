@@ -104,7 +104,22 @@ A second round used subtler tasks, vaguer prompts and 3 runs per condition. Each
 | property-based-testing | Five edge-case bugs in interval and truncation helpers, fast-check not installed | 3 of 3 fixed all five; every run installed fast-check | 3 of 3 fixed all five with example tests only |
 | differential-review | Four-commit branch with six subtle vulnerabilities and four risky-looking but safe changes | 3 of 3 found all six, no false alarms; fuller reports | 3 of 3 found all six, no false alarms |
 
+### More skills on the same fixtures
+
+Three more skills ran later the same day on fixtures that were already checked, compared with the baselines recorded above.
+
+| Skill | Task | With the skill | Without |
+| --- | --- | --- | --- |
+| emil-design-eng | Subtle "polish pass" (9 problems) | 9, 9 and 8 of 9, at no extra cost | 6, 4 and 5 |
+| emil-design-eng | Easier polish task (11 problems) | 11 of 11 in both runs | 11 of 11 |
+| web-design-guidelines | Subtle "polish pass" (9 problems) | 7, 7 and 7 of 9 | 6, 4 and 5 |
+| web-design-guidelines | Easier polish task (11 problems) | 11 of 11 in both runs | 11 of 11 |
+| test-driven-development | Five edge-case bugs in interval and truncation helpers | All five in 3 of 3 runs, each writing failing tests first | All five in 3 of 3, fixing code before writing tests |
+
+A scorer flaw surfaced here: the easier task's keyboard check read a fading button before its transition finished. It now waits 300 ms, and every run on that task, old and new, was rescored. All score 11 of 11, so earlier records were unaffected.
+
 **What changed as a result:**
+- emil-design-eng matched make-interfaces-feel-better on the subtle task for about a quarter less per run. Both are recorded as the strongest options for interaction polish.
 - make-interfaces-feel-better shows the clearest measured gain in any Quiver test. It stays Recommended. Output quality stays Adequate, because the rating rules need a clear gain in more than one scenario, and it tied on the easier task.
 - systematic-debugging moved from Recommended to **Situational**. In two tests the baseline found the root cause every time, and the skill roughly doubled turns and cost; its one linked user report describes a limitation.
 - The other verdicts are unchanged. Each record now describes both tests.
