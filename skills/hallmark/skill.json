@@ -88,9 +88,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "situational",
-    "rationale": "The floor rules are concrete, testable and accessibility-aware, a real strength. It deliberately won't touch existing designs unless named, so it's for new builds only.",
+    "rationale": "The floor rules are concrete, testable and accessibility-aware, and in a blinded test its landing pages ranked 3rd and 6th of ten, above both baseline pages. It is also the most expensive design skill tested: its scripted theme draw, scaffold and lint steps took 51-59 turns and about $1.70 per run, nearly three times a run without a skill, and left scaffold files behind. It deliberately won't touch existing designs unless named, so it's for new builds only.",
     "pros": [
       {
         "text": "Hard, checkable rules (tokens, focus, reduced motion, overflow)"
@@ -100,6 +100,9 @@
       },
       {
         "text": "Scoped to new work by design, so it won't hijack edits"
+      },
+      {
+        "text": "In a blinded test both landing pages ranked above both baseline pages, each with a distinct, crafted theme"
       }
     ],
     "cons": [
@@ -118,6 +121,9 @@
           "label": "Nutlope/hallmark#50",
           "url": "https://github.com/Nutlope/hallmark/issues/50"
         }
+      },
+      {
+        "text": "In testing it cost about $1.70 per run (51-59 turns), nearly three times a run without a skill, and left unused scaffold files in the folder"
       }
     ],
     "community": [
@@ -178,16 +184,40 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Nov 10, 2026; 8 contributors to the skill, 12 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "On one landing-page task its pages ranked 3rd and 6th of 10 in a blinded review, above both baseline pages; one page had a definition-list accessibility error. One task, two runs, one reviewer."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "2 of 2 runs loaded the skill, ran its theme and lint scripts and completed, though one used 59 of the 60 turns allowed."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs, each in a throwaway folder with only the skill installed and no web access; the skill's runs could run its bundled scripts. Task: a single-file landing page for a bookkeeping product for freelance designers (hero, three pricing tiers with a monthly/annual toggle, FAQ, footer; no external fonts, images or frameworks). Each page was checked for accessibility (axe, WCAG 2.2 AA), console errors, mobile overflow and whether the toggle changes prices, run through Impeccable's anti-pattern detector, and ranked from shuffled hero screenshots by one reviewer before the labels were revealed.",
+      "scenarios": [
+        "With the skill: ranked 3rd (an invoice on paper with a \"Paid\" stamp and torn receipts) and 6th (warm receipt cards with one oversized figure) of 10. One page had 9 axe errors from a malformed definition list; the other had none. The toggle worked; no mobile overflow.",
+        "Detector: padding flags (8 and 2) and a cream palette on both; none of the generic patterns.",
+        "Both runs used the skill's theme draw and scaffold; one also ran its render lint after installing puppeteer-core into the run folder.",
+        "Without a skill (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
+        "Other skills on the same task: anti-ui-slop 1st and 2nd, ui-ux-pro-max 4th and 8th, frontend-design 5th and 7th.",
+        "Cost: $1.69-1.71 per run, 51-59 turns.",
+        "Limits: one task and two runs; one reviewer; the skill's runs could use a shell to run its scripts and screenshot their own page, while the baseline runs could not, so part of the gain may come from seeing the render rather than from the skill's guidance; the baseline runs were from an earlier round with the same prompt."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "community",
+        "recommendation": "situational",
+        "note": "Before with/without testing; the skill had not been run."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

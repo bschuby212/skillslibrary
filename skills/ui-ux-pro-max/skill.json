@@ -83,9 +83,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "situational",
-    "rationale": "Broad and well-tested data tooling (the repo ships many Python tests), but catalog-driven picks trend toward the averaged look that taste-focused skills try to avoid. Useful as reference, weaker as art direction.",
+    "rationale": "Broad, well-tested data tooling (the repo ships many Python tests). In a blinded test its landing pages ranked 4th and 8th of ten: one bold and specific, one closer to a familiar SaaS layout, which fits the worry that catalog-driven picks trend toward an averaged look. Both had no accessibility violations, and it was the cheapest of the design skills tested. Useful as reference, less consistent as art direction.",
     "pros": [
       {
         "text": "Large structured catalog with priorities (accessibility first)"
@@ -95,6 +95,9 @@
       },
       {
         "text": "Covers many stacks beyond the web"
+      },
+      {
+        "text": "In testing both landing pages had no accessibility violations, at about $0.83 per run, the lowest of the design skills tested"
       }
     ],
     "cons": [
@@ -113,6 +116,9 @@
           "label": "nextlevelbuilder/ui-ux-pro-max-skill#215",
           "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/215"
         }
+      },
+      {
+        "text": "In a blinded test its two pages ranked 4th and 8th of ten: one run gave a familiar SaaS layout"
       }
     ],
     "community": [
@@ -164,16 +170,40 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Dec 17, 2026; 50 contributors to the skill, 163 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "On one landing-page task its pages ranked 4th and 8th of 10 in a blinded review, both above the baseline pages, with no axe violations. One task, two runs, one reviewer."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "2 of 2 runs loaded the skill, queried its design database and completed a working page."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs, each in a throwaway folder with only the skill installed and no web access; the skill's runs could run its bundled scripts. Task: a single-file landing page for a bookkeeping product for freelance designers (hero, three pricing tiers with a monthly/annual toggle, FAQ, footer; no external fonts, images or frameworks). Each page was checked for accessibility (axe, WCAG 2.2 AA), console errors, mobile overflow and whether the toggle changes prices, run through Impeccable's anti-pattern detector, and ranked from shuffled hero screenshots by one reviewer before the labels were revealed.",
+      "scenarios": [
+        "With the skill: ranked 4th (a mint page with an interactive split of one invoice) and 8th (a saturated blue page with an invoice slider in a familiar SaaS layout) of 10. No axe violations; the toggle worked; no mobile overflow.",
+        "Detector: only mild padding flags (3 and 2), none of the generic patterns.",
+        "Both runs queried the skill's search script for a design system before writing.",
+        "Without a skill (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
+        "Other skills on the same task: anti-ui-slop 1st and 2nd, hallmark 3rd and 6th, frontend-design 5th and 7th.",
+        "Cost: $0.82-0.83 per run, 20-21 turns.",
+        "Limits: one task and two runs; one reviewer; the skill's runs could use a shell to run its scripts and screenshot their own page, while the baseline runs could not, so part of the gain may come from seeing the render rather than from the skill's guidance; the baseline runs were from an earlier round with the same prompt."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "community",
+        "recommendation": "situational",
+        "note": "Before with/without testing; the skill had not been run."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

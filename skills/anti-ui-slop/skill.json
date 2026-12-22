@@ -95,9 +95,9 @@
   "addedAt": "2026-12-21",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "situational",
-    "rationale": "The countable finish gate and the separate-context critique are genuinely useful ideas. But most of its playbooks are adapted from Impeccable, which is already in the library, and it nudges toward a paid reference service. Choose it over Impeccable only if you want the hard counts and contract-first process.",
+    "rationale": "The countable finish gate and the separate-context critique are genuinely useful ideas, and in a blinded test its two landing pages ranked first and second of ten, above every other skill tested on the task. But most of its playbooks are adapted from Impeccable, it nudges toward a paid reference service, and its runs had a shell to check their own render that the baseline did not, so the result is promising rather than proven. Choose it over Impeccable if you want the hard counts and contract-first process.",
     "pros": [
       {
         "text": "A countable finish gate (one accent hue, one radius scale, zero emoji in chrome) turns taste into checks"
@@ -107,6 +107,9 @@
       },
       {
         "text": "Forbids invented customers, testimonials and statistics"
+      },
+      {
+        "text": "In a blinded test its two landing pages ranked first and second of ten, each built around an interactive, product-specific hero, with no accessibility violations"
       }
     ],
     "cons": [
@@ -118,6 +121,9 @@
       },
       {
         "text": "Heavier process (contract, image target, critique rounds) than a quick fix needs"
+      },
+      {
+        "text": "In testing it cost about $1.00 per run, against about $0.60 without a skill"
       }
     ],
     "community": [],
@@ -141,15 +147,40 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Skill changed Dec 2, 2026; 3 contributors to the skill, 478 commits to the repository since July 2026."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "On one landing-page task both pages ranked above every other condition in a blinded review, with no axe violations and no generic patterns flagged; one task, two runs, one reviewer."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "2 of 2 runs loaded the skill, ran its finish count and completed a working page."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-21"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 2 runs, each in a throwaway folder with only the skill installed and no web access; the skill's runs could run its bundled scripts. Task: a single-file landing page for a bookkeeping product for freelance designers (hero, three pricing tiers with a monthly/annual toggle, FAQ, footer; no external fonts, images or frameworks). Each page was checked for accessibility (axe, WCAG 2.2 AA), console errors, mobile overflow and whether the toggle changes prices, run through Impeccable's anti-pattern detector, and ranked from shuffled hero screenshots by one reviewer before the labels were revealed.",
+      "scenarios": [
+        "With the skill: ranked 1st and 2nd of 10 in the blinded review: a yellow page with an interactive project ledger, and a pale-blue page with a full-width cost split and sliders. No axe violations; the toggle worked; no mobile overflow.",
+        "Detector: only mild padding flags (4 and 6), none of the generic patterns.",
+        "Both runs ran the skill's count-finish script and fixed what it reported.",
+        "Without a skill (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
+        "Other skills on the same task: hallmark 3rd and 6th, ui-ux-pro-max 4th and 8th, frontend-design 5th and 7th.",
+        "Cost: $1.00 per run, 40-41 turns.",
+        "Limits: one task and two runs; one reviewer; the skill's runs could use a shell to run its scripts and screenshot their own page, while the baseline runs could not, so part of the gain may come from seeing the render rather than from the skill's guidance; the baseline runs were from an earlier round with the same prompt."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-21",
-    "history": []
+    "evaluatedAt": "2026-12-22",
+    "history": [
+      {
+        "date": "2026-12-21",
+        "type": "analysis",
+        "recommendation": "situational",
+        "note": "Before with/without testing; the skill had not been run."
+      }
+    ]
   }
 }

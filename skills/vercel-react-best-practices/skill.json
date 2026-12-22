@@ -80,9 +80,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "recommended",
-    "rationale": "Most actively maintained skill in the library (59 commits, 14 contributors to this folder) with rules ordered by impact.",
+    "rationale": "Most actively maintained skill in the library (59 commits, 14 contributors to this folder), with rules ordered by impact. In a with/without test on a slow Next.js dashboard it gave no gain: runs without it already fixed all nine planted problems. With it, runs fixed eight and deliberately held back the biggest change (fetching on the server), explaining the risk instead, at about 20% more cost. Worth having as a shared rulebook for reviews; don't expect it to find what a strong model already sees.",
     "pros": [
       {
         "text": "Prioritized by impact, so agents fix waterfalls before micro-optimizing"
@@ -92,6 +92,9 @@
       },
       {
         "text": "MIT licensed"
+      },
+      {
+        "text": "In testing, runs with it flagged a risky change (moving data fetching to the server) and explained how to make it safely, instead of applying it blindly"
       }
     ],
     "cons": [
@@ -107,6 +110,9 @@
           "label": "vercel-labs/agent-skills#140",
           "url": "https://github.com/vercel-labs/agent-skills/issues/140"
         }
+      },
+      {
+        "text": "In testing, runs without it fixed all nine planted performance problems; with it, eight, at about 20% more cost"
       }
     ],
     "community": [
@@ -149,16 +155,37 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Dec 11, 2026; 14 contributors to the skill, 35 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "No gain over the baseline on one React performance task: 8 of 9 planted problems fixed in every run, with the ninth explained but not applied, against 9 of 9 without. One task."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "3 of 3 runs loaded the skill, read its rules and completed."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 3 runs per condition, each in a throwaway folder with only the skill installed and no shell or web access. Task: a Next.js dashboard with nine planted performance problems (sequential independent fetches, a client page fetching in an effect, a whole-lodash import, a debounce recreated on every render, filtered state copied in an effect, index keys on a reorderable list, a fresh options object defeating a memoized chart, an unmemoized context value, and a heavy editor imported eagerly). A script checked the final source for each problem.",
+      "scenarios": [
+        "With the skill: 8 of 9 in all 3 runs. Every run named server-side fetching as probably the largest remaining gain but left it, citing a risk that the API might rely on browser cookies; two described how to move it safely. In this fixture the browser fetch sent no cookies, so the risk did not apply.",
+        "Without a skill: 9 of 9 in all 3 runs, including moving the fetch to an async server component rendered per request.",
+        "Cost: $0.34-0.42 per run, 19-22 turns, versus $0.28-0.32 and 16-17 turns without.",
+        "Limits: one fixture written for this test; source checks, not a build, because the fixture has no installed dependencies."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
+      {
+        "date": "2026-12-21",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Before with/without testing; the skill had not been run."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",

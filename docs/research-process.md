@@ -130,6 +130,26 @@ A scorer flaw surfaced here: the easier task's keyboard check read a fading butt
 
   Test fixtures, transcripts and scoring scripts were kept outside the repository; the method and numbers are on each skill's detail page.
 
+## Pass of 2026-12-22
+
+Four more skills were tested with and without the skill.
+
+| Skill | Task | With the skill | Without |
+| --- | --- | --- | --- |
+| anti-ui-slop | Landing page, ten pages ranked blind together | 1st and 2nd of 10, no accessibility violations, $1.00 per run | 9th and 10th, $0.59-0.61 |
+| hallmark | Same | 3rd and 6th; one page had a definition-list error; $1.70 per run, 51-59 turns | Same |
+| ui-ux-pro-max | Same | 4th and 8th, no accessibility violations, $0.83 per run | Same |
+| vercel-react-best-practices | Next.js dashboard with nine planted performance problems | 8 of 9 in every run; the ninth (server-side fetching) explained but held back | 9 of 9 in every run |
+
+The two earlier frontend-design pages were ranked in the same blind review and came 5th and 7th.
+
+**What this does and doesn't show:**
+- On the landing page, all three design skills beat the baseline, and anti-ui-slop did best. But their runs could use a shell to run the skill's scripts and screenshot their own page, while the baseline and frontend-design runs could not, so part of the gain may come from seeing the render. One reviewer ranked the pages. No recommendation changed on this evidence alone.
+- The shell was wider than intended: the runs also used `ls`, `sed` and headless Chrome, and wrote screenshot helpers to temporary folders. Nothing reached outside their own files and temporary folders; one hallmark run installed puppeteer-core into its run folder, as hallmark's render step expects. Future runs should block other commands explicitly.
+- While the runs were in progress, the network proxy refused 20 connections to huggingface.co. No run's transcript or bundled script refers to that host, so they most likely came from another process; this could not be confirmed.
+- The React rules gave no gain: the model already knew all nine fixes. Runs with the skill were more cautious about the riskiest change and cost about 20% more.
+- design-taste-frontend was not tested. It installs a Stop hook that runs a 1,800-line script from a large toolkit of browser and process helpers, too much to review line by line for a test run.
+
 ### The two X posts
 
 Read through X's oEmbed service, with each short link resolved to its real target. Both posts were dated 20 Dec 2026.
