@@ -81,9 +81,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-20",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Concrete, opinionated rules with specific values (curves, durations, scale) that an agent can apply and a reviewer can check. Untested here, but the guidance is far more specific than typical motion advice.",
+    "rationale": "Concrete, opinionated rules with specific values (curves, durations, scale). In a with/without test on a janky modal, it produced the same precise motion spec in both runs and caught the keyboard-dismissal rule the baseline missed, but the baseline also fixed every planted problem, so the gain is in precision rather than coverage.",
     "pros": [
       {
         "text": "Gives concrete values and a decision order instead of vague 'add delight' advice"
@@ -93,6 +93,9 @@
       },
       {
         "text": "Strong bias against unnecessary animation, which suits product UI"
+      },
+      {
+        "text": "In testing, both runs converged on the same specific motion spec, so its output is predictable"
       }
     ],
     "cons": [
@@ -104,6 +107,9 @@
       },
       {
         "text": "Opinionated: may conflict with an existing motion system"
+      },
+      {
+        "text": "In testing, the same task without the skill already fixed all 14 planted problems; the skill's gain was precision, not coverage"
       }
     ],
     "community": [],
@@ -112,6 +118,16 @@
         "level": "strong",
         "basis": "analysis",
         "note": "Concrete motion and interaction judgment (when to animate, easing, duration) that agents otherwise get wrong."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Modal review, 2 runs: fixed all 14 planted problems (as did the runs without it) and added specific, consistent motion values and an instant Escape dismissal. One scenario."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both runs produced the same motion spec and full coverage; two runs are too few to say more."
       },
       "easeOfUse": {
         "level": "strong",
@@ -130,12 +146,25 @@
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "Tested on one task, against the same task without the skill and with review-animations. Headless Claude Code (claude -p) on fixed tasks, run with and without the skill, two runs per variant, on 2026-12-22. Each run started in an empty scratch folder with a fresh config, all account skills and plugins disabled, hooks off, no MCP servers and no GitHub or cloud credentials. File tools only (Read, Write, Edit, Glob, Grep); the debugging task also allowed node and npm test. With-skill runs got the skill folder at its pinned commit plus its SKILL.md loaded as if the user had invoked it. Graded with an axe-core WCAG 2.2 AA scan, a check for sideways scrolling at 390px, the billing toggle by mouse and keyboard, checklists of planted problems, and Claude's own reading of the screenshots and diffs (not blind). Task files, outputs and grading are in docs/testing/2026-12-22/.",
+      "scenarios": [
+        "Task: review and fix a 'Delete project' confirmation modal with 14 planted motion and interaction problems (transition: all, a 300ms setTimeout before open and close, ease-in entrances, 600 to 800ms durations, animated top/width/height, scale(0) from the top-left corner, a bouncy overshoot on close, an animated 20px backdrop blur, slow scale-on-hover, no press feedback, no reduced-motion handling, no focus management, and an exit slower than the entrance).",
+        "All six runs, with and without either skill, found and fixed all 14. The task didn't separate the variants on coverage.",
+        "What the skill added: both skill runs made the Escape dismissal instant (keyboard actions shouldn't animate), which neither run without a skill did. Both used the same motion spec: cubic-bezier(0.23, 1, 0.32, 1), about 200ms in and 150ms out, scale from 0.96, a 0.97 press scale, and hover limited to fine pointers. Without the skill the values were generic and differed less purposefully between enter and exit.",
+        "What the runs without it did that the skill runs didn't: one added scroll locking, a guard against a drag that ends on the backdrop, and fixes for rapid double input. Coverage of non-motion issues was slightly broader without the skill.",
+        "Cost $0.21 to $0.32 per run, about the same as without the skill ($0.25 to $0.27). Its REVIEW.md was the shortest of the three variants (21 to 31 lines, as a before/after/why table)."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-22",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; output quality and reliability not assessed."
+      }
+    ]
   }
 }

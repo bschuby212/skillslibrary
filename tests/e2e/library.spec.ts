@@ -40,7 +40,8 @@ test.describe("library", () => {
   test("rows lead with verdict, rating meter, strength and limitation", async ({ page }) => {
     await page.goto("/skills");
     const first = rows(page).first();
-    await expect(first.getByRole("link", { name: "impeccable" })).toBeVisible();
+    // The default sort ranks by verdict, then by evidence: a tested skill leads.
+    await expect(first.getByRole("link", { name: "systematic-debugging" })).toBeVisible();
     await expect(first.getByText("Recommended")).toBeVisible();
     await expect(first.getByRole("img", { name: /ratings/i })).toBeVisible();
     await expect(first.getByText("Strength:")).toBeAttached();
@@ -84,9 +85,9 @@ test.describe("library", () => {
     await page.getByRole("button", { name: "Filters" }).click();
     // Nothing in the library is highly recommended yet, so that option can't be picked.
     await expect(page.getByRole("checkbox", { name: /^Highly recommended, 0 skills/ })).toHaveAttribute("aria-disabled", "true");
-    await page.getByRole("checkbox", { name: /^Tested, 2 skills/ }).click();
+    await page.getByRole("checkbox", { name: /^Tested, 6 skills/ }).click();
     await expect(page).toHaveURL(/eval=tested/);
-    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(6);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: /Filters/ })).toContainText("1");
 

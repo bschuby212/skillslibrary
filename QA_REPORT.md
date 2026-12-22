@@ -1,12 +1,30 @@
 # Quiver QA report
 
-**Date:** 2026-12-20
+**Date:** 2026-12-20, updated 2026-12-22
 **Scope:** the whole app after the recovery redesign: every route, the library data, the research and the automated tests.
 **Environment:** production build (`next build` and `next start`), Chromium through Playwright, Linux container.
 
 Read this report with the [requirements inventory](docs/requirements-inventory.md), which tracks every brief's requirements, and with the [research process](docs/research-process.md), which covers how skills were found and judged.
 
-## Changed since this report
+## Update of 2026-12-22
+
+What was tested this time, and with what evidence:
+
+| Area | What was done | Evidence |
+| --- | --- | --- |
+| Five skills, with and without | 20 headless Claude Code runs on four fixed tasks, two per variant, isolated from the repo, credentials and other skills | Outputs, grading and method in [docs/testing/2026-12-22](docs/testing/2026-12-22/README.md); results on each skill's page |
+| Skill pages | Missing evidence is now stated once, next to the verdict ("Not tested · No user feedback found"). Empty *Testing results* and *Community feedback* sections are left out instead of showing placeholders. A line about the research environment was removed from *Technical details*. | e2e: the detail test checks the line is shown, the empty sections are absent and the environment text is gone. Inspected at 1440px for an untested and a tested skill. |
+| X import | Fixed double decoding of HTML entities: a post containing the literal text `&lt;` came out as `<`. | Unit: two new `fetchXPost` tests against a sample oEmbed reply, with fetch stubbed |
+| Library sort | Six skills are now tested, so within a verdict they sort first. systematic-debugging now leads the default order. | e2e: row and filter tests updated (Tested: 6 skills) |
+
+**Checks:** `npm run validate` (42 skills, 0 errors, 0 warnings), `npm run typecheck`, `npm test` (52 passed), `npm run build` and `npm run test:e2e` (57 passed, including 22 axe scans) all pass.
+
+**Still not tested, and why:**
+- **X import, live:** X's hosts are blocked from this environment.
+- **Community feedback, and stars, forks and issues:** Reddit, Hacker News and X are blocked, and the GitHub API only reaches this repository.
+- **Native skills on Xcode, and a screen-reader pass:** no Mac or screen reader was attached.
+
+## Changed since the 2026-12-20 audit
 
 - **Discover removed** at your request. The page, its data and its add/dismiss actions are gone, and `/discover` redirects to the library. The 24 candidates and their reasons are kept in [docs/research-process.md](docs/research-process.md) under *Considered, not added*. Alternatives that pointed only at Discover candidates were dropped from four skills.
 - **Test counts:** 57 end-to-end tests, down from 59. The two axe scans of `/discover` are gone, and the Discover test was replaced by a redirect test. The 50 unit tests are unchanged, and all pass.
@@ -141,14 +159,26 @@ All 66 sources were checked by a script against fresh clones of their repositori
 
 | Skill | What ran | Result |
 | --- | --- | --- |
-| Impeccable (`pbakaus/impeccable`) | Its deterministic anti-pattern detector, in a sandbox with an empty environment, on 40 files of Quiver's own source | 0 anti-patterns, 1 accurate advisory. The agent-side critique and polish commands were not run. |
+| Impeccable (`pbakaus/impeccable`) | Its deterministic anti-pattern detector, in a sandbox with an empty environment, on 40 files of Quiver's own source | 0 anti-patterns, 1 accurate advisory. The agent-side critique and polish commands were not run on 2026-12-20; see below. |
 | Skill scanner (`getsentry/skills`) | Its scanner against a planted malicious skill and against Impeccable | Caught the prompt injection. Missed `curl \| bash` and an `~/.ssh` read written in prose. Gave 3 false positives on Impeccable. |
+
+### Executed on 2026-12-22: with and without the skill
+
+Headless Claude Code, two runs per variant, on fixed tasks. Full results: [docs/testing/2026-12-22](docs/testing/2026-12-22/README.md).
+
+| Skill | Task | Result |
+| --- | --- | --- |
+| frontend-design | Build a pricing page | Both runs passed axe and had no sideways scrolling at 390px. Both runs without a skill failed both checks. One run still invented a claim. |
+| impeccable | Build a pricing page; critique and fix a flawed one | The least templated pages and most structured critiques, with small contrast or overflow misses in 3 of 4 pages. About twice the cost. Its scripts didn't run: shell access was off. |
+| emil-design-eng | Fix a janky modal | All 14 planted problems fixed, as without a skill. It added a consistent motion spec and an instant Escape dismissal. |
+| review-animations | Fix a janky modal | Same coverage and values as emil-design-eng, plus a structured verdict. |
+| systematic-debugging | Find a seeded bug | Correct fix and regression tests, but the runs without the skill did equally well. |
 
 ### Not independently tested
 
-The other 40 skills received an instruction-level review only, and say so: "Not executed: instruction-level review".
+The other 36 skills received an instruction-level review only, and their pages say "Not tested".
 
-- **Why:** comparing a skill with and without it needs a coding agent to run real tasks. This environment can't drive one.
+- **Why:** on 2026-12-20 no coding agent could be run. On 2026-12-22 one could, and the five most-used design and engineering skills were tested first.
 - **Consequence:** output quality and reliability stay *Not assessed* for these skills. The validator refuses those two ratings without a tested or community basis.
 - **SwiftUI and Expo skills:** these would need Xcode or a simulator, and neither is available here.
 
@@ -169,7 +199,7 @@ None was collected. Reddit, X and the GitHub API (issues, discussions, stars) ar
   - Category tabs are buttons with `aria-current`.
   - Every detail section is a labelled region.
 - **Motion:** the hero shader shows a still frame when reduced motion is requested.
-- **Not done:** a screen-reader pass with VoiceOver or NVDA, which isn't available here.
+- **Not done:** a screen-reader pass with VoiceOver or NVDA, which wasn't available on either date.
 
 ## Performance
 
@@ -214,8 +244,8 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 ## Remaining limitations
 
-- **No community evidence and no GitHub stars, forks or issue data.** This needs network access to Reddit, X and the GitHub API. Maintenance ratings use git history instead.
-- **No skill is rated "Highly recommended".** That verdict would claim proven value, and 40 skills have only an instruction-level review while the other 2 were only partly executed. This is my judgment, not a rule the validator enforces.
+- **No community evidence and no GitHub stars, forks or issue data.** This needs network access to Reddit, X and the GitHub API, which was still blocked on 2026-12-22. Maintenance ratings use git history instead.
+- **No skill is rated "Highly recommended".** That verdict would claim proven value. 36 skills have only an instruction-level review, and the 6 tested ones were tested on one or two tasks each. This is my judgment, not a rule the validator enforces.
 - **X import is unverified live.** The X endpoint is blocked here.
 - **No loading skeleton.** Pages render from local files quickly. A route-level skeleton caused soft 404s, so it was removed.
 - **Single user, file-backed.** Edits write to the repository's files, which suits a personal library in git. Deploying it for several people would need a database.
@@ -223,7 +253,9 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 ## Recommended next steps
 
-1. **Run the with/without comparisons** for the most-used skills (Frontend Design, Impeccable, Superpowers' planning and debugging, Emil Kowalski). Use an agent on a fixed set of tasks. This would rate output quality and reliability properly.
+1. **Extend the with/without tests:**
+   - Give each tested skill a second, harder task. The modal and debugging tasks were solved without any skill.
+   - Test brainstorming, writing-plans, vercel-react-best-practices, web-design-guidelines and ui-ux-pro-max.
 2. **Collect community feedback** once Reddit, X and the GitHub API are reachable. Record links and quotes only from real posts.
 3. **Add a scheduled refresh** that runs `refresh:stats` and `validate` and opens a pull request with any changes, if you want ongoing upkeep.
 4. **Do a screen-reader pass** on the detail page and the filters menu.

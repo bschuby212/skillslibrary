@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects</title>
+<style>
+  :root {
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ease-in: cubic-bezier(.4, 0, 1, 1);
+  }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 40px; background: #f6f6f7; color: #1c1c1f; }
+  body:has(dialog[open]) { overflow: hidden; }
+
+  /* Buttons: fast, specific transitions; subtle hover; tactile press; visible focus */
+  .btn { border: 1px solid #d4d4d8; background: #fff; color: #1c1c1f; padding: 10px 16px; border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer;
+         transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 100ms ease-out; }
+  .btn:hover { background: #f4f4f5; }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .btn-danger:hover { background: #b91c1c; border-color: #b91c1c; }
+
+  /* Dialog: native <dialog> handles centering, top layer, focus trap, inert page */
+  .modal { width: min(420px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 14px; background: #fff; color: inherit;
+           box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .modal-body { padding: 24px; }
+  .modal h2 { margin: 0 0 8px; font-size: 18px; }
+  .modal p { margin: 0 0 24px; color: #52525b; font-size: 14px; line-height: 1.5; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .modal::backdrop { background: rgba(0,0,0,.5); }
+
+  /* Enter: quick ease-out, compositor-only properties (opacity + transform) */
+  .modal[open] { animation: modal-in 200ms var(--ease-out); }
+  .modal[open]::backdrop { animation: fade-in 200ms var(--ease-out); }
+  /* Exit: shorter than enter, ease-in, no overshoot */
+  .modal.closing { animation: modal-out 140ms var(--ease-in) forwards; }
+  .modal.closing::backdrop { animation: fade-out 140ms var(--ease-in) forwards; }
+
+  @keyframes modal-in  { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+  @keyframes modal-out { to   { opacity: 0; transform: scale(.98); } }
+  @keyframes fade-in   { from { opacity: 0; } }
+  @keyframes fade-out  { to   { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn:active { transition: none; transform: none; }
+    @keyframes modal-in  { from { opacity: 0; } }
+    @keyframes modal-out { to   { opacity: 0; } }
+  }
+</style>
+</head>
+<body>
+  <h1>Projects</h1>
+  <p>Marketing site redesign</p>
+  <button class="btn btn-danger" id="open" aria-haspopup="dialog">Delete project</button>
+
+  <dialog class="modal" id="modal" aria-labelledby="t" aria-describedby="d">
+    <div class="modal-body">
+      <h2 id="t">Delete "Marketing site redesign"?</h2>
+      <p id="d">This permanently deletes the project, its files and its history. This can't be undone.</p>
+      <div class="actions">
+        <button class="btn" id="cancel" autofocus>Cancel</button>
+        <button class="btn btn-danger" id="confirm">Delete project</button>
+      </div>
+    </div>
+  </dialog>
+
+<script>
+  const modal = document.getElementById('modal');
+  let closing = false;
+
+  function open() {
+    if (closing) { closing = false; modal.classList.remove('closing'); return; } // reopen mid-exit
+    if (modal.open) return;
+    modal.showModal(); // focuses Cancel (autofocus) — safe default for a destructive action
+  }
+
+  function close() {
+    if (!modal.open || closing) return;
+    closing = true;
+    modal.classList.add('closing');
+    const anims = modal.getAnimations();
+    Promise.all(anims.map(a => a.finished)).catch(() => {}).then(() => {
+      if (!closing) return;           // reopened during exit
+      closing = false;
+      modal.classList.remove('closing');
+      modal.close();                  // returns focus to the opener
+    });
+  }
+
+  document.getElementById('open').addEventListener('click', open);
+  document.getElementById('cancel').addEventListener('click', close);
+  document.getElementById('confirm').addEventListener('click', () => {
+    if (!modal.open || closing) return;
+    close();
+    console.log('deleted');
+  });
+
+  // Escape: native dialog fires 'cancel'; intercept so the exit animation runs.
+  modal.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+
+  // Backdrop click: only when the press both started and ended outside the panel,
+  // so drag-selecting text inside the dialog doesn't dismiss it.
+  let downOnBackdrop = false;
+  modal.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === modal; });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal && downOnBackdrop) close();
+    downOnBackdrop = false;
+  });
+</script>
+</body>
+</html>

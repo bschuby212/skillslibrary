@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 40px; background: #f6f6f7; color: #1c1c1f; }
+  .btn { border: 1px solid #d4d4d8; background: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 400ms ease; }
+  .btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+  .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0); backdrop-filter: blur(0px); display: none; transition: all 800ms ease-in; }
+  .backdrop.open { background: rgba(0,0,0,.5); backdrop-filter: blur(20px); }
+  .modal { position: fixed; left: 50%; top: -400px; width: 0; height: 0; overflow: hidden; margin-left: -210px; background: #fff; border-radius: 14px; padding: 0; box-shadow: 0 20px 60px rgba(0,0,0,.3); transform: scale(0); transform-origin: top left; transition: all 600ms ease-in; }
+  .modal.open { top: 30vh; width: 420px; height: 210px; padding: 24px; transform: scale(1); }
+  .modal.closing { transition: all 700ms cubic-bezier(.68,-0.6,.32,1.6); top: -400px; transform: scale(0); }
+  .modal h2 { margin: 0 0 8px; font-size: 18px; }
+  .modal p { margin: 0 0 24px; color: #52525b; font-size: 14px; line-height: 1.5; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+  <h1>Projects</h1>
+  <p>Marketing site redesign</p>
+  <button class="btn btn-danger" id="open">Delete project</button>
+
+  <div class="backdrop" id="backdrop"></div>
+  <div class="modal" id="modal" role="dialog" aria-labelledby="t">
+    <h2 id="t">Delete "Marketing site redesign"?</h2>
+    <p>This permanently deletes the project, its files and its history. This can't be undone.</p>
+    <div class="actions">
+      <button class="btn" id="cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm">Delete project</button>
+    </div>
+  </div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const backdrop = document.getElementById('backdrop');
+  function open() {
+    setTimeout(() => {
+      backdrop.style.display = 'block';
+      requestAnimationFrame(() => { backdrop.classList.add('open'); modal.classList.add('open'); });
+    }, 300);
+  }
+  function close() {
+    setTimeout(() => {
+      modal.classList.add('closing');
+      backdrop.classList.remove('open');
+      setTimeout(() => { modal.classList.remove('open', 'closing'); backdrop.style.display = 'none'; }, 800);
+    }, 300);
+  }
+  document.getElementById('open').onclick = open;
+  document.getElementById('cancel').onclick = close;
+  document.getElementById('confirm').onclick = () => { close(); console.log('deleted'); };
+  backdrop.onclick = close;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>

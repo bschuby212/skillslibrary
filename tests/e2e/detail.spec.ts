@@ -7,20 +7,25 @@ const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
 
 test.describe("skill detail", () => {
   test("shows verdict, ratings, pros and cons with honest disclosure", async ({ page }) => {
-    await page.goto("/skills/frontend-design");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("frontend-design");
+    await page.goto("/skills/brainstorming");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("brainstorming");
 
     const evaluation = page.getByRole("region", { name: "Evaluation" });
     await expect(evaluation.getByText("Recommended").first()).toBeVisible();
     await expect(evaluation.getByText("Analysis only").first()).toBeVisible();
     // Results can't be judged from instructions, so these stay unrated.
-    await expect(evaluation.getByText("Needs an executed test or independent user reports").first()).toBeVisible();
+    await expect(evaluation.getByText("Rated only from a test or user reports").first()).toBeVisible();
+    // Missing evidence is stated once, next to the verdict.
+    await expect(evaluation.getByText(/Not tested · No user feedback found/)).toBeVisible();
     await expect(page.getByRole("link", { name: "How ratings work" })).toHaveAttribute("href", "/guide#ratings");
 
     await expect(page.getByRole("heading", { name: "Pros", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Cons", exact: true })).toBeVisible();
-    await expect(page.getByText(/No independent user feedback has been found yet, so these points are Claude’s own assessment/)).toBeVisible();
-    await expect(page.getByText("Not executed: instruction-level review")).toBeVisible();
+    await expect(page.getByText(/These points are Claude’s own assessment, not user feedback/)).toBeVisible();
+    // Empty sections are left out rather than filled with placeholders.
+    await expect(page.getByRole("region", { name: "Testing results" })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Community feedback" })).toHaveCount(0);
+    await expect(page.getByText(/research environment/)).toHaveCount(0);
     await expect(page.getByText(/Counted from git history/)).toBeVisible();
   });
 

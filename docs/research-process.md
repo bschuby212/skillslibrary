@@ -67,6 +67,47 @@ When asked to refresh:
 4. Re-check community sources for new reports.
 5. When a verdict changes, keep the old one: the edit form's "Re-evaluated today" appends to the evaluation history instead of overwriting it.
 
+## Pass of 2026-12-22
+
+Scope: the blocked work from the 2026-12-20 pass, from the same kind of cloud environment. Most of it was blocked again. What ran was independent testing.
+
+### What was checked
+
+- **With/without tests of five skills,** in headless Claude Code (`claude -p`). Each ran on fixed tasks, two runs per variant, with no skills, hooks, MCP servers or credentials loaded except the one under test:
+  - frontend-design and impeccable: build a pricing page
+  - impeccable: critique and fix a flawed pricing page
+  - emil-design-eng and review-animations: fix a janky modal
+  - systematic-debugging: find a seeded bug
+
+  Method, task briefs, every output and the grading are in [docs/testing/2026-12-22](testing/2026-12-22/README.md). Output quality and reliability for these five are now rated from those tests, at Adequate: one task per skill, two runs each, isn't enough for Strong.
+- **Skill sources re-cloned at their pinned commits:**
+  - anthropics/skills
+  - pbakaus/impeccable
+  - emilkowalski/skills
+  - obra/superpowers
+
+  They were cloned read-only into a scratch folder, nothing was pushed or changed there, and only the five tested skills' folders were used.
+
+### Verdicts
+
+No verdict changed. All five stay Recommended, with rationales, pros, cons and ratings updated from the tests and the earlier verdicts kept in each skill's history. In short:
+- **frontend-design and impeccable:** produced less templated pages than the agent without a skill, and fewer accessibility and phone-layout failures.
+- **emil-design-eng and review-animations:** added precision, not coverage. The baseline also fixed every planted motion problem.
+- **systematic-debugging:** showed no gain on a bug the baseline also solved.
+
+### What could not be checked
+
+- **The two X posts you shared:**
+  - stopslopai status 2134616832988348705
+  - saurra3h status 2134553913915547839
+
+  This environment's network refuses x.com, publish.twitter.com and the other X hosts, web search didn't index either post, and two requests to allow the hosts were refused by the environment service. Nothing was added from them. `hardikpandya/stop-slop` exists on GitHub, but whether either post points to it is unconfirmed, so it wasn't added.
+- **X import, live:** blocked for the same reason. The importer's parsing is covered by a unit test against a sample oEmbed reply instead, and a bug found while reading it is fixed: entities were decoded twice.
+- **Stars, forks and open issues:** this session's GitHub API access covers only this repository. Public repositories can be cloned, but their API data can't be read, and attaching one with credentials needs push access. `npm run refresh:stats` therefore wasn't run. Run it on your own machine with `GITHUB_TOKEN=$(gh auth token)`.
+- **Community feedback:** Reddit and Hacker News are refused too, and X is blocked. No feedback was collected, and none was written in its place.
+- **Native skills:** no Mac or Xcode was attached, so swiftui-expert-skill, ios-design-guidelines and expo-native-ui are still instruction-reviewed only.
+- **Screen-reader pass:** no VoiceOver or NVDA was available. Automated axe scans still pass.
+
 ## Pass of 2026-12-20
 
 Scope: the 32 repositories you listed, plus five found while researching them.

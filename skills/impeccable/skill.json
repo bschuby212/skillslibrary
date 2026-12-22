@@ -89,7 +89,7 @@
   "evaluation": {
     "type": "tested",
     "recommendation": "recommended",
-    "rationale": "The detector ran cleanly and its one finding was accurate, and the playbooks are specific and well organised. The agent-side critique and polish commands were not executed, so the core claim (better UI) is still unverified here.",
+    "rationale": "The detector ran cleanly in the first test. In a with/without test of the playbooks on two pricing-page tasks, it produced the most distinctive and best-structured work of any variant, but it costs about twice as much, still left small layout misses and added things the brief didn't ask for. Its scripts were not run in the second test.",
     "pros": [
       {
         "text": "Precise sub-commands map to real design moves instead of vague prompts"
@@ -102,6 +102,9 @@
       },
       {
         "text": "Very actively maintained: last commit 2026-12-19"
+      },
+      {
+        "text": "In testing, built the least templated pages and the most structured critiques of any variant"
       }
     ],
     "cons": [
@@ -112,10 +115,10 @@
         "text": "Detector needs a downloaded native binary; offline installs need the npm platform package"
       },
       {
-        "text": "Agent playbooks were not tested end-to-end here"
+        "text": "Overlaps heavily with frontend-design and hallmark"
       },
       {
-        "text": "Overlaps heavily with frontend-design and hallmark"
+        "text": "In testing it cost about twice as much per task, and twice added features or labels the brief didn't ask for (a seat calculator, a 'Recommended' badge)"
       }
     ],
     "community": [],
@@ -128,12 +131,12 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Only the detector ran: on 40 files of Quiver's source it reported 0 anti-patterns and 1 accurate advisory. Agent playbook output was not tested."
+        "note": "Two tasks, 2 runs each: the most distinctive builds and the most structured critiques, with fewer layout failures than without it, but small contrast or overflow misses in 3 of 4 pages and some scope creep. Detector: accurate on a 2026-12-20 scan."
       },
       "reliability": {
         "level": "adequate",
         "basis": "tested",
-        "note": "Ran cleanly once its checksum-verified native binary was installed; a single test session, so consistency over time is unknown."
+        "note": "All four playbook runs completed and followed the skill's own fallback when its scripts couldn't run; the detector ran cleanly in the earlier test. Too few runs to say more."
       },
       "easeOfUse": {
         "level": "adequate",
@@ -153,15 +156,26 @@
     },
     "testing": {
       "executed": true,
-      "summary": "Partial execution. The skill's deterministic detector (the `npx impeccable detect` engine, binary v0.1.51 verified against the checksum pinned in the repo) was run in an isolated sandbox with an empty environment against a copy of Quiver's own source. The agent-facing playbooks (critique, polish, audit and so on) were not executed, and no with/without comparison of generated UI was run.",
+      "summary": "Second test, 2026-12-22: the agent playbooks, with and without the skill, on two tasks (build a pricing page from a fixed brief; critique and fix a deliberately flawed pricing page). Shell access was off for safety, so the skill's launcher, detector and screenshot steps couldn't run; every run said so and fell back to reading the source, as the skill instructs. The first test, on 2026-12-20, ran only the detector. Headless Claude Code (claude -p) on fixed tasks, run with and without the skill, two runs per variant, on 2026-12-22. Each run started in an empty scratch folder with a fresh config, all account skills and plugins disabled, hooks off, no MCP servers and no GitHub or cloud credentials. File tools only (Read, Write, Edit, Glob, Grep); the debugging task also allowed node and npm test. With-skill runs got the skill folder at its pinned commit plus its SKILL.md loaded as if the user had invoked it. Graded with an axe-core WCAG 2.2 AA scan, a check for sideways scrolling at 390px, the billing toggle by mouse and keyboard, checklists of planted problems, and Claude's own reading of the screenshots and diffs (not blind). Task files, outputs and grading are in docs/testing/2026-12-22/.",
       "scenarios": [
         "Scanned 40 .css/.ts/.tsx files of Quiver's source: 0 anti-patterns, 1 advisory (a decorative two-axis hairline grid background, flagged as a common generated-UI tell). The finding was accurate: the grid was decorative.",
         "The tool states that source-only scans skip rules needing a parsed page (contrast, tiny text), so a clean result is an undercount. It was honest about this in its own output.",
-        "The CLI tried to download its native binary at first run; with no network it failed with a clear message naming the npm package to install instead."
+        "The CLI tried to download its native binary at first run; with no network it failed with a clear message naming the npm package to install instead.",
+        "Build (2 runs): the most distinctive pages of any variant, a navy-and-yellow 'price list' in one run and a twelve-month wall planner in the other, against two near-identical template pages without a skill. Accessibility was close to clean: one run had 1 contrast failure and 14px of sideways scrolling on a phone from a decorative stamp, the other 0 axe violations and 9px. Both runs without the skill failed contrast (8 and 17 elements) and scrolled 89 to 149px sideways.",
+        "Build: both runs added a seat calculator the brief didn't ask for. Neither invented a claim, where both runs without the skill added an unsupported 'Most popular' badge.",
+        "Critique (2 runs): found all 13 planted problems, as did both runs without the skill. The critique was more structured (a heuristic score, a 'design specificity' verdict, P0 to P3 severity, a list of every change). One run replaced the visual identity outright and added a 'Recommended' label to Pro, a new claim the run without the skill deliberately avoided; that page also kept 1 contrast failure and 101px of sideways scrolling. The other run's page passed every automated check. Without the skill, both pages had 0 axe violations but scrolled 124 to 144px sideways.",
+        "Cost and time: $0.65 to $1.01 and 2 to 4.5 minutes per run, about twice the runs without the skill ($0.36 to $0.42, under 2 minutes)."
       ],
-      "date": "2026-12-20"
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-22",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "tested",
+        "recommendation": "recommended",
+        "note": "Detector executed on Quiver's source (0 anti-patterns, 1 accurate advisory); agent playbooks not tested."
+      }
+    ]
   }
 }

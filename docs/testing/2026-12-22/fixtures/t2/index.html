@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ledgerly Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: Inter, sans-serif; margin: 0; background: #ffffff; color: #333; text-align: center; }
+  .container { width: 1100px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, #6a5cff 0%, #b44cff 50%, #ff4cd2 100%); padding: 90px 0; color: white; }
+  .hero h1 { font-size: 56px; font-weight: 800; background: linear-gradient(90deg,#fff,#ffd6f8); -webkit-background-clip: text; color: transparent; margin: 0; }
+  .hero p { font-size: 20px; opacity: .85; }
+  .cards { display: flex; gap: 24px; margin: 60px 0; }
+  .card { flex: 1; border-radius: 24px; padding: 32px; box-shadow: 0 10px 40px rgba(106,92,255,.25); background: #fff; }
+  .card h3 { font-size: 22px; }
+  .price { font-size: 44px; font-weight: 800; background: linear-gradient(90deg,#6a5cff,#ff4cd2); -webkit-background-clip: text; color: transparent; }
+  .muted { color: #b8b8c6; font-size: 14px; }
+  .card ul { list-style: none; padding: 0; font-size: 11px; color: #a0a0b0; line-height: 2; }
+  button { background: linear-gradient(90deg,#6a5cff,#ff4cd2); border: 0; color: #fff; padding: 14px 28px; border-radius: 999px; font-size: 15px; cursor: pointer; outline: none; }
+  .toggle { display: inline-flex; background: #eee; border-radius: 999px; padding: 4px; cursor: pointer; }
+  .toggle div { padding: 8px 18px; border-radius: 999px; font-size: 14px; }
+  .toggle .on { background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; color: #a0a0b0; }
+  td, th { padding: 12px; border-bottom: 1px solid #f1f1f5; }
+  .faq-q { padding: 18px; font-weight: 600; cursor: pointer; border-bottom: 1px solid #f1f1f5; }
+  .faq-a { display: none; padding: 0 18px 18px; color: #b8b8c6; }
+  .final { background: linear-gradient(135deg, #6a5cff 0%, #b44cff 50%, #ff4cd2 100%); color: #fff; padding: 70px 0; margin-top: 60px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="container">
+    <h1>Simple, transparent pricing ✨</h1>
+    <p>Supercharge your bookkeeping with the power of Ledgerly 🚀</p>
+    <div class="toggle" onclick="toggleBilling()">
+      <div id="m" class="on">Monthly</div><div id="y">Annual (save 20%)</div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="cards">
+    <div class="card">
+      <h3>🌱 Free</h3>
+      <div class="price">$0</div><div class="muted">forever</div>
+      <ul><li>✅ 1 user</li><li>✅ 20 invoices/month</li><li>✅ Bank sync for 1 account</li><li>✅ Email support</li></ul>
+      <button>Click here</button>
+    </div>
+    <div class="card">
+      <h3>⚡ Pro</h3>
+      <div class="price">$12</div><div class="muted">per month</div>
+      <ul><li>✅ 1 user</li><li>✅ Unlimited invoices</li><li>✅ Bank sync for 5 accounts</li><li>✅ Recurring invoices</li><li>✅ Tax estimates</li><li>✅ Priority email support</li></ul>
+      <button>Click here</button>
+    </div>
+    <div class="card">
+      <h3>🚀 Team</h3>
+      <div class="price">$29</div><div class="muted">per seat / month</div>
+      <ul><li>✅ Everything in Pro</li><li>✅ Up to 25 seats</li><li>✅ Shared client list</li><li>✅ Approval workflows</li><li>✅ Audit log</li><li>✅ Phone support</li></ul>
+      <button>Click here</button>
+    </div>
+  </div>
+  <h2>Compare plans</h2>
+  <table>
+    <tr><th></th><th>Free</th><th>Pro</th><th>Team</th></tr>
+    <tr><td>Users</td><td>1</td><td>1</td><td>Up to 25</td></tr>
+    <tr><td>Invoices</td><td>20/month</td><td>Unlimited</td><td>Unlimited</td></tr>
+    <tr><td>Bank accounts</td><td>1</td><td>5</td><td>5</td></tr>
+    <tr><td>Recurring invoices</td><td>—</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Tax estimates</td><td>—</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Approval workflows</td><td>—</td><td>—</td><td>✅</td></tr>
+    <tr><td>Audit log</td><td>—</td><td>—</td><td>✅</td></tr>
+    <tr><td>Support</td><td>Email</td><td>Priority email</td><td>Phone</td></tr>
+  </table>
+  <h2>FAQ</h2>
+  <div class="faq-q" onclick="this.nextElementSibling.style.display='block'">Can I switch plans later?</div>
+  <div class="faq-a">Yes. Changes are prorated.</div>
+  <div class="faq-q" onclick="this.nextElementSibling.style.display='block'">Do you offer refunds?</div>
+  <div class="faq-a">Full refund within 30 days.</div>
+  <div class="faq-q" onclick="this.nextElementSibling.style.display='block'">Is my financial data secure?</div>
+  <div class="faq-a">Bank-level encryption, and bank access is read-only.</div>
+  <div class="faq-q" onclick="this.nextElementSibling.style.display='block'">Do you support multiple currencies?</div>
+  <div class="faq-a">Yes, 40+ currencies.</div>
+</div>
+<div class="final">
+  <h2>Ready to get started? 🎉</h2>
+  <button>Click here</button>
+</div>
+<script>
+  function toggleBilling() {
+    document.getElementById('m').classList.toggle('on');
+    document.getElementById('y').classList.toggle('on');
+  }
+</script>
+</body>
+</html>

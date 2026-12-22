@@ -83,9 +83,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-20",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Short, well-structured guidance that targets a real failure mode (generic UI). Value depends on the model following taste-level instructions, which can't be confirmed without side-by-side tests.",
+    "rationale": "In a with/without test on a pricing page, both skill runs passed the accessibility and phone-layout checks that both runs without it failed, and they looked less templated. It was one task with two runs each, and the skill didn't stop an invented claim, so it stays Recommended rather than Highly recommended.",
     "pros": [
       {
         "text": "Directly targets the generic, templated look that AI-built UI tends to have"
@@ -95,6 +95,9 @@
       },
       {
         "text": "No dependencies and only 71 lines, so it costs little context"
+      },
+      {
+        "text": "In testing, its pages passed axe and the 390px layout check in both runs, where the same task without it failed both"
       }
     ],
     "cons": [
@@ -106,6 +109,9 @@
       },
       {
         "text": "No concrete tokens, scales or accessibility checks"
+      },
+      {
+        "text": "Didn't stop an invented claim in testing ('Most freelancers pick Pro') despite a brief that forbade invented statistics"
       }
     ],
     "community": [],
@@ -114,6 +120,16 @@
         "level": "strong",
         "basis": "analysis",
         "note": "Moves generated UI away from templated defaults; applies to almost every interface task."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Pricing-page build, 2 runs each: no accessibility or phone-layout failures with the skill, both runs without it failed; more distinctive layout. One scenario only, and one run still invented a claim."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both runs met the brief and passed the automated checks; two runs are too few to say more."
       },
       "easeOfUse": {
         "level": "strong",
@@ -132,12 +148,25 @@
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "Tested on one task: build a pricing page for a fictional bookkeeping app from a fixed content brief (three plans, monthly/annual toggle, comparison table, FAQ, final call to action), as a single HTML file. Headless Claude Code (claude -p) on fixed tasks, run with and without the skill, two runs per variant, on 2026-12-22. Each run started in an empty scratch folder with a fresh config, all account skills and plugins disabled, hooks off, no MCP servers and no GitHub or cloud credentials. File tools only (Read, Write, Edit, Glob, Grep); the debugging task also allowed node and npm test. With-skill runs got the skill folder at its pinned commit plus its SKILL.md loaded as if the user had invoked it. Graded with an axe-core WCAG 2.2 AA scan, a check for sideways scrolling at 390px, the billing toggle by mouse and keyboard, checklists of planted problems, and Claude's own reading of the screenshots and diffs (not blind). Task files, outputs and grading are in docs/testing/2026-12-22/.",
+      "scenarios": [
+        "Accessibility and layout: both skill runs had 0 axe violations and no sideways scrolling on a 390px phone. Both runs without the skill failed colour contrast (8 and 17 elements) and scrolled sideways on phones (by 149px and 89px), because the comparison table's scroll wrapper didn't contain it.",
+        "Look: the two runs without the skill came out almost identical (cream background, centred green serif headline, three cards with a 'Most popular' badge). The skill runs were more specific to the brief, with a left-aligned headline and the plans set out as one ruled ledger sheet, though they kept a similar green-and-paper palette.",
+        "Invented claims: the brief said not to invent statistics. One skill run added 'Most freelancers pick Pro'; both runs without the skill added a 'Most popular' badge. Neither is supported by the brief.",
+        "Billing toggle worked by mouse and keyboard in all four runs. Cost per run was about the same with and without the skill ($0.35 to $0.37 against $0.41 to $0.42), at 85 to 102 seconds.",
+        "Not covered: restyling an existing product, or working inside an established design system, where its push for aesthetic risk could clash."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-22",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; output quality and reliability not assessed."
+      }
+    ]
   }
 }

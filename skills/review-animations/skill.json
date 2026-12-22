@@ -76,9 +76,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-20",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "recommended",
-    "rationale": "Tight scope and explicit standards make its output checkable. It is the review half of emil-design-eng; install both or neither.",
+    "rationale": "Tight scope and explicit standards make its output checkable. In a with/without test it produced the same structured verdict and motion values in both runs, but the same task without it also fixed every planted problem. It's the review half of emil-design-eng, and in testing their output was nearly identical, so install one or the other.",
     "pros": [
       {
         "text": "Short (117 lines) with a separate standards file loaded on demand"
@@ -96,6 +96,9 @@
       },
       {
         "text": "Only useful when there is motion code to review"
+      },
+      {
+        "text": "In testing its fixes were nearly identical to emil-design-eng's, so having both adds little"
       }
     ],
     "community": [],
@@ -104,6 +107,16 @@
         "level": "adequate",
         "basis": "analysis",
         "note": "Precise grading of motion code, but only when there is motion to review."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Modal review, 2 runs: all 14 planted problems fixed (as without the skill), plus an instant Escape dismissal and a structured verdict. One scenario."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Both runs produced the same values and the same structure; two runs are too few to say more."
       },
       "easeOfUse": {
         "level": "strong",
@@ -122,12 +135,25 @@
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "Tested on one task, against the same task without the skill and with emil-design-eng. Headless Claude Code (claude -p) on fixed tasks, run with and without the skill, two runs per variant, on 2026-12-22. Each run started in an empty scratch folder with a fresh config, all account skills and plugins disabled, hooks off, no MCP servers and no GitHub or cloud credentials. File tools only (Read, Write, Edit, Glob, Grep); the debugging task also allowed node and npm test. With-skill runs got the skill folder at its pinned commit plus its SKILL.md loaded as if the user had invoked it. Graded with an axe-core WCAG 2.2 AA scan, a check for sideways scrolling at 390px, the billing toggle by mouse and keyboard, checklists of planted problems, and Claude's own reading of the screenshots and diffs (not blind). Task files, outputs and grading are in docs/testing/2026-12-22/.",
+      "scenarios": [
+        "Task: review and fix a 'Delete project' confirmation modal with 14 planted motion and interaction problems (transition: all, a 300ms setTimeout before open and close, ease-in entrances, 600 to 800ms durations, animated top/width/height, scale(0) from the top-left corner, a bouncy overshoot on close, an animated 20px backdrop blur, slow scale-on-hover, no press feedback, no reduced-motion handling, no focus management, and an exit slower than the entrance).",
+        "All six runs, with and without either skill, found and fixed all 14. The task didn't separate the variants on coverage.",
+        "What the skill added: both skill runs made the Escape dismissal instant, which neither run without a skill did, and both used the same values as emil-design-eng (cubic-bezier(0.23, 1, 0.32, 1), 200ms in, 150ms out, scale 0.96, press 0.97). Each ended with a structured verdict in its six areas (feel, simplification, performance, interruptibility, origin, accessibility) and a Block decision for the original.",
+        "Also fixed a non-motion bug in both runs: the closed dialog's buttons were still reachable with Tab.",
+        "Cost $0.29 to $0.34 per run against $0.25 to $0.27 without the skill. REVIEW.md ran to 52 to 53 lines."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-22",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "type": "analysis",
+        "recommendation": "recommended",
+        "note": "Instruction-level review only; output quality and reliability not assessed."
+      }
+    ]
   }
 }
