@@ -204,11 +204,12 @@ async function resolveShortLink(href: string): Promise<string> {
 }
 
 function decodeEntities(value: string): string {
+  // &amp; goes last, so text that literally contains "&lt;" isn't decoded twice.
   return value
-    .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/&mdash;/g, "—");
+    .replace(/&mdash;/g, "—")
+    .replace(/&amp;/g, "&");
 }

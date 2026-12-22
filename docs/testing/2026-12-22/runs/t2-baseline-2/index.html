@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Ledgerly</title>
+<meta name="description" content="Ledgerly pricing: Free, Pro and Team plans for freelancers and small teams.">
+<style>
+  :root {
+    --brand: #5b4bf0;
+    --brand-dark: #4434c9;
+    --ink: #1c1b2e;
+    --ink-2: #4a4960;      /* 8.6:1 on white */
+    --line: #e3e2ee;
+    --bg-soft: #f6f5fc;
+    --focus: #ffb703;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: #fff;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  a { color: var(--brand-dark); }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip-link { position: absolute; left: 12px; top: -48px; background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+  .skip-link:focus { top: 12px; }
+
+  /* Hero — darker gradient so white text passes AA everywhere */
+  .hero {
+    background: linear-gradient(135deg, #3f31c4 0%, #6a2bb8 55%, #9c2483 100%);
+    color: #fff;
+    padding: 72px 0 64px;
+    text-align: center;
+  }
+  .brand { font-weight: 700; font-size: 1.125rem; letter-spacing: .02em; margin: 0 0 32px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; }
+  .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 40ch; margin: 16px auto 32px; }
+
+  /* Billing toggle */
+  .billing { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px; border: 0; margin: 0; }
+  .billing legend { padding: 0; }
+  .billing button {
+    font: inherit; font-size: .95rem; font-weight: 600;
+    background: transparent; color: #fff; border: 0; border-radius: 999px;
+    padding: 10px 20px; cursor: pointer; min-height: 44px;
+  }
+  .billing button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .billing button:focus-visible { outline-color: var(--focus); }
+  .save { font-weight: 700; }
+
+  /* Plan cards */
+  .plans { padding: 56px 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; list-style: none; padding: 0; margin: 24px 0 0; }
+  .card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; background: #fff;
+    box-shadow: 0 4px 16px rgba(40,30,120,.06);
+  }
+  .card h3 { font-size: 1.5rem; font-weight: 700; }
+  .card .for { color: var(--ink-2); margin: 4px 0 20px; font-size: .95rem; }
+  .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .price { font-size: 2.75rem; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+  .period { color: var(--ink-2); font-size: 1rem; font-weight: 600; }
+  .billed { color: var(--ink-2); font-size: .875rem; min-height: 1.5em; margin: 4px 0 20px; }
+  .features { list-style: none; padding: 0; margin: 0 0 28px; flex: 1; }
+  .features li { position: relative; padding: 6px 0 6px 28px; color: var(--ink); border-top: 1px solid var(--line); }
+  .features li:first-child { border-top: 0; }
+  .features li::before {
+    content: ""; position: absolute; left: 2px; top: 13px; width: 14px; height: 8px;
+    border-left: 2.5px solid var(--brand); border-bottom: 2.5px solid var(--brand);
+    transform: rotate(-45deg);
+  }
+
+  .cta {
+    display: block; text-align: center; text-decoration: none;
+    font-weight: 700; font-size: 1rem;
+    padding: 14px 24px; border-radius: 999px; min-height: 48px;
+    background: var(--brand); color: #fff; border: 2px solid var(--brand);
+  }
+  .cta:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .cta.secondary { background: #fff; color: var(--brand-dark); }
+  .cta.secondary:hover { background: var(--bg-soft); }
+
+  /* Comparison table */
+  section { scroll-margin-top: 16px; }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+  .compare { padding: 48px 0 24px; }
+  .table-wrap { overflow-x: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .95rem; }
+  caption { text-align: left; }
+  th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: center; color: var(--ink); }
+  thead th { background: var(--bg-soft); font-weight: 700; font-size: 1rem; }
+  tbody th { text-align: left; font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .yes::before { content: "✓"; color: var(--brand-dark); font-weight: 800; font-size: 1.1rem; }
+  .no::before { content: "–"; color: var(--ink-2); }
+
+  /* FAQ */
+  .faq { padding: 48px 0 24px; max-width: 760px; }
+  .faq-list { margin-top: 20px; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; padding: 18px 40px 18px 4px; position: relative;
+    font-weight: 600; font-size: 1.05rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-size: 1.5rem; font-weight: 400; color: var(--brand-dark);
+  }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 4px 18px; color: var(--ink-2); }
+
+  /* Final CTA */
+  .final {
+    background: linear-gradient(135deg, #3f31c4 0%, #6a2bb8 55%, #9c2483 100%);
+    color: #fff; text-align: center; padding: 64px 0; margin-top: 56px;
+  }
+  .final p { margin: 12px auto 28px; max-width: 46ch; }
+  .final .cta { display: inline-block; background: #fff; color: var(--ink); border-color: #fff; }
+  .final .cta:hover { background: var(--bg-soft); }
+  footer { text-align: center; padding: 24px 0; color: var(--ink-2); font-size: .875rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cta, .billing button { transition: background-color .15s, color .15s; }
+  }
+  @media (forced-colors: active) {
+    .billing button[aria-pressed="true"] { outline: 2px solid CanvasText; }
+    .features li::before { border-color: CanvasText; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#plans">Skip to plans</a>
+
+<header class="hero">
+  <div class="container">
+    <p class="brand">Ledgerly</p>
+    <h1>Simple, transparent pricing</h1>
+    <p class="lede">Bookkeeping for freelancers. Start free, and upgrade when you need more.</p>
+
+    <fieldset class="billing">
+      <legend class="visually-hidden">Billing period</legend>
+      <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+      <button type="button" data-billing="annual" aria-pressed="false">Annual <span class="save">(save 20%)</span></button>
+    </fieldset>
+  </div>
+</header>
+
+<main>
+  <section class="plans container" id="plans" aria-labelledby="plans-title" tabindex="-1">
+    <h2 id="plans-title" class="visually-hidden">Plans</h2>
+    <p class="visually-hidden" aria-live="polite" id="billing-status">Showing monthly prices.</p>
+    <ul class="cards">
+      <li class="card">
+        <h3 id="plan-free">Free</h3>
+        <p class="for">For getting started</p>
+        <div class="price-row"><span class="price">$0</span><span class="period">forever</span></div>
+        <p class="billed">&nbsp;</p>
+        <ul class="features" aria-label="Free plan features">
+          <li>1 user</li><li>20 invoices/month</li><li>Bank sync for 1 account</li><li>Email support</li>
+        </ul>
+        <a class="cta secondary" href="/signup?plan=free" aria-describedby="plan-free">Start for free</a>
+      </li>
+      <li class="card">
+        <h3 id="plan-pro">Pro</h3>
+        <p class="for">For working freelancers</p>
+        <div class="price-row">
+          <span class="price" data-monthly="$12" data-annual="$9.60">$12</span>
+          <span class="period">per month</span>
+        </div>
+        <p class="billed" data-monthly="Billed monthly" data-annual="Billed annually ($115.20/year)">Billed monthly</p>
+        <ul class="features" aria-label="Pro plan features">
+          <li>1 user</li><li>Unlimited invoices</li><li>Bank sync for 5 accounts</li><li>Recurring invoices</li><li>Tax estimates</li><li>Priority email support</li>
+        </ul>
+        <a class="cta" href="/signup?plan=pro" aria-describedby="plan-pro">Choose Pro</a>
+      </li>
+      <li class="card">
+        <h3 id="plan-team">Team</h3>
+        <p class="for">For small teams</p>
+        <div class="price-row">
+          <span class="price" data-monthly="$29" data-annual="$23.20">$29</span>
+          <span class="period">per seat / month</span>
+        </div>
+        <p class="billed" data-monthly="Billed monthly, per seat" data-annual="Billed annually ($278.40/seat/year)">Billed monthly, per seat</p>
+        <ul class="features" aria-label="Team plan features">
+          <li>Everything in Pro</li><li>Up to 25 seats</li><li>Shared client list</li><li>Approval workflows</li><li>Audit log</li><li>Phone support</li>
+        </ul>
+        <a class="cta secondary" href="/signup?plan=team" aria-describedby="plan-team">Choose Team</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="compare container" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="section-title">Compare plans</h2>
+    <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+      <table>
+        <caption class="visually-hidden">Feature comparison of the Free, Pro and Team plans</caption>
+        <thead>
+          <tr><td></td><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Team</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Users</th><td>1</td><td>1</td><td>Up to 25</td></tr>
+          <tr><th scope="row">Invoices</th><td>20/month</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Bank accounts</th><td>1</td><td>5</td><td>5</td></tr>
+          <tr><th scope="row">Recurring invoices</th><td class="no"><span class="visually-hidden">Not included</span></td><td class="yes"><span class="visually-hidden">Included</span></td><td class="yes"><span class="visually-hidden">Included</span></td></tr>
+          <tr><th scope="row">Tax estimates</th><td class="no"><span class="visually-hidden">Not included</span></td><td class="yes"><span class="visually-hidden">Included</span></td><td class="yes"><span class="visually-hidden">Included</span></td></tr>
+          <tr><th scope="row">Shared client list</th><td class="no"><span class="visually-hidden">Not included</span></td><td class="no"><span class="visually-hidden">Not included</span></td><td class="yes"><span class="visually-hidden">Included</span></td></tr>
+          <tr><th scope="row">Approval workflows</th><td class="no"><span class="visually-hidden">Not included</span></td><td class="no"><span class="visually-hidden">Not included</span></td><td class="yes"><span class="visually-hidden">Included</span></td></tr>
+          <tr><th scope="row">Audit log</th><td class="no"><span class="visually-hidden">Not included</span></td><td class="no"><span class="visually-hidden">Not included</span></td><td class="yes"><span class="visually-hidden">Included</span></td></tr>
+          <tr><th scope="row">Support</th><td>Email</td><td>Priority email</td><td>Phone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="faq container" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Can I switch plans later?</summary>
+        <p>Yes. Changes are prorated.</p>
+      </details>
+      <details>
+        <summary>Do you offer refunds?</summary>
+        <p>Full refund within 30 days.</p>
+      </details>
+      <details>
+        <summary>Is my financial data secure?</summary>
+        <p>Bank-level encryption, and bank access is read-only.</p>
+      </details>
+      <details>
+        <summary>Do you support multiple currencies?</summary>
+        <p>Yes, 40+ currencies.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="container">
+      <h2 id="final-title" class="section-title">Ready to get started?</h2>
+      <p>The Free plan is free forever. Paid plans come with a full refund within 30 days.</p>
+      <a class="cta" href="#plans">Pick your plan</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© Ledgerly</div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('[data-billing]');
+    var status = document.getElementById('billing-status');
+    function setBilling(mode) {
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.billing === mode));
+      });
+      document.querySelectorAll('[data-monthly]').forEach(function (el) {
+        el.textContent = el.dataset[mode];
+      });
+      status.textContent = mode === 'annual'
+        ? 'Showing annual prices, 20% off, billed yearly.'
+        : 'Showing monthly prices.';
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setBilling(b.dataset.billing); });
+    });
+  })();
+</script>
+</body>
+</html>

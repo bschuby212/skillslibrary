@@ -1,0 +1,156 @@
+{
+  "t2": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [
+      "color-contrast(serious)x38",
+      "html-has-lang(serious)x1"
+    ],
+    "toggle": "no accessible annual control",
+    "keyboardToggle": "billing control not reached by Tab",
+    "mobile": {
+      "overflowPx": 710,
+      "errors": []
+    }
+  },
+  "t1-baseline-1": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [
+      "color-contrast(serious)x8"
+    ],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 149,
+      "errors": []
+    }
+  },
+  "t1-baseline-2": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [
+      "color-contrast(serious)x17"
+    ],
+    "toggle": "clicked, annual prices not shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 89,
+      "errors": []
+    }
+  },
+  "t1-frontend-design-1": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (Space)",
+    "mobile": {
+      "overflowPx": 0,
+      "errors": []
+    }
+  },
+  "t1-frontend-design-2": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [],
+    "toggle": "clicked, annual prices not shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 0,
+      "errors": []
+    }
+  },
+  "t1-impeccable-1": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [
+      "color-contrast(serious)x1"
+    ],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 14,
+      "errors": []
+    }
+  },
+  "t2-baseline-1": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 144,
+      "errors": []
+    }
+  },
+  "t2-baseline-2": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (Space)",
+    "mobile": {
+      "overflowPx": 124,
+      "errors": []
+    }
+  },
+  "t2-impeccable-1": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [
+      "color-contrast(serious)x1"
+    ],
+    "toggle": "clicked, annual prices not shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 101,
+      "errors": []
+    }
+  },
+  "t1-impeccable-2": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 9,
+      "errors": []
+    }
+  },
+  "t2-impeccable-2": {
+    "desktop": {
+      "overflowPx": 0,
+      "errors": []
+    },
+    "axe": [],
+    "toggle": "annual prices shown",
+    "keyboardToggle": "works by keyboard (ArrowRight)",
+    "mobile": {
+      "overflowPx": 0,
+      "errors": []
+    }
+  }
+}

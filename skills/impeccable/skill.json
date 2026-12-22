@@ -209,7 +209,8 @@
         "Impeccable's own detector partly disagreed: 11 findings (8 cramped padding, cream background, italic serif hero, overused font) and 2 (cream background, italic serif hero) in the skill-assisted pages, versus 3 and 4 (icon-tile feature cards) in the baselines. The original page had 12.",
         "Critiques were about three times longer with the skill (12–13k versus 4k characters) and included a scored audit.",
         "Cost: $0.91–1.09 per run with the skill, versus $0.31–0.32 without.",
-        "Limits: one task, 2 runs per condition, a Claude model as visual judge, and the detector is Impeccable's own tool."
+        "Limits: one task, 2 runs per condition, a Claude model as visual judge, and the detector is Impeccable's own tool.",
+        "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a pricing-page build and a critique of a flawed page, it made the least templated pages and found all 13 planted problems (as did the runs without it). Small contrast or overflow misses remained in 3 of 4 pages, and it cost about twice as much. Shell access was off, so its scripts didn't run."
       ],
       "date": "2026-12-21"
     },

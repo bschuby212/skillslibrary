@@ -18,7 +18,7 @@ import { VerifyButton } from "@/components/verify-button";
 import { installTabs } from "@/lib/install";
 import { scanContent } from "@/lib/scan";
 import { getCategories, getSkill, isWritable, listSkills } from "@/lib/store";
-import { AGENT_LABELS, EVALUATION_LABELS, KIND_LABELS, PLATFORM_LABELS, type Ratings, type Recommendation, type Skill } from "@/lib/types";
+import { AGENT_LABELS, KIND_LABELS, PLATFORM_LABELS, type Ratings, type Recommendation, type Skill } from "@/lib/types";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -63,6 +63,10 @@ export default async function SkillPage({ params }: Params) {
   const reviewFlags = skill.flags.filter((f) => f !== "unlicensed");
   const independentCommunity = evaluation.community.filter((c) => !c.byAuthor);
   const promotional = evaluation.community.filter((c) => c.byAuthor);
+  const evidenceGaps = [
+    ...(evaluation.testing?.executed ? [] : ["Not tested"]),
+    ...(independentCommunity.length ? [] : ["No user feedback found"]),
+  ];
   const findings = scanContent(skill.content);
   const sourceBase = githubFolderUrl(skill);
   const installs = installTabs(skill.install, skill.agents);
@@ -164,7 +168,8 @@ export default async function SkillPage({ params }: Params) {
             {evaluation.rationale ? <p className="mt-4 max-w-2xl text-[16px] leading-7 text-fg/90">{evaluation.rationale}</p> : null}
             <p className="mt-3 text-[14px] text-fg-subtle">
               <EvaluationTypeLabel type={evaluation.type} className="text-[14px]" />
-              {evaluation.evaluatedAt ? <> · evaluated {formatDate(evaluation.evaluatedAt)}</> : null} ·{" "}
+              {evaluation.evaluatedAt ? <> · evaluated {formatDate(evaluation.evaluatedAt)}</> : null}
+              {evidenceGaps.length ? <> · {evidenceGaps.join(" · ")}</> : null} ·{" "}
               <Link href="/guide#ratings" className="underline-offset-2 hover:text-fg hover:underline">
                 How ratings work
               </Link>
@@ -189,7 +194,7 @@ export default async function SkillPage({ params }: Params) {
             <p className="mt-8 text-[14px] leading-6 text-fg-subtle">
               {independentCommunity.length
                 ? "Points with a source link cite that source. Unlinked points are Claude’s own assessment."
-                : `No independent user feedback has been found yet, so these points are Claude’s own assessment (${EVALUATION_LABELS[evaluation.type].label.toLowerCase()}), not user experiences. Linked points cite their source.`}
+                : "These points are Claude’s own assessment, not user feedback. Linked points cite their source."}
             </p>
           </Section>
         </div>
@@ -274,6 +279,7 @@ export default async function SkillPage({ params }: Params) {
             </Section>
           ) : null}
 
+          {evaluation.testing?.executed ? (
           <Section id="testing" title="Testing results">
             {evaluation.testing ? (
               <>
@@ -286,10 +292,12 @@ export default async function SkillPage({ params }: Params) {
                 {evaluation.testing.scenarios.length ? <Bullets items={evaluation.testing.scenarios} className="mt-4" muted /> : null}
               </>
             ) : (
-              <p className="text-[16px] leading-7 text-fg-muted">The skill hasn’t been run in a test environment yet.</p>
+              null
             )}
           </Section>
+          ) : null}
 
+          {evaluation.community.length ? (
           <Section id="community" title="Community feedback">
             {independentCommunity.length ? (
               <ul className="space-y-5">
@@ -298,9 +306,7 @@ export default async function SkillPage({ params }: Params) {
                 ))}
               </ul>
             ) : (
-              <p className="max-w-2xl text-[16px] leading-7 text-fg-muted">
-                No independent user feedback has been found and linked yet. Nothing on this page should be read as user sentiment.
-              </p>
+              <p className="max-w-2xl text-[16px] leading-7 text-fg-muted">No independent user feedback has been linked, only posts by the author.</p>
             )}
             {promotional.length ? (
               <>
@@ -313,6 +319,7 @@ export default async function SkillPage({ params }: Params) {
               </>
             ) : null}
           </Section>
+          ) : null}
 
           {alternatives.length ? (
             <Section id="alternatives" title="Alternatives">
@@ -415,7 +422,6 @@ export default async function SkillPage({ params }: Params) {
                   {skill.repo.method === "git-history" && skill.repo.apiFetchedAt
                     ? `Activity counted from git history on ${formatDate(skill.repo.fetchedAt)}; stars, forks and open issues from the GitHub API on ${formatDate(skill.repo.apiFetchedAt)}.`
                     : `Counted ${skill.repo.method === "git-history" ? "from git history" : "from the GitHub API"} on ${formatDate(skill.repo.fetchedAt)}.`}
-                  {skill.repo.stars === undefined ? " Stars and issue counts weren’t reachable from the research environment." : ""}
                 </span>
               </p>
             ) : null}

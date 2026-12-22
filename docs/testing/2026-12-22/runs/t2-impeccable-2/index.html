@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Ledgerly</title>
+<meta name="description" content="Ledgerly is bookkeeping for freelancers. Compare the Free, Pro and Team plans.">
+<style>
+  :root {
+    --violet: #4f3fd0;
+    --violet-deep: #3a2ba8;
+    --violet-tint: #f2f0ff;
+    --ink: #1f1a3d;
+    --ink-soft: #56506f;
+    --rule: #dcd8ee;
+    --paper: #fff;
+    --gutter: clamp(16px, 4vw, 32px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1, h2 { text-wrap: balance; letter-spacing: -.025em; line-height: 1.12; }
+  h2 { font-size: clamp(1.625rem, 3.5vw, 2.125rem); font-weight: 700; }
+  ::selection { background: var(--violet); color: #fff; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+  .container { width: 100%; max-width: 1132px; margin-inline: auto; padding-inline: var(--gutter); }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .icon {
+    width: 18px; height: 18px; flex: none;
+    fill: none; stroke: var(--violet); stroke-width: 2.25;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Violet bands */
+  .band { background: var(--violet); color: #fff; }
+  .band :focus-visible { outline-color: #fff; }
+  .band ::selection { background: #fff; color: var(--violet-deep); }
+
+  .masthead { padding-block: 24px 136px; }
+  .wordmark { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+  .intro {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 32px; margin-top: clamp(40px, 7vw, 72px);
+  }
+  .intro-copy { flex: 1 1 480px; max-width: 640px; }
+  .intro h1 { font-size: clamp(2.25rem, 5.5vw, 3.5rem); font-weight: 800; }
+  .intro p { margin-top: 16px; font-size: 1.125rem; max-width: 52ch; text-wrap: pretty; }
+
+  /* Billing period */
+  .billing {
+    display: inline-flex; margin: 0; padding: 4px; border: 0; min-width: 0;
+    background: var(--violet-deep); border-radius: 999px;
+  }
+  .billing label { position: relative; cursor: pointer; }
+  .billing input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .billing label span {
+    display: flex; align-items: center; min-height: 44px; padding: 8px 18px;
+    border-radius: 999px; font-size: .9375rem; font-weight: 600; line-height: 1.2;
+  }
+  .billing label:hover span { background: var(--violet); }
+  .billing input:checked + span { background: #fff; color: var(--violet-deep); }
+  .billing input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* Plans: one ruled sheet, three columns */
+  .plans { margin-top: -96px; }
+  .sheet {
+    display: grid; overflow: hidden;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 14px;
+    box-shadow: 0 14px 32px -12px rgba(31, 26, 61, .22);
+  }
+  .plan { padding: 28px clamp(20px, 2.6vw, 32px) 20px; }
+  .plan + .plan { border-top: 1px solid var(--rule); }
+  .plan-pro { background: var(--violet-tint); }
+  .plan h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+  .price { margin-top: 12px; }
+  .amount { display: block; font-size: 3.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -.035em; }
+  .unit { display: block; margin-top: 4px; font-weight: 600; }
+  .note { display: block; font-size: .9375rem; color: var(--ink-soft); }
+
+  .button {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 10px 24px;
+    border: 2px solid var(--violet); border-radius: 999px;
+    background: var(--paper); color: var(--violet);
+    font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none;
+  }
+  .button:hover { background: var(--violet-tint); border-color: var(--violet-deep); color: var(--violet-deep); }
+  .button:active { background: var(--rule); }
+  .button-primary { background: var(--violet); color: #fff; }
+  .button-primary:hover, .button-primary:active { background: var(--violet-deep); color: #fff; }
+  .plan .button { margin-block: 24px; }
+
+  .features { list-style: none; padding: 0; }
+  .features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding-block: 10px; border-top: 1px solid var(--rule);
+  }
+  .features .icon { margin-top: 3px; }
+
+  @media (min-width: 800px) {
+    .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .plan + .plan { border-top: 0; border-left: 1px solid var(--rule); }
+    /* Shared rows keep prices, buttons and feature rules level */
+    @supports (grid-template-rows: subgrid) {
+      .plan { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    }
+  }
+
+  /* Comparison */
+  .section { margin-top: clamp(64px, 9vw, 104px); }
+  table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+  th, td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  thead th { font-size: 1.0625rem; font-weight: 700; border-bottom: 2px solid var(--ink); }
+  tbody th { padding-left: 0; font-weight: 600; }
+  tbody tr:hover > * { background: var(--violet-tint); }
+  .col-pro { background: var(--violet-tint); }
+  td .icon { display: block; margin-top: 3px; }
+  .none { color: var(--ink-soft); }
+
+  /* Questions */
+  .faq { margin-top: 24px; border-top: 2px solid var(--ink); }
+  .faq > div { padding-block: 20px; border-bottom: 1px solid var(--rule); }
+  .faq h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
+  .faq p { font-size: 1.0625rem; max-width: 60ch; }
+  @media (min-width: 700px) {
+    .faq > div { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; }
+  }
+
+  /* Closing */
+  .closing { margin-top: clamp(64px, 9vw, 104px); padding-block: clamp(48px, 7vw, 72px); }
+  .closing .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .closing .button { border-color: #fff; }
+  .closing .button:hover { border-color: var(--violet-tint); }
+
+  @media (max-width: 520px) {
+    .billing { display: flex; width: 100%; }
+    .billing label { flex: 1 1 auto; }
+    .billing label span { justify-content: center; padding-inline: 12px; }
+    th, td { padding: 12px 4px; font-size: .875rem; }
+    thead th { font-size: .9375rem; }
+    .closing .button { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button, .billing label span { transition: background-color .16s ease-out, color .16s ease-out, border-color .16s ease-out; }
+  }
+  @media (forced-colors: active) {
+    .billing { border: 1px solid; }
+    .billing input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .icon { stroke: CanvasText; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></symbol>
+</svg>
+
+<header class="band masthead">
+  <div class="container">
+    <div class="wordmark">Ledgerly</div>
+    <div class="intro">
+      <div class="intro-copy">
+        <h1>Simple, transparent pricing</h1>
+        <p>Bookkeeping for freelancers. Start on Free and switch plans later if you need more.</p>
+      </div>
+      <fieldset class="billing">
+        <legend class="visually-hidden">Billing period</legend>
+        <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+        <label><input type="radio" name="billing" value="annual"><span>Annual (save 20%)</span></label>
+      </fieldset>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container plans" aria-labelledby="plans-title">
+    <h2 id="plans-title" class="visually-hidden">Plans</h2>
+    <p id="billing-status" class="visually-hidden" role="status"></p>
+
+    <!-- /signup is a placeholder route: replace it with the real sign-up URL. -->
+    <div class="sheet">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price">
+          <span class="amount">$0</span>
+          <span class="unit">forever</span>
+        </p>
+        <div><a class="button" href="/signup?plan=free">Start with Free</a></div>
+        <ul class="features" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>1 user</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>20 invoices/month</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Bank sync for 1 account</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Email support</li>
+        </ul>
+      </article>
+
+      <article class="plan plan-pro">
+        <h3>Pro</h3>
+        <p class="price">
+          <span class="amount" data-monthly="$12" data-annual="$9.60">$12</span>
+          <span class="unit">per month</span>
+          <span class="note" data-monthly="$9.60 with annual billing" data-annual="$115.20 billed annually">$9.60 with annual billing</span>
+        </p>
+        <div><a class="button button-primary" data-plan="pro" href="/signup?plan=pro&amp;billing=monthly">Choose Pro</a></div>
+        <ul class="features" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>1 user</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Unlimited invoices</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Bank sync for 5 accounts</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Recurring invoices</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Tax estimates</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Priority email support</li>
+        </ul>
+      </article>
+
+      <article class="plan">
+        <h3>Team</h3>
+        <p class="price">
+          <span class="amount" data-monthly="$29" data-annual="$23.20">$29</span>
+          <span class="unit">per seat / month</span>
+          <span class="note" data-monthly="$23.20 with annual billing" data-annual="$278.40 per seat billed annually">$23.20 with annual billing</span>
+        </p>
+        <div><a class="button" data-plan="team" href="/signup?plan=team&amp;billing=monthly">Choose Team</a></div>
+        <ul class="features" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Everything in Pro</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Up to 25 seats</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Shared client list</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Approval workflows</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Audit log</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Phone support</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 id="compare-title">Compare plans</h2>
+    <table aria-labelledby="compare-title">
+      <thead>
+        <tr>
+          <td><span class="visually-hidden">Feature</span></td>
+          <th scope="col">Free</th>
+          <th scope="col" class="col-pro">Pro</th>
+          <th scope="col">Team</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Users</th><td>1</td><td class="col-pro">1</td><td>Up to 25</td></tr>
+        <tr><th scope="row">Invoices</th><td>20/month</td><td class="col-pro">Unlimited</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Bank accounts</th><td>1</td><td class="col-pro">5</td><td>5</td></tr>
+        <tr>
+          <th scope="row">Recurring invoices</th>
+          <td><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td class="col-pro"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+          <td><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Tax estimates</th>
+          <td><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td class="col-pro"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+          <td><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Shared client list</th>
+          <td><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td class="col-pro"><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Approval workflows</th>
+          <td><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td class="col-pro"><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Audit log</th>
+          <td><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td class="col-pro"><span class="none" aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>
+          <td><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span class="visually-hidden">Included</span></td>
+        </tr>
+        <tr><th scope="row">Support</th><td>Email</td><td class="col-pro">Priority email</td><td>Phone</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container section" aria-labelledby="faq-title">
+    <h2 id="faq-title">FAQ</h2>
+    <div class="faq">
+      <div><h3>Can I switch plans later?</h3><p>Yes. Changes are prorated.</p></div>
+      <div><h3>Do you offer refunds?</h3><p>Full refund within 30 days.</p></div>
+      <div><h3>Is my financial data secure?</h3><p>Bank-level encryption, and bank access is read-only.</p></div>
+      <div><h3>Do you support multiple currencies?</h3><p>Yes, 40+ currencies.</p></div>
+    </div>
+  </section>
+
+  <section class="band closing" aria-labelledby="closing-title">
+    <div class="container">
+      <h2 id="closing-title">Ready to get started?</h2>
+      <a class="button" href="/signup?plan=free">Start with Free</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var radios = document.querySelectorAll('input[name="billing"]');
+    var status = document.getElementById('billing-status');
+
+    function render(announce) {
+      var period = document.querySelector('input[name="billing"]:checked').value;
+      document.querySelectorAll('[data-monthly]').forEach(function (el) {
+        el.textContent = el.getAttribute('data-' + period);
+      });
+      document.querySelectorAll('[data-plan]').forEach(function (link) {
+        link.href = '/signup?plan=' + link.dataset.plan + '&billing=' + period;
+      });
+      if (announce) {
+        var amounts = document.querySelectorAll('.amount[data-monthly]');
+        status.textContent = (period === 'annual' ? 'Annual' : 'Monthly') + ' billing. Pro ' +
+          amounts[0].textContent + ' per month. Team ' + amounts[1].textContent + ' per seat per month.';
+      }
+    }
+
+    radios.forEach(function (radio) {
+      radio.addEventListener('change', function () { render(true); });
+    });
+    // Browsers can restore the chosen option on reload or Back; keep prices in step.
+    window.addEventListener('pageshow', function () { render(false); });
+  })();
+</script>
+</body>
+</html>

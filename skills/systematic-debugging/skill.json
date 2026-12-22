@@ -161,7 +161,8 @@
         "First test, limits: one small, single-cause bug. The skill is aimed at harder, multi-step failures, which this test did not cover; the harder test below uses a misleading one.",
         "Harder test: a ledger's closing-balance tests failed only when run after another test, because a shared date-sorting helper in a different file sorted the caller's array in place. A comment warned about time-zone bugs near the date code as a decoy. Hidden tests checked the root cause and whether the helper itself was fixed.",
         "Harder test, with the skill: 3 of 3 runs fixed the helper at its source and left the date code alone; one also added a regression test. 11-13 turns, $0.17-0.19 per run.",
-        "Harder test, without the skill: 3 of 3 made the same fix, also ignored the decoy, in 6 turns at $0.10-0.11."
+        "Harder test, without the skill: 3 of 3 made the same fix, also ignored the decoy, in 6 turns at $0.10-0.11.",
+        "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a seeded shared-state bug, both skill runs and both runs without it found the root cause, fixed it and added regression tests. No measurable difference on an easy bug; skill runs cost slightly more."
       ],
       "date": "2026-12-21"
     },
