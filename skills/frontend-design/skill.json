@@ -201,7 +201,8 @@
         "axe WCAG AA: 0 and 4 contrast failures with the skill, 4 and 1 without. The billing toggle changed prices and nothing overflowed at 375 px in all four pages.",
         "Cost: $0.73–0.82 and 154–184 s per run with the skill, versus $0.59–0.61 and 116–123 s without.",
         "Later round, same task, ten pages ranked blind together: anti-ui-slop 1st and 2nd, hallmark 3rd and 6th, ui-ux-pro-max 4th and 8th, frontend-design 5th and 7th, without a skill 9th and 10th. Those three skills' runs could also screenshot their own pages.",
-        "Limits: one task, 2 runs per condition, and the visual judge is a Claude model like the generator."
+        "Limits: one task, 2 runs per condition, and the visual judge is a Claude model like the generator.",
+        "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a different task, building a pricing page from a fixed brief, both skill runs passed axe and had no sideways scrolling at 390px, while both runs without the skill failed both. One skill run still added an unsupported 'Most freelancers pick Pro' claim."
       ],
       "date": "2026-12-21"
     },

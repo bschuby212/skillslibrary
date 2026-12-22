@@ -20,6 +20,12 @@ Read this report with the [requirements inventory](docs/requirements-inventory.m
 - **Verdict change:** supabase-postgres-best-practices moved from Recommended to Situational.
 - **Two skills added from your X posts:** make-interfaces-feel-better (Recommended) and anti-ui-slop (Situational). The library now has 44 skills. The paid "craft" pack was not added: it has no public source.
 
+### Second session, 2026-12-22
+
+- **Skill pages show missing evidence once.** An untested skill's evaluation reads "Not tested · No user feedback found". Its empty *Testing results* and *Community feedback* sections are left out instead of showing placeholder text, and *Technical details* no longer mentions the research environment. The e2e detail test checks all three. Inspected at 1440px for an untested and a tested skill.
+- **X import fix:** entities were decoded twice, so a post that showed `&lt;` came out as `<`. `&amp;` is now decoded last, and a unit test covers it.
+- **Replication:** five skills were re-tested with and without on different tasks. See [docs/testing/2026-12-22](docs/testing/2026-12-22/README.md). The results agree with the earlier tests, and no verdict changed.
+
 The rest of this report describes the app as audited, including Discover.
 
 ## Summary

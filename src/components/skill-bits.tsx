@@ -128,7 +128,7 @@ export function RatingBreakdown({ ratings }: { ratings: Ratings }) {
                 {r ? <span className="text-[12px] text-fg-subtle">{RATING_BASIS_LABELS[r.basis]}</span> : null}
               </span>
               <span className="mt-1 block text-[14px] leading-6 text-fg-muted">
-                {r ? r.note : c === "outputQuality" || c === "reliability" ? "Needs an executed test or independent user reports; neither exists yet." : "No evidence recorded yet."}
+                {r ? r.note : c === "outputQuality" || c === "reliability" ? "Rated only from a test or user reports; none yet." : "No evidence recorded yet."}
               </span>
             </dd>
           </div>

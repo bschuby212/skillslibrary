@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Ledgerly</title>
+<meta name="description" content="Ledgerly pricing for freelancers and small studios. Free, Pro and Team plans, monthly or annual billing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#1f1c64;
+  --carbon-deep:#17144f;
+  --carbon-lift:#2b2785;
+  --ink:#17152f;
+  --ink-soft:#45425f;
+  --typed:#2a33a3;
+  --paper:#fbfbf8;
+  --canary:#ffe763;
+  --pink:#ffc4d1;
+  --red:#c41e27;
+  --rule:#b3c4ec;
+  --on-carbon:#f5f4ff;
+  --on-carbon-soft:#c8c5f3;
+  --display:"Archivo", system-ui, sans-serif;
+  --typewriter:"Courier Prime", "Courier New", monospace;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --gutter:clamp(1.25rem, 4vw, 3rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-color:#5a55c9 var(--carbon-deep);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--carbon);
+  color:var(--on-carbon);
+  font-family:var(--display);
+  font-size:1.0625rem;
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > *{position:relative;z-index:1}
+::selection{background:var(--canary);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--canary);outline-offset:3px;border-radius:2px}
+.paper :focus-visible,.paper:focus-visible{outline-color:var(--red)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.3rem;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;align-items:center;gap:clamp(.75rem,2.5vw,2rem);font-weight:500;font-size:.98rem}
+.nav a{text-decoration:none;color:var(--on-carbon-soft)}
+.nav a:hover{color:var(--on-carbon)}
+.nav a[aria-current="page"]{color:var(--on-carbon);text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--canary)}
+.nav .nav-secondary{display:none}
+@media (min-width:720px){.nav .nav-secondary{display:inline}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.75rem 1.25rem;border-radius:3px;border:2px solid transparent;
+  font:700 1rem/1.1 var(--display);font-stretch:108%;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;
+  transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),background-color .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--carbon);color:var(--on-carbon)}
+.btn-ink:hover{background:var(--carbon-lift);transform:translateY(-2px);box-shadow:0 8px 16px -6px rgba(15,12,60,.55)}
+.btn-paper{background:var(--paper);color:var(--ink)}
+.btn-paper:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 18px -6px rgba(0,0,0,.45)}
+.top .btn{min-height:42px;padding:.55rem 1rem;font-size:.95rem}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(2rem,6vw,4.5rem)}
+.hero-head{display:grid;gap:1.25rem 3rem;align-items:end}
+@media (min-width:900px){.hero-head{grid-template-columns:1.35fr 1fr}}
+h1{
+  margin:0;font-weight:800;font-stretch:118%;
+  font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:.94;letter-spacing:-.025em;text-wrap:balance;
+}
+.lede{margin:0;max-width:44ch;color:var(--on-carbon-soft);font-size:clamp(1.05rem,1.4vw,1.2rem)}
+
+/* the form sheet */
+.sheet{
+  margin-top:clamp(2rem,4vw,3rem);
+  color:var(--ink);background:var(--paper);border-radius:3px;
+  box-shadow:0 2px 0 rgba(0,0,0,.25),0 40px 70px -30px rgba(5,3,30,.8);
+}
+.sheet-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem;
+  padding:1rem clamp(1.25rem,2.5vw,1.75rem);border-bottom:2px solid var(--ink);
+}
+.form-title{margin:0;font-weight:800;font-stretch:125%;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase}
+.form-title span{font-family:var(--typewriter);font-weight:700;letter-spacing:0;color:var(--red);margin-left:.6rem;text-transform:none;font-size:.9rem}
+
+.billing{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem}
+.billing legend{float:left;margin-right:.25rem;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:0}
+.opt{position:relative;display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;padding:.45rem .1rem;font-weight:600;font-size:1.05rem}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.box{
+  width:28px;height:28px;border:2px solid var(--ink);border-radius:2px;background:#fff;
+  display:grid;place-items:center;font:700 1.35rem/1 var(--typewriter);color:var(--typed);
+}
+.box::after{content:"X";transform:scale(.4) rotate(-8deg);opacity:0;transition:transform .22s var(--ease-out),opacity .12s}
+.opt input:checked + .box::after{transform:scale(1) rotate(-4deg);opacity:1}
+.opt input:focus-visible + .box{outline:3px solid var(--red);outline-offset:3px}
+.opt:hover .box{background:#f1f3ff}
+.save{font-family:var(--typewriter);font-weight:700;color:var(--red);font-size:.95rem}
+
+/* slips */
+.slips{display:grid}
+@media (min-width:900px){.slips{grid-template-columns:repeat(3,1fr)}}
+.slip{position:relative;display:flex;flex-direction:column;padding:0 clamp(1.25rem,2.5vw,1.75rem) 1.75rem}
+.slip--free{background:var(--paper)}
+.slip--pro{background:var(--canary)}
+.slip--team{background:var(--pink);border-radius:0 0 3px 3px}
+@media (min-width:900px){
+  .slip--free{border-radius:0 0 0 3px}
+  .slip--team{border-radius:0 0 3px 0}
+}
+/* punched perforation between plies: holes show the carbon field behind */
+.slip + .slip::before{
+  content:"";position:absolute;left:0;right:0;top:-5px;height:10px;
+  background:radial-gradient(circle,var(--carbon) 0 3px,transparent 3.6px) 0 0/14px 10px repeat-x;
+}
+@media (min-width:900px){
+  .slip + .slip::before{left:-5px;right:auto;top:0;bottom:0;width:10px;height:auto;background-size:10px 14px;background-repeat:repeat-y}
+}
+.stub{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  margin:0 calc(-1 * clamp(1.25rem,2.5vw,1.75rem)) 1.5rem;padding:.85rem clamp(1.25rem,2.5vw,1.75rem);
+  border-bottom:2px dashed rgba(23,21,47,.3);font-size:.9rem;
+}
+.serial{font-family:var(--typewriter);font-weight:700;color:var(--red);letter-spacing:.02em}
+.seats-cap{font-weight:600;color:var(--ink-soft)}
+.plan{margin:0;font-weight:800;font-stretch:125%;font-size:clamp(1.6rem,2.4vw,2rem);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.for{margin:.5rem 0 0;color:var(--ink-soft);font-size:1rem;max-width:30ch}
+
+.price-block{margin-top:1.4rem}
+.was-row{min-height:1.6rem;font-family:var(--typewriter);font-weight:700;font-size:1.15rem;color:var(--ink-soft)}
+.was{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .5rem}
+.amt{font-family:var(--typewriter);font-weight:700;color:var(--typed);font-size:clamp(3rem,5vw,4.25rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.per{font-weight:600;font-size:1rem;color:var(--ink)}
+.bill{margin:.5rem 0 0;font-size:.95rem;color:var(--ink-soft);min-height:1.5em}
+
+.stamp{
+  position:absolute;top:4.1rem;right:clamp(1rem,2vw,1.5rem);pointer-events:none;
+  padding:.3rem .65rem;border:3px solid var(--red);border-radius:4px;color:var(--red);
+  font-weight:900;font-stretch:118%;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase;
+  mix-blend-mode:multiply;opacity:0;transform:rotate(-9deg) scale(1.7);filter:blur(3px);
+  box-shadow:inset 0 0 0 2px var(--canary),inset 0 0 0 3px var(--red);
+}
+.slip--team .stamp{box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 3px var(--red)}
+.is-annual .stamp{opacity:.92;transform:rotate(-9deg) scale(1);filter:blur(0);transition:opacity .12s,transform .38s var(--ease-out),filter .3s var(--ease-out)}
+
+.seats{margin-top:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.stepper{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:3px;background:rgba(255,255,255,.55)}
+.stepper button{
+  width:42px;height:42px;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer;
+}
+.stepper button:hover:not(:disabled){background:rgba(255,255,255,.8)}
+.stepper button:disabled{color:rgba(23,21,47,.3);cursor:not-allowed}
+.stepper output{min-width:3.2ch;display:grid;place-items:center;border-inline:2px solid var(--ink);font:700 1.2rem var(--typewriter);color:var(--typed)}
+.seats label{font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.total{flex-basis:100%;margin:0;font-size:.95rem;color:var(--ink)}
+.total b{font-family:var(--typewriter);color:var(--typed);font-size:1.05rem}
+
+.lines{list-style:none;margin:1.5rem 0 0;padding:0;border-top:1px solid rgba(23,21,47,.2)}
+.lines li{display:flex;gap:.65rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid rgba(23,21,47,.2);font-size:1rem}
+.lines svg{margin-top:.15rem;color:var(--typed)}
+.slip .btn{margin-top:auto;width:100%}
+.slip .cta{padding-top:1.75rem;margin-top:auto}
+.slip .cta .btn{margin:0}
+
+/* ---------- compare ---------- */
+.section{padding-top:clamp(4.5rem,10vw,8rem)}
+h2.sec{margin:0 0 .6rem;font-weight:800;font-stretch:115%;font-size:clamp(2rem,4vw,3.25rem);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.sec-sub{margin:0 0 2rem;color:var(--on-carbon-soft);max-width:52ch}
+
+.ledger{background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 30px 60px -30px rgba(5,3,30,.8);overflow:hidden}
+.ledger table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ledger th,.ledger td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.ledger col.c-label{width:34%}
+.ledger thead th{padding-top:1.1rem;padding-bottom:1rem;border-bottom:2px solid var(--ink);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:.02em;font-size:1.05rem}
+.ledger thead th.p-free{background:var(--paper)}
+.ledger thead th.p-pro{background:var(--canary)}
+.ledger thead th.p-team{background:var(--pink)}
+.ledger thead th:first-child{font-size:.8rem;letter-spacing:.08em;color:var(--ink-soft);font-stretch:100%;vertical-align:bottom}
+.ledger tbody th{font-weight:600}
+.ledger th:first-child,.ledger td:first-child{border-right:4px double var(--red)}
+.ledger .grp th{padding-top:1.6rem;padding-bottom:.5rem;font-weight:800;font-stretch:118%;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border-bottom:2px solid var(--ink)}
+.ledger .grp th{border-right:0}
+.ledger td{color:var(--ink)}
+.ledger td svg.i{color:var(--typed)}
+.ledger td .no{color:rgba(23,21,47,.35)}
+.ledger .price-row td{font-family:var(--typewriter);font-weight:700;color:var(--typed);font-size:1.2rem}
+.ledger .price-row td small{display:block;font-family:var(--display);font-weight:500;font-size:.85rem;color:var(--ink-soft)}
+.ledger tbody tr:not(.grp):hover td,.ledger tbody tr:not(.grp):hover th{background:rgba(42,51,163,.05)}
+@media (max-width:700px){
+  .ledger col.c-label{width:31%}
+  .ledger th,.ledger td{padding:.7rem .5rem;font-size:.86rem;overflow-wrap:anywhere}
+  .ledger thead th{font-size:.82rem;font-stretch:105%}
+  .ledger thead th:first-child{font-size:.66rem}
+  .ledger .price-row td{font-size:1rem}
+  .ledger .price-row td small{font-size:.74rem}
+}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px}
+.faq details{border-top:1px solid rgba(200,197,243,.35)}
+.faq details:last-child{border-bottom:1px solid rgba(200,197,243,.35)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+  padding:1.35rem 0;font-weight:700;font-stretch:108%;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.25;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#fff}
+.faq summary svg{width:26px;height:26px;color:var(--canary);transition:transform .35s var(--ease-out)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .ans{margin:0;padding:0 3rem 1.5rem 0;color:var(--on-carbon-soft);max-width:62ch}
+
+/* ---------- final coupon ---------- */
+.close{padding-block:clamp(4.5rem,10vw,8rem) clamp(3rem,6vw,4.5rem)}
+.coupon{
+  position:relative;background:var(--canary);color:var(--ink);border-radius:4px;
+  padding:clamp(1.75rem,5vw,3.5rem);
+  outline:2px dashed rgba(23,21,47,.55);outline-offset:-14px;
+  box-shadow:0 2px 0 rgba(0,0,0,.25),0 40px 70px -30px rgba(5,3,30,.85);
+  display:grid;gap:1.5rem 3rem;align-items:end;
+}
+@media (min-width:900px){.coupon{grid-template-columns:1.5fr 1fr;transform:rotate(-.6deg)}}
+.coupon .serial{position:absolute;top:1.6rem;right:2rem}
+.coupon h2{margin:0;font-weight:800;font-stretch:118%;font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:.95;letter-spacing:-.025em;text-wrap:balance;max-width:14ch}
+.coupon p{margin:0;color:var(--ink-soft);max-width:40ch}
+.coupon .btn{width:100%;min-height:56px;font-size:1.1rem;margin-top:1.25rem}
+
+footer{padding-block:2rem 3rem;color:var(--on-carbon-soft);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center;border-top:1px solid rgba(200,197,243,.25);padding-top:1.75rem}
+footer nav{display:flex;gap:1.5rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--on-carbon);text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 20 20"><path d="M6 10h8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <a class="brand" href="#" aria-label="Ledgerly home">
+    <svg viewBox="0 0 30 30" aria-hidden="true">
+      <rect x="10" y="3" width="16" height="21" rx="1.5" fill="#ffc4d1"/>
+      <rect x="7" y="5.5" width="16" height="21" rx="1.5" fill="#ffe763"/>
+      <rect x="4" y="8" width="16" height="20" rx="1.5" fill="#fbfbf8"/>
+      <path d="M7.5 14h9M7.5 18h9M7.5 22h5" stroke="#2a33a3" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Ledgerly
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-secondary" href="#">Features</a>
+    <a class="nav-secondary" href="#" aria-current="page">Pricing</a>
+    <a href="#">Sign in</a>
+    <a class="btn btn-paper" href="#start">Start free</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h1 id="hero-title">Pick a plan. Keep the books.</h1>
+      <p class="lede">Bookkeeping for freelancers and small studios. Start on Free, move up when the work does, and switch plans whenever you like.</p>
+    </div>
+
+    <div class="sheet paper" id="plans">
+      <div class="sheet-head">
+        <p class="form-title">Price list <span>No. 2026</span></p>
+        <fieldset class="billing">
+          <legend>Billing</legend>
+          <label class="opt"><input type="radio" name="billing" value="monthly" checked><span class="box" aria-hidden="true"></span>Monthly</label>
+          <label class="opt"><input type="radio" name="billing" value="annual"><span class="box" aria-hidden="true"></span>Annual <span class="save">save 20%</span></label>
+        </fieldset>
+      </div>
+      <p class="sr-only" id="billing-status" aria-live="polite"></p>
+
+      <div class="slips">
+        <article class="slip slip--free" aria-labelledby="p-free">
+          <div class="stub"><span class="serial">No. 0001</span><span class="seats-cap">1 user</span></div>
+          <h2 class="plan" id="p-free">Free</h2>
+          <p class="for">For trying Ledgerly on real work.</p>
+          <div class="price-block">
+            <div class="was-row"></div>
+            <div class="price"><span class="amt" data-plan="free">$0</span><span class="per">/ month</span></div>
+            <p class="bill">No card required</p>
+          </div>
+          <ul class="lines">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>20 invoices a month</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Bank sync for 1 account</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Email support</li>
+          </ul>
+          <div class="cta"><a class="btn btn-ink" href="#start">Start free</a></div>
+        </article>
+
+        <article class="slip slip--pro" aria-labelledby="p-pro">
+          <div class="stub"><span class="serial">No. 0002</span><span class="seats-cap">1 user</span></div>
+          <span class="stamp" aria-hidden="true">Save 20%</span>
+          <h2 class="plan" id="p-pro">Pro</h2>
+          <p class="for">For a freelancer with steady clients.</p>
+          <div class="price-block">
+            <div class="was-row"><span class="was" data-plan="pro" hidden>$12</span></div>
+            <div class="price"><span class="amt" data-plan="pro">$12</span><span class="per">/ month</span></div>
+            <p class="bill" data-plan="pro">Billed monthly</p>
+          </div>
+          <ul class="lines">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Unlimited invoices</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Bank sync for 5 accounts</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Recurring invoices</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Tax estimates</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Priority email support</li>
+          </ul>
+          <div class="cta"><a class="btn btn-ink" href="#start">Start Pro</a></div>
+        </article>
+
+        <article class="slip slip--team" aria-labelledby="p-team">
+          <div class="stub"><span class="serial">No. 0003</span><span class="seats-cap">Up to 25 seats</span></div>
+          <span class="stamp" aria-hidden="true">Save 20%</span>
+          <h2 class="plan" id="p-team">Team</h2>
+          <p class="for">For studios that share clients and sign-off.</p>
+          <div class="price-block">
+            <div class="was-row"><span class="was" data-plan="team" hidden>$29</span></div>
+            <div class="price"><span class="amt" data-plan="team">$29</span><span class="per">per seat / month</span></div>
+            <p class="bill" data-plan="team">Billed monthly</p>
+          </div>
+          <div class="seats">
+            <label for="seat-count" id="seat-label">Seats</label>
+            <div class="stepper" role="group" aria-labelledby="seat-label">
+              <button type="button" id="seat-minus" aria-label="Remove a seat"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <output id="seat-count" aria-live="off">3</output>
+              <button type="button" id="seat-plus" aria-label="Add a seat"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+            <p class="total" id="team-total" aria-live="polite"></p>
+          </div>
+          <ul class="lines">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Everything in Pro</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Shared client list</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Approval workflows</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Audit log</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Phone support</li>
+          </ul>
+          <div class="cta"><a class="btn btn-ink" href="#start">Start Team</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="compare-title">
+    <h2 class="sec" id="compare-title">Every line, side by side</h2>
+    <p class="sec-sub">What each plan includes, from invoices to support.</p>
+    <div class="ledger paper">
+      <table>
+        <caption class="sr-only">Feature comparison of the Free, Pro and Team plans</caption>
+        <colgroup><col class="c-label"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Plan</th>
+            <th scope="col" class="p-free">Free</th>
+            <th scope="col" class="p-pro">Pro</th>
+            <th scope="col" class="p-team">Team</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="price-row">
+            <th scope="row">Price</th>
+            <td>$0<small>per month</small></td>
+            <td><span data-cell="pro">$12</span><small data-cell-note="pro">per month</small></td>
+            <td><span data-cell="team">$29</span><small data-cell-note="team">per seat / month</small></td>
+          </tr>
+          <tr><th scope="row">Users</th><td>1</td><td>1</td><td>Up to 25 seats</td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="4">Invoicing</th></tr>
+          <tr><th scope="row">Invoices</th><td>20 a month</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Recurring invoices</th>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+          <tr><th scope="row">Tax estimates</th>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="4">Banking</th></tr>
+          <tr><th scope="row">Bank sync</th><td>1 account</td><td>5 accounts</td><td>5 accounts</td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="4">Working together</th></tr>
+          <tr><th scope="row">Shared client list</th>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+          <tr><th scope="row">Approval workflows</th>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+          <tr><th scope="row">Audit log</th>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i no" aria-hidden="true"><use href="#i-dash"/></svg><span class="sr-only">Not included</span></td>
+            <td><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="4">Support</th></tr>
+          <tr><th scope="row">Support</th><td>Email</td><td>Priority email</td><td>Phone and priority email</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-title">
+    <h2 class="sec" id="faq-title">Before you sign up</h2>
+    <p class="sec-sub">The questions people ask most about plans, billing and their data.</p>
+    <div class="faq">
+      <details>
+        <summary>Can I switch plans later?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">Yes. Move up or down whenever you like, and the change is prorated, so you only pay for the time you spend on each plan.</p>
+      </details>
+      <details>
+        <summary>Do you offer refunds?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">Yes. If Ledgerly isn’t right for you, ask within 30 days and you’ll get a full refund.</p>
+      </details>
+      <details>
+        <summary>Is my financial data secure?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">Your data is protected with bank-level encryption, and Ledgerly’s access to your bank is read-only: it can see transactions, but it can never move money.</p>
+      </details>
+      <details>
+        <summary>Do you support multiple currencies?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">Yes. Ledgerly supports more than 40 currencies.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap close" id="start" aria-labelledby="close-title">
+    <div class="coupon paper">
+      <span class="serial">No. 0004</span>
+      <h2 id="close-title">Start free, no card required</h2>
+      <div>
+        <p>Free gives you 1 user, 20 invoices a month and bank sync for 1 account. Upgrade to Pro or Team whenever you need more.</p>
+        <a class="btn btn-ink" href="#">Start free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ledgerly</span>
+    <nav aria-label="Footer"><a href="#">Features</a><a href="#plans">Pricing</a><a href="#">Sign in</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PRICES = { pro:{ monthly:1200, annual:960 }, team:{ monthly:2900, annual:2320 } }; // cents
+  var MIN_SEATS = 1, MAX_SEATS = 25;
+  var state = { billing:'monthly', seats:3 };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var timers = new WeakMap();
+
+  function money(c){ return '$' + (c % 100 ? (c/100).toFixed(2) : String(c/100)); }
+
+  function typeInto(el, text){
+    if (el.textContent === text) return;
+    clearInterval(timers.get(el));
+    if (reduce.matches){ el.textContent = text; return; }
+    var i = 0; el.textContent = '';
+    var t = setInterval(function(){
+      i++; el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(t);
+    }, 38);
+    timers.set(el, t);
+  }
+
+  var sheet = document.getElementById('plans');
+  var amt = {}, was = {}, bill = {};
+  ['pro','team'].forEach(function(p){
+    amt[p] = sheet.querySelector('.amt[data-plan="'+p+'"]');
+    was[p] = sheet.querySelector('.was[data-plan="'+p+'"]');
+    bill[p] = sheet.querySelector('.bill[data-plan="'+p+'"]');
+    var longest = Math.max(money(PRICES[p].monthly).length, money(PRICES[p].annual).length);
+    amt[p].style.minWidth = longest + 'ch';
+  });
+  var minus = document.getElementById('seat-minus');
+  var plus = document.getElementById('seat-plus');
+  var seatOut = document.getElementById('seat-count');
+  var total = document.getElementById('team-total');
+  var status = document.getElementById('billing-status');
+
+  function renderTotal(){
+    var s = state.seats, per = PRICES.team[state.billing], monthly = per * s;
+    var label = s + (s === 1 ? ' seat' : ' seats');
+    total.innerHTML = state.billing === 'annual'
+      ? label + ': <b>' + money(monthly) + '</b> a month, billed yearly as ' + money(monthly * 12)
+      : label + ': <b>' + money(monthly) + '</b> a month';
+    seatOut.textContent = s;
+    minus.disabled = s <= MIN_SEATS;
+    plus.disabled = s >= MAX_SEATS;
+  }
+
+  function renderBilling(animate){
+    var annual = state.billing === 'annual';
+    sheet.classList.toggle('is-annual', annual);
+    ['pro','team'].forEach(function(p){
+      var c = PRICES[p][state.billing];
+      if (animate) typeInto(amt[p], money(c)); else amt[p].textContent = money(c);
+      was[p].hidden = !annual;
+      bill[p].textContent = annual
+        ? 'Billed yearly as ' + money(c * 12) + (p === 'team' ? ' per seat' : '')
+        : 'Billed monthly';
+      document.querySelector('[data-cell="'+p+'"]').textContent = money(c);
+      document.querySelector('[data-cell-note="'+p+'"]').textContent =
+        (p === 'team' ? 'per seat / month' : 'per month') + (annual ? ', billed yearly' : '');
+    });
+    renderTotal();
+  }
+
+  document.querySelectorAll('input[name="billing"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      if (!r.checked) return;
+      state.billing = r.value;
+      renderBilling(true);
+      status.textContent = state.billing === 'annual'
+        ? 'Showing annual prices, billed yearly. Pro is $9.60 and Team is $23.20 per seat a month.'
+        : 'Showing monthly prices. Pro is $12 and Team is $29 per seat a month.';
+    });
+  });
+  minus.addEventListener('click', function(){ if (state.seats > MIN_SEATS){ state.seats--; renderTotal(); } });
+  plus.addEventListener('click', function(){ if (state.seats < MAX_SEATS){ state.seats++; renderTotal(); } });
+
+  var checked = document.querySelector('input[name="billing"]:checked');
+  state.billing = checked ? checked.value : 'monthly';
+  renderBilling(false);
+})();
+</script>
+</body>
+</html>

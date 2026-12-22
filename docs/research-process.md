@@ -168,6 +168,23 @@ Read through X's oEmbed service, with each short link resolved to its real targe
   - AccessLint's MIT license is declared only in its README and marketplace file; that is now noted.
 - Each changed evaluation keeps its previous verdict in its history.
 
+### Replication from a second session
+
+A separate cloud session, with no network beyond GitHub clones, re-ran five of the tested skills on different tasks:
+- frontend-design and impeccable: build a pricing page
+- impeccable: critique and fix a flawed pricing page
+- emil-design-eng and review-animations: fix a janky modal with 14 planted problems
+- systematic-debugging: find a seeded shared-state bug
+
+Each ran twice, with and without the skill, in isolated folders without shell access. The debugging task was the one exception: it allowed `node` and `npm test`.
+
+The results agree with the earlier tests, and no verdict or rating changed:
+- **frontend-design and impeccable:** produced less templated pages than the baseline, and fewer accessibility and phone-layout failures.
+- **The two motion skills:** added precision, not coverage. The baseline also fixed all 14 planted problems.
+- **systematic-debugging:** showed no gain.
+
+Each skill page gets one line under *Testing results*. The briefs, outputs, grading and scripts are in [docs/testing/2026-12-22](testing/2026-12-22/README.md).
+
 ### What could not be checked
 
 - **Reddit, X and Hacker News.** Still blocked by this environment's network, so no feedback from them is linked. A request to create an environment that allows them was rejected by the environment service without a reason.

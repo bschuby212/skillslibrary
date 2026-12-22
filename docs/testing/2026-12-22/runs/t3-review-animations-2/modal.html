@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects</title>
+<style>
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for UI */
+  }
+
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 40px; background: #f6f6f7; color: #1c1c1f; }
+
+  /* Buttons: only transform (press) and colour (hover) animate. */
+  .btn {
+    border: 1px solid #d4d4d8; background: #fff; padding: 10px 16px; border-radius: 8px;
+    font-size: 14px; cursor: pointer; color: inherit;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { background: #f4f4f5; }
+    .btn-danger:hover { background: #b91c1c; border-color: #b91c1c; }
+  }
+
+  /* Backdrop: opacity only. Hidden via visibility (delayed on exit) so the
+     transition is interruptible and needs no JS timers or display toggling. */
+  .backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    opacity: 0; visibility: hidden;
+    transition: opacity 150ms var(--ease-out), visibility 0s linear 150ms;
+  }
+  .backdrop.open {
+    opacity: 1; visibility: visible;
+    transition: opacity 200ms var(--ease-out), visibility 0s;
+  }
+
+  /* Modal: centred, natural size, transform + opacity only.
+     Enters in 200ms, exits faster (150ms) — the system response snaps. */
+  .modal {
+    position: fixed; left: 50%; top: 50%;
+    box-sizing: border-box; width: min(420px, calc(100vw - 32px)); padding: 24px;
+    background: #fff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    transform-origin: center;
+    opacity: 0; visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.96);
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 0s linear 150ms;
+  }
+  .modal.open {
+    opacity: 1; visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s;
+  }
+  /* Keyboard-initiated (Escape) close is instant. */
+  .no-motion, .no-motion.open { transition: none !important; }
+
+  .modal h2 { margin: 0 0 8px; font-size: 18px; }
+  .modal p { margin: 0 0 24px; color: #52525b; font-size: 14px; line-height: 1.5; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Keep the fade, drop the movement. */
+    .modal, .modal.open { transform: translate(-50%, -50%); }
+    .btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="page">
+    <h1>Projects</h1>
+    <p>Marketing site redesign</p>
+    <button class="btn btn-danger" id="open">Delete project</button>
+  </main>
+
+  <div class="backdrop" id="backdrop"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="t" aria-describedby="d">
+    <h2 id="t">Delete "Marketing site redesign"?</h2>
+    <p id="d">This permanently deletes the project, its files and its history. This can't be undone.</p>
+    <div class="actions">
+      <button class="btn" id="cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm">Delete project</button>
+    </div>
+  </div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const backdrop = document.getElementById('backdrop');
+  const page = document.getElementById('page');
+  const cancelBtn = document.getElementById('cancel');
+  const confirmBtn = document.getElementById('confirm');
+  let isOpen = false;
+  let returnFocus = null;
+
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    returnFocus = document.activeElement;
+    // Class toggles drive CSS transitions, which retarget from the current
+    // state if the user reopens mid-exit — no timers, no race conditions.
+    backdrop.classList.add('open');
+    modal.classList.add('open');
+    page.inert = true;
+    cancelBtn.focus(); // safe default for a destructive confirm
+  }
+
+  function close({ instant = false } = {}) {
+    if (!isOpen) return;
+    isOpen = false;
+    if (instant) {
+      modal.classList.add('no-motion');
+      backdrop.classList.add('no-motion');
+    }
+    backdrop.classList.remove('open');
+    modal.classList.remove('open');
+    page.inert = false;
+    if (returnFocus) returnFocus.focus();
+    if (instant) {
+      modal.offsetWidth; // commit the un-animated state
+      modal.classList.remove('no-motion');
+      backdrop.classList.remove('no-motion');
+    }
+  }
+
+  document.getElementById('open').onclick = open;
+  cancelBtn.onclick = () => close();
+  confirmBtn.onclick = () => {
+    if (!isOpen) return; // guard against double-confirm
+    close();
+    console.log('deleted');
+  };
+  backdrop.onclick = () => close();
+
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { close({ instant: true }); return; }
+    if (e.key === 'Tab') {
+      // Keep focus inside the dialog.
+      const items = [cancelBtn, confirmBtn];
+      const i = items.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      items[next].focus();
+    }
+  });
+</script>
+</body>
+</html>

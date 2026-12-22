@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { detectSpdx, githubWebUrl, isXUrl, parseGithubUrl, parseXEmbedHtml, parseSkillMarkdown } from "@/lib/importers";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { detectSpdx, fetchXPost, githubWebUrl, isXUrl, parseGithubUrl, parseXEmbedHtml, parseSkillMarkdown } from "@/lib/importers";
 
 describe("parseGithubUrl", () => {
   it("parses repository roots", () => {
@@ -73,5 +73,19 @@ describe("parseXEmbedHtml", () => {
 
   it("lists the post's links but not hashtags or the post's own permalink", () => {
     expect(parseXEmbedHtml(html).hrefs).toEqual(["https://t.co/54rUGNEQAP", "https://t.co/6wIo0yJC36"]);
+  });
+});
+
+describe("X post entities and failures", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("decodes entities once, so a post that shows '&lt;' keeps it", () => {
+    const html = '<blockquote><p lang="en">Use &amp;lt;dialog&amp;gt; &amp; ship</p>&mdash; A (@a)</blockquote>';
+    expect(parseXEmbedHtml(html).text).toBe("Use &lt;dialog&gt; & ship");
+  });
+
+  it("returns null when the oEmbed endpoint fails", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 404 })));
+    expect(await fetchXPost("https://x.com/a/status/1")).toBeNull();
   });
 });

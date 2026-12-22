@@ -183,7 +183,8 @@
         "Harder test, as a third condition on a vague polish request with nine subtle problems: 6, 5 and 5 of 9, against 6, 4 and 5 without a skill and 9, 8 and 9 with make-interfaces-feel-better.",
         "Harder test, on motion it beat the baseline: all three runs moved the tab indicator to transforms and made the menu interruptible, which no baseline run did.",
         "Harder test, it left non-motion problems alone: no run enlarged the 16 px icon button (the baseline did in 3 of 3), and Escape handling was fixed in 2 of 3 runs versus 3 of 3.",
-        "Harder test, cost: $0.49-0.57 per run, versus $0.53-0.61 without."
+        "Harder test, cost: $0.49-0.57 per run, versus $0.53-0.61 without.",
+        "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a janky modal with 14 planted problems, both skill runs fixed all 14, as did both runs without it. It added an instant Escape dismissal and a structured Block verdict, with motion values nearly identical to emil-design-eng's."
       ],
       "date": "2026-12-21"
     },
