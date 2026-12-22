@@ -3,7 +3,7 @@
   "name": "web-perf",
   "description": "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.",
   "summary": "Audits loading and interaction performance (LCP, INP, CLS, Lighthouse) using Chrome DevTools MCP traces when available, and tells the agent to retrieve current thresholds from web.dev rather than trusting training data.",
-  "category": "performance",
+  "category": "frontend",
   "tags": [
     "core-web-vitals",
     "lighthouse",

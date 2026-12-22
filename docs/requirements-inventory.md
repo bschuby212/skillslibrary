@@ -29,15 +29,15 @@ Briefs, oldest first:
 | Add and delete your own skills at will | 1 | Done | e2e `add from pasted content, edit, then delete` |
 | Basic navigation | 1 | Done | Header: Library, Guide, search, theme, Add skill; mobile menu (e2e) |
 | Keyword search | 1, 9 | Done | Library search, hero search and ⌘K palette (e2e) |
-| Category filtering | 1, 9 | Done | Horizontal category tabs with counts; arrows appear when some are hidden (e2e) |
+| Category filtering | 1, 9 | Done | A Category chip menu with counts. Categories merged from 15 to 7 at your request, and the tab bar removed so nothing scrolls sideways (e2e) |
 | Favorites | 1, 9 | Done | Star on rows and pages, plus a Favorites tab; persists to `skill.json` (e2e) |
 | Recently added | 1 | Changed | The homepage section was removed by brief 7; available as "Recently added" and "Recently evaluated" sorts |
-| Quality indicators | 1, 9 | Restored | Verdict plus a six-criterion rating meter on every row and page |
+| Quality indicators | 1, 9 | Done | One rating chip on every row and page: the verdict's Lucide icon and color, plus a score out of 5 with a documented formula (`docs/rating-methodology.md`); hover shows the six ratings |
 | Compatibility information | 1, 6 | Done | Agents on rows; "Works with" and type on the detail page |
 | Tags | 1 | Done | Searchable; listed under Technical details |
 | Grid and list views | 1, 5 | Changed | Briefs 7 and 9 replaced the card grid with detailed and compact rows (e2e `compact view`) |
 | Categories expandable | 1 | Done | New category from the skill form (e2e `create from scratch with a new category`) |
-| No permanent left sidebar | 5 | Done | Removed; horizontal categories and a toolbar instead |
+| No permanent left sidebar | 5 | Done | Removed; one list with a chip toolbar instead |
 | Filters consolidated into one toolbar | 7, 9 | Done | Search, Collection, Filters menu (verdict, evidence, agent, type, with live counts), Sort and View |
 | Progressive loading instead of 40+ rows at once | 7 | Done | 12 per page with "Show 12 more" (e2e) |
 | Collections integrated into browsing | 5, 7, 9 | Done | Collection selector in the library keeps curated order; `/collections` redirects (e2e) |

@@ -86,6 +86,7 @@ These came from your feedback, not from my own QA. They're listed so the record 
 | Feedback | What changed |
 | --- | --- |
 | Two hero shaders rejected, plus "you don't have to use this logo over and over" | Replaced with an abstract light field that doesn't use the logo. The logo now appears only in the navigation. |
+| "Try a different shader format for our hero" | The soft light field was replaced with an animated halftone: a grid of violet dots sized by a slowly moving field. It stays clear of the copy and has a narrower bright edge on phones. Dots are capped so they never merge. Checked at 1440px and 390px across two frames. |
 | The first redesign was a generic landing page: too long, redundant sections, decorative numbering, a spreadsheet-like Collections page | The homepage was cut to the hero, featured skills and a way into the library. Collections became a library filter. |
 | The simplified version overcorrected and buried ratings, pros and cons | Recovery redesign. Verdicts, rating meters, pros and cons are on every row and at the top of every detail page. |
 
@@ -96,14 +97,15 @@ These came from your feedback, not from my own QA. They're listed so the record 
 | Feature | Evidence |
 | --- | --- |
 | Search: library, hero (Enter submits), ⌘K and `/` palette | e2e |
-| Category tabs with counts; arrows for hidden categories; linked category scrolled into view | e2e |
-| Filters menu: verdict, evidence, agent, type; chips; Clear all | e2e |
+| Category chip menu (seven categories, Favorites) scopes the list, heading and URL; no tab bar | e2e |
+| Rating chip menu filters by verdict, with counts and empty verdicts disabled | e2e |
+| Filters menu: evidence, agent, format; removable pills; Clear all | e2e |
 | Collections as a library filter in curated order; `/collections` redirects | e2e |
 | Sorting: recommended (default), recently evaluated, recently added, recently updated, name; curated order within a collection | e2e, each order checked row by row |
 | Detailed and compact views | e2e |
 | Progressive loading ("Show 12 more") | e2e |
 | Favorites: toggle on rows and detail pages; Favorites tab; persistence | e2e |
-| Detail page: all sections, the evaluation, verdict and rating meter | e2e |
+| Detail page: all sections, the evaluation and the rating chip | e2e |
 | Install blocks: per-agent tabs or picker, copy feedback, clipboard contents | e2e |
 | Original SKILL.md: formatted and source tabs; link-out when unlicensed | e2e |
 | Example prompts copy | e2e |
@@ -181,7 +183,8 @@ None was collected. Reddit, X and the GitHub API (issues, discussions, stars) ar
 - **Keyboard:**
   - The skip link moves focus to the content.
   - The command palette opens with `/`, moves with the arrow keys and closes on Escape.
-  - Category tabs are buttons with `aria-current`.
+  - Toolbar chips are buttons with `aria-expanded`; their menus use `menuitemradio` with `aria-checked`, and close on Escape.
+  - Each rating chip is announced as its verdict, score and the six ratings.
   - Every detail section is a labelled region.
 - **Motion:** the hero shader shows a still frame when reduced motion is requested.
 - **Not done:** a screen-reader pass with VoiceOver or NVDA, which isn't available here.
@@ -215,14 +218,16 @@ Measured on the production build on this machine. These are lab numbers, not fie
   - The URLs are validated before any request.
 - **Testing in isolation:** the two executed skills ran in a scratch directory with an empty environment, no credentials and no access to the project.
 - **Dependencies:** `npm audit` reports 0 vulnerabilities, including dev dependencies.
+- **Security check of 22 December:** all 44 skills (1,539 files) were scanned for risky patterns, and the hits were read in context. Nothing malicious was found, and one disclosure was added to hallmark (its optional settings hook). In the app, stored links are now limited to http(s), which closes a `javascript:` link path. Full results are in [docs/security/2026-12-22.md](docs/security/2026-12-22.md).
+- **Deploying elsewhere:** writes are on everywhere except Vercel, so set `SKILLS_LIBRARY_READ_ONLY=true` on any other public host.
 
 ## Automated test results
 
 | Check | Result |
 | --- | --- |
-| `npx vitest run` | 50 passed, in 6 files |
-| `npx playwright test` | 59 passed: 22 axe scans, 2 keyboard, 11 detail, 17 library and mobile, 7 managing |
-| `npm run validate` | 42 skills, 24 in Discover, 0 errors, 0 warnings |
+| `npx vitest run` | 62 passed, in 8 files (22 December) |
+| `npx playwright test` | 57 passed (22 December) |
+| `npm run validate` | 44 skills, 0 errors, 0 warnings |
 | `npm run typecheck` (app and e2e projects) | No errors |
 | `npm run build` | Succeeds |
 | `npm audit` | 0 vulnerabilities |

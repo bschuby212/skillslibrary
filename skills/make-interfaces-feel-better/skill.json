@@ -3,7 +3,7 @@
   "name": "make-interfaces-feel-better",
   "description": "Polish an existing interface or component when it feels off, jumps between states, looks uneven or responds awkwardly. Use for visual details, interaction feedback, typography, icons, surfaces and motion, or a quick or full UI polish review.",
   "summary": "Jakub Krehel's checklist for the small details that make an interface feel right: stable buttons while saving, concentric corners, optically centered icons, popups that open from their trigger, and numbers that don't shift. It starts from the moment that feels wrong, reuses the project's own tokens, and reports reviews with evidence and a verdict.",
-  "category": "design-engineering",
+  "category": "frontend",
   "tags": [
     "polish",
     "interaction",

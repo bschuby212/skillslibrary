@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+/** A web link. Only http(s), so a stored URL can never become a javascript: or data: link. */
+export const webUrl = () =>
+  z
+    .string()
+    .url()
+    .refine((u) => /^https?:\/\//i.test(u), { message: "Use an http:// or https:// link" });
+
 /**
  * Library metadata for a skill. Lives next to the skill's SKILL.md as
  * `skills/<slug>/skill.json`. The SKILL.md itself stays in the open
@@ -78,12 +85,12 @@ export const PLATFORM_LABELS: Record<Platform, string> = {
 const point = z.object({
   text: z.string().min(1),
   /** Link backing the point. Points without a source come from Claude's own review. */
-  source: z.object({ label: z.string(), url: z.string().url() }).optional(),
+  source: z.object({ label: z.string(), url: webUrl() }).optional(),
 });
 
 export const communityItemSchema = z.object({
   title: z.string().min(1),
-  url: z.string().url(),
+  url: webUrl(),
   platform: z.enum(PLATFORMS),
   sentiment: z.enum(["positive", "negative", "mixed", "neutral"]),
   summary: z.string().default(""),
@@ -210,10 +217,10 @@ export const skillMetaSchema = z.object({
   tags: z.array(z.string()).default([]),
   kind: z.enum(KINDS).default("skill"),
   agents: z.array(z.enum(AGENTS)).default(["claude-code"]),
-  author: z.object({ name: z.string(), url: z.string().url().optional() }),
+  author: z.object({ name: z.string(), url: webUrl().optional() }),
   source: z.object({
     type: z.enum(SOURCE_TYPES),
-    url: z.string().url().optional(),
+    url: webUrl().optional(),
     repo: z.string().optional(),
     path: z.string().optional(),
     ref: z.string().optional(),

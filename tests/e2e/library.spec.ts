@@ -5,12 +5,17 @@ import { expect, test, type Page } from "@playwright/test";
 
 // The same throwaway data copy the server reads (see playwright.config.ts).
 const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
-type Skill = { name: string; addedAt: string; repo?: { skillUpdatedAt?: string }; evaluation: { type: string; recommendation?: string; evaluatedAt?: string; testing?: { executed?: boolean }; ratings: Record<string, { level?: string } | undefined> } };
+type Skill = { name: string; category: string; addedAt: string; repo?: { skillUpdatedAt?: string }; evaluation: { type: string; recommendation?: string; evaluatedAt?: string; testing?: { executed?: boolean }; ratings: Record<string, { level?: string } | undefined> } };
 const loadSkills = (): Skill[] =>
   readdirSync(path.join(DATA_DIR, "skills")).map((slug) => JSON.parse(readFileSync(path.join(DATA_DIR, "skills", slug, "skill.json"), "utf8")) as Skill);
 
 const rows = (page: Page) => page.getByRole("list", { name: "Skills" }).locator(":scope > li");
-const sortSelect = (page: Page) => page.getByLabel("Sort", { exact: true }).filter({ visible: true });
+/** Opens a toolbar chip's menu and picks an option by its label. */
+const pick = async (page: Page, chip: string, option: string | RegExp) => {
+  await page.getByRole("button", { name: new RegExp(`^${chip}:`) }).click();
+  await page.getByRole("menu", { name: chip }).getByRole("menuitemradio", { name: option }).click();
+};
+const chip = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^${name}:`) });
 
 test.describe("library", () => {
   test("search filters results, shows an empty state and clears", async ({ page }) => {
@@ -37,53 +42,44 @@ test.describe("library", () => {
     await expect(page.getByText(/^Showing 24 of 4\d$/)).toBeVisible();
   });
 
-  test("rows lead with verdict, rating meter, strength and limitation", async ({ page }) => {
+  test("rows lead with the rating chip, strength and limitation", async ({ page }) => {
     await page.goto("/skills");
     const first = rows(page).first();
     await expect(first.getByRole("link").first()).toBeVisible();
-    await expect(first.getByText("Recommended")).toBeVisible();
-    await expect(first.getByRole("img", { name: /ratings/i })).toBeVisible();
+    await expect(first.getByRole("img", { name: /^Recommended, score \d\.\d out of 5/ })).toBeVisible();
     await expect(first.getByText("Strength:")).toBeAttached();
     await expect(first.getByText("Limitation:")).toBeAttached();
   });
 
-  test("category tabs update heading, URL and active state", async ({ page }) => {
+  test("the category chip scopes the list, heading and URL, with no tabs to scroll", async ({ page }) => {
     await page.goto("/skills");
-    const tabs = page.getByRole("navigation", { name: "Categories" });
-    await tabs.getByRole("button", { name: /^Security/ }).click();
-    await expect(page).toHaveURL(/category=security/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Security");
-    await expect(tabs.getByRole("button", { name: /^Security/ })).toHaveAttribute("aria-current", "true");
-    await expect(rows(page)).toHaveCount(5);
+    await expect(page.getByRole("navigation", { name: "Categories" })).toHaveCount(0);
+    const count = loadSkills().filter((s) => s.category === "testing-security").length;
+    await pick(page, "Category", /^Testing & Security/);
+    await expect(page).toHaveURL(/category=testing-security/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Testing & Security");
+    await expect(chip(page, "Category")).toContainText("Testing & Security");
+    await expect(rows(page)).toHaveCount(Math.min(count, 12));
+    await pick(page, "Category", "All categories");
+    await expect(page).not.toHaveURL(/category=/);
   });
 
-  test("hidden categories are reachable with arrows, and a linked category is scrolled into view", async ({ page }) => {
+  test("the rating chip filters by verdict and disables empty ones", async ({ page }) => {
     await page.goto("/skills");
-    const nav = page.getByRole("navigation", { name: "Categories" });
-    const last = nav.getByRole("button").last();
-    const arrow = (side: "left" | "right") => nav.locator(`div:has(> button[aria-hidden="true"]).${side}-0 button`);
-    await expect(last).not.toBeInViewport();
-    await expect(arrow("left")).toHaveCount(0);
-    // Smooth scrolling can lag under load, so keep pressing the arrow until the last tab shows.
-    await expect(async () => {
-      if (await arrow("right").count()) await arrow("right").click();
-      await expect(last).toBeInViewport({ timeout: 600 });
-    }).toPass({ timeout: 15_000 });
-    await expect(arrow("right")).toHaveCount(0);
-    await expect(arrow("left")).toHaveCount(1);
-
-    // Select the last category, reload from its URL: the tab starts out visible.
-    await last.click();
-    await expect(page).toHaveURL(/category=/);
-    await page.reload();
-    await expect(nav.locator('[aria-current="true"]')).toBeInViewport();
+    await chip(page, "Rating").click();
+    const menu = page.getByRole("menu", { name: "Rating" });
+    // Nothing is highly recommended yet, so that option can't be picked.
+    await expect(menu.getByRole("menuitemradio", { name: /^Highly recommended/ })).toBeDisabled();
+    await menu.getByRole("menuitemradio", { name: /^Situational/ }).click();
+    await expect(page).toHaveURL(/verdict=situational/);
+    const situational = loadSkills().filter((s) => s.evaluation.recommendation === "situational").length;
+    await expect(rows(page)).toHaveCount(Math.min(situational, 12));
+    await expect(rows(page).first().getByRole("img", { name: /^Situational, score/ })).toBeVisible();
   });
 
   test("filters show counts, disable dead ends and narrow results", async ({ page }) => {
     await page.goto("/skills");
     await page.getByRole("button", { name: "Filters" }).click();
-    // Nothing in the library is highly recommended yet, so that option can't be picked.
-    await expect(page.getByRole("checkbox", { name: /^Highly recommended, 0 skills/ })).toHaveAttribute("aria-disabled", "true");
     const combined = loadSkills().filter((s) => s.evaluation.type === "combined").length;
     await page.getByRole("checkbox", { name: new RegExp(`^Tested and reported, ${combined} skills`) }).click();
     await expect(page).toHaveURL(/eval=combined/);
@@ -97,7 +93,7 @@ test.describe("library", () => {
 
   test("sort, agent filter and compact view are reflected in the URL", async ({ page }) => {
     await page.goto("/skills");
-    await sortSelect(page).selectOption("name");
+    await pick(page, "Sort", "Name");
     await expect(page).toHaveURL(/sort=name/);
     await expect(rows(page).first().getByRole("link").first()).toHaveText("accessibility-audit");
 
@@ -114,13 +110,21 @@ test.describe("library", () => {
 
   test("every sort order puts skills in the documented order", async ({ page }) => {
     // An independent statement of each order, checked against the rendered first page.
-    const VERDICT = ["highly-recommended", "recommended", "situational", "experimental", "not-recommended"];
+    // The score, restated from docs/rating-methodology.md.
+    const BAND: Record<string, number> = { "highly-recommended": 4.5, recommended: 3.5, situational: 2.5, experimental: 1.5, "not-recommended": 0.5 };
+    const WEIGHT: Record<string, number> = { usefulness: 0.25, outputQuality: 0.25, reliability: 0.15, easeOfUse: 0.1, documentation: 0.1, maintainability: 0.15 };
+    const POINTS: Record<string, number> = { strong: 5, adequate: 3.5, weak: 1.5 };
+    const score = (s: Skill) => {
+      const rec = s.evaluation.recommendation;
+      if (!rec) return -1;
+      const pts = Object.entries(WEIGHT).reduce((sum, [c, w]) => sum + w * (s.evaluation.ratings[c]?.level ? POINTS[s.evaluation.ratings[c]!.level!]! : 2.5), 0);
+      return Math.round((BAND[rec]! + 0.9 * ((pts - 1.5) / 3.5)) * 10) / 10;
+    };
     const EVIDENCE = ["combined", "tested", "community", "analysis", "none"];
-    const rank = (s: Skill) => (s.evaluation.recommendation ? VERDICT.indexOf(s.evaluation.recommendation) : 5);
-    const strong = (s: Skill) => Object.values(s.evaluation.ratings).filter((r) => r?.level === "strong").length;
     const byName = (a: Skill, b: Skill) => a.name.localeCompare(b.name);
+    const LABEL: Record<string, string> = { recommended: "Best rated", evaluated: "Recently evaluated", recent: "Recently added", updated: "Recently updated", name: "Name" };
     const orders: Record<string, (a: Skill, b: Skill) => number> = {
-      recommended: (a, b) => rank(a) - rank(b) || EVIDENCE.indexOf(a.evaluation.type) - EVIDENCE.indexOf(b.evaluation.type) || strong(b) - strong(a) || byName(a, b),
+      recommended: (a, b) => score(b) - score(a) || EVIDENCE.indexOf(a.evaluation.type) - EVIDENCE.indexOf(b.evaluation.type) || byName(a, b),
       evaluated: (a, b) =>
         (b.evaluation.evaluatedAt ?? "").localeCompare(a.evaluation.evaluatedAt ?? "") || Number(Boolean(b.evaluation.testing?.executed)) - Number(Boolean(a.evaluation.testing?.executed)) || byName(a, b),
       recent: (a, b) => b.addedAt.localeCompare(a.addedAt) || byName(a, b),
@@ -128,10 +132,10 @@ test.describe("library", () => {
       name: byName,
     };
     await page.goto("/skills");
-    await expect(sortSelect(page)).toHaveValue("recommended");
+    await expect(chip(page, "Sort")).toContainText("Best rated");
     for (const [sort, compare] of Object.entries(orders)) {
       const expected = loadSkills().sort(compare).slice(0, 12).map((s) => s.name);
-      await sortSelect(page).selectOption(sort);
+      await pick(page, "Sort", LABEL[sort]!);
       if (sort !== "recommended") await expect(page).toHaveURL(new RegExp(`sort=${sort}`));
       await expect(rows(page).first().getByRole("link").first()).toHaveText(expected[0]!);
       await expect(rows(page)).toHaveCount(12);
@@ -142,10 +146,10 @@ test.describe("library", () => {
 
   test("collections scope the library and keep their curated order", async ({ page }) => {
     await page.goto("/skills");
-    await page.getByLabel("Collection").selectOption({ label: "The Design Engineer's Toolkit" });
+    await pick(page, "Collection", /^The Design Engineer's Toolkit/);
     await expect(page).toHaveURL(/collection=design-engineers-toolkit/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Design Engineer's Toolkit");
-    await expect(sortSelect(page)).toHaveValue("curated");
+    await expect(chip(page, "Sort")).toContainText("Collection order");
     await expect(rows(page)).toHaveCount(6);
   });
 

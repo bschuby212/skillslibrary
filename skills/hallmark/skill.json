@@ -3,7 +3,7 @@
   "name": "hallmark",
   "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
   "summary": "A design skill for new sites and pages with a non-waivable 'floor' (tokens for every color and font, no `transition: all`, focus-visible on everything, reduced-motion fallbacks, no invented metrics or testimonials) and a dealt direction so consecutive builds don't converge.",
-  "category": "web-design",
+  "category": "ui-visual-design",
   "tags": [
     "landing-page",
     "anti-slop",
@@ -58,7 +58,8 @@
     "risk": "low",
     "notes": [
       "Optional image generation sends prompts to Together AI only when TOGETHER_API_KEY is set.",
-      "Render scripts drive a local Chrome via puppeteer-core."
+      "Render scripts drive a local Chrome via puppeteer-core.",
+      "Offers an optional install-hook.mjs that adds a PostToolUse lint hook to .claude/settings.json (project, or global with --global). It runs only if you or the agent invoke it; review the hook before accepting."
     ]
   },
   "repo": {

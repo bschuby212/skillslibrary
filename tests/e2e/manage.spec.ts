@@ -71,7 +71,8 @@ test.describe("managing skills", () => {
     await page.getByRole("button", { name: "Add to library" }).click();
     await expect(page).toHaveURL(/\/skills\/my-handoff-checklist$/);
     await page.goto("/skills");
-    await expect(page.getByRole("navigation", { name: "Categories" }).getByRole("button", { name: /^Handoff/ })).toBeVisible();
+    await page.getByRole("button", { name: /^Category:/ }).click();
+    await expect(page.getByRole("menu", { name: "Category" }).getByRole("menuitemradio", { name: /^Handoff/ })).toBeVisible();
   });
 
   test("rejects invalid GitHub and X URLs", async ({ page }) => {

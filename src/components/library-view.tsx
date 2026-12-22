@@ -1,9 +1,9 @@
 "use client";
 
-import { Check, ChevronLeft, ChevronRight, LayoutList, Rows3, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { ArrowDownWideNarrow, Check, ChevronDown, LayoutList, Library, Rows3, Search, Shapes, SlidersHorizontal, Star, ThumbsUp, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { recommendationRank } from "@/lib/analyze";
+import { skillScore } from "@/lib/score";
 import {
   AGENTS,
   AGENT_LABELS,
@@ -11,7 +11,6 @@ import {
   EVALUATION_TYPES,
   KINDS,
   KIND_LABELS,
-  RATING_CRITERIA,
   RECOMMENDATIONS,
   RECOMMENDATION_LABELS,
   type Agent,
@@ -21,6 +20,7 @@ import {
   type SkillMeta,
 } from "@/lib/types";
 import { SkillRow, SkillRowHeader, type RowVariant } from "./skill-row";
+import { VERDICT_ICON_COLOR, VERDICT_STYLE } from "./skill-bits";
 import { ButtonLink, cx, inputClass } from "./ui";
 
 export type LibraryItem = SkillMeta;
@@ -148,43 +148,11 @@ export function LibraryView({ skills, categories, collections, writable, embedde
     return counts;
   }, [skills, matches]);
 
-  // Category tabs scroll sideways when they don't fit; arrows show only while some are hidden.
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const [tabEdges, setTabEdges] = useState({ left: false, right: false });
-  useEffect(() => {
-    const el = tabsRef.current;
-    if (!el) return;
-    const check = () => setTabEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
-    check();
-    el.addEventListener("scroll", check, { passive: true });
-    const observer = new ResizeObserver(check);
-    observer.observe(el);
-    return () => {
-      el.removeEventListener("scroll", check);
-      observer.disconnect();
-    };
-  }, []);
-  // Bring the active category into view, e.g. when it was opened from a link.
-  useEffect(() => {
-    const el = tabsRef.current;
-    const active = el?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!el || !active) return;
-    const { left, right } = active.getBoundingClientRect();
-    const box = el.getBoundingClientRect();
-    if (left < box.left || right > box.right) el.scrollLeft += left - box.left - box.width / 2 + (right - left) / 2;
-  }, [category, favorites]);
-  const scrollTabs = (direction: 1 | -1) => {
-    const el = tabsRef.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: direction * el.clientWidth * 0.6, behavior: reduce ? "auto" : "smooth" });
-  };
-
   const results = useMemo(() => {
     const order = collection ? collection.items.map((i) => i.skill) : null;
     const list = skills.filter((s) => matches(s));
-    const strong = (s: LibraryItem) => RATING_CRITERIA.filter((c) => s.evaluation.ratings[c]?.level === "strong").length;
-    // Within a verdict, stronger evidence first (tested or community beats instruction review), then stronger ratings.
+    const score = (s: LibraryItem) => skillScore(s.evaluation) ?? -1;
+    // Highest score first; at the same score, stronger evidence first (tested or community beats instruction review).
     const evidence = (s: LibraryItem) => ({ combined: 0, tested: 1, community: 2, analysis: 3, none: 4 })[s.evaluation.type];
     return list.sort((a, b) => {
       // A collection keeps its curated order unless a sort is chosen explicitly.
@@ -194,7 +162,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
       if (sort === "evaluated")
         return (b.evaluation.evaluatedAt ?? "").localeCompare(a.evaluation.evaluatedAt ?? "") || Number(Boolean(b.evaluation.testing?.executed)) - Number(Boolean(a.evaluation.testing?.executed)) || a.name.localeCompare(b.name);
       if (sort === "recent") return b.addedAt.localeCompare(a.addedAt) || a.name.localeCompare(b.name);
-      return recommendationRank(a.evaluation.recommendation) - recommendationRank(b.evaluation.recommendation) || evidence(a) - evidence(b) || strong(b) - strong(a) || a.name.localeCompare(b.name);
+      return score(b) - score(a) || evidence(a) - evidence(b) || a.name.localeCompare(b.name);
     });
   }, [skills, matches, collection, sort, params]);
 
@@ -206,17 +174,16 @@ export function LibraryView({ skills, categories, collections, writable, embedde
     for (const s of skills) m.set(s.category, (m.get(s.category) ?? 0) + 1);
     return m;
   }, [skills]);
+  const visibleCategories = categories.filter((c) => (categoryCounts.get(c.slug) ?? 0) > 0 || c.slug === category);
   const favoriteCount = skills.filter((s) => s.favorite).length;
 
   const chips: Array<{ label: string; clear: Record<string, null> }> = [
-    ...(collection ? [{ label: collection.name, clear: { collection: null } }] : []),
-    ...(verdict ? [{ label: RECOMMENDATION_LABELS[verdict].label, clear: { verdict: null } }] : []),
     ...(evalType ? [{ label: EVALUATION_LABELS[evalType].label, clear: { eval: null } }] : []),
     ...(agent ? [{ label: AGENT_LABELS[agent], clear: { agent: null } }] : []),
     ...(kind ? [{ label: KIND_LABELS[kind], clear: { kind: null } }] : []),
     ...(source ? [{ label: `From ${source}`, clear: { source: null } }] : []),
   ];
-  const filterCount = [verdict, evalType, agent, kind].filter(Boolean).length;
+  const filterCount = [evalType, agent, kind].filter(Boolean).length;
 
   const scopeTitle = collection?.name ?? (category ? categoryMap.get(category)?.name : favorites ? "Favorites" : undefined);
   const scopeDescription = collection?.description ?? (category ? categoryMap.get(category)?.description : undefined);
@@ -239,114 +206,97 @@ export function LibraryView({ skills, categories, collections, writable, embedde
         </div>
       </div>
 
-      {/* Categories: the primary way to narrow, always one tap away. */}
-      <nav aria-label="Categories" className="relative mt-6 border-b border-border">
-        <div ref={tabsRef} className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <CategoryTab active={!category && !favorites} onClick={() => update({ category: null, filter: null })} count={skills.length}>
-            All
-          </CategoryTab>
-          <CategoryTab active={favorites} onClick={() => update({ filter: favorites ? null : "favorites", category: null })} count={favoriteCount}>
-            <Star className="size-3.5" aria-hidden />
-            Favorites
-          </CategoryTab>
-          {categories
-            .filter((c) => (categoryCounts.get(c.slug) ?? 0) > 0 || c.slug === category)
-            .map((c) => (
-              <CategoryTab key={c.slug} active={category === c.slug} onClick={() => update({ category: category === c.slug ? null : c.slug, filter: null })} count={categoryCounts.get(c.slug) ?? 0}>
-                {c.name}
-              </CategoryTab>
-            ))}
-        </div>
-        {tabEdges.left ? <TabScroller side="left" onClick={() => scrollTabs(-1)} /> : null}
-        {tabEdges.right ? <TabScroller side="right" onClick={() => scrollTabs(1)} /> : null}
-      </nav>
+      {/* Search, then five chips: category, rating, collection, more filters and sort. One list, no tabs, nothing scrolls sideways. */}
+      <div className="relative mt-6">
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
+        <label htmlFor={embedded ? "home-library-search" : "library-search"} className="sr-only">
+          Search skills
+        </label>
+        <input
+          id={embedded ? "home-library-search" : "library-search"}
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by name, author, tag or task"
+          className={cx(inputClass, "h-11 pl-9 pr-9 text-[15px]")}
+        />
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="absolute right-2 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded text-fg-subtle hover:text-fg"
+          >
+            <X className="size-3.5" />
+          </button>
+        ) : null}
+      </div>
 
-      {/* Toolbar */}
-      <div className="mt-5 flex flex-col gap-2 lg:flex-row lg:items-center">
-        <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
-          <label htmlFor={embedded ? "home-library-search" : "library-search"} className="sr-only">
-            Search skills
-          </label>
-          <input
-            id={embedded ? "home-library-search" : "library-search"}
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, author, tag or task"
-            className={cx(inputClass, "h-10 pl-9 pr-9 text-[14px]")}
-          />
-          {query ? (
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <ChipMenu
+          name="Category"
+          icon={<Shapes />}
+          value={favorites ? "__favorites" : category}
+          clearLabel="All categories"
+          options={[
+            { value: "__favorites", label: "Favorites", count: favoriteCount, icon: <Star /> },
+            ...visibleCategories.map((c, i) => ({ value: c.slug, label: c.name, count: categoryCounts.get(c.slug) ?? 0, divider: i === 0 })),
+          ]}
+          onChange={(v) => (v === "__favorites" ? update({ filter: "favorites", category: null }) : update({ category: v, filter: null }))}
+        />
+        <ChipMenu
+          name="Rating"
+          icon={<ThumbsUp />}
+          value={verdict}
+          clearLabel="Any rating"
+          options={RECOMMENDATIONS.map((r) => {
+            const Icon = VERDICT_STYLE[r].icon;
+            return { value: r, label: RECOMMENDATION_LABELS[r].label, count: facetCounts.verdict[r] ?? 0, icon: <Icon className={VERDICT_ICON_COLOR[r]} /> };
+          })}
+          onChange={(v) => update({ verdict: v })}
+        />
+        <ChipMenu
+          name="Collection"
+          icon={<Library />}
+          value={collectionSlug}
+          clearLabel="All collections"
+          options={collections.map((c) => ({ value: c.slug, label: c.name, count: c.items.length }))}
+          onChange={(v) => update({ collection: v, sort: null })}
+        />
+        <FiltersMenu count={filterCount} evalType={evalType} agent={agent} kind={kind} counts={facetCounts} onChange={(changes) => update(changes)} />
+        <ChipMenu
+          name="Sort"
+          icon={<ArrowDownWideNarrow />}
+          value={collection && !params.get("sort") ? "curated" : sort}
+          options={[
+            ...(collection ? [{ value: "curated", label: "Collection order" }] : []),
+            ...(Object.keys(SORT_LABELS) as Sort[]).map((k) => ({ value: k, label: SORT_LABELS[k] })),
+          ]}
+          onChange={(v) => update({ sort: !v || v === "recommended" || v === "curated" ? null : v })}
+        />
+        <div role="radiogroup" aria-label="View" className="ml-auto flex h-9 shrink-0 rounded-md border border-border p-0.5 max-md:hidden">
+          {(
+            [
+              ["detailed", "Detailed view", Rows3],
+              ["compact", "Compact view", LayoutList],
+            ] as const
+          ).map(([value, label, Icon]) => (
             <button
+              key={value}
               type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute right-2 top-1/2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded text-fg-subtle hover:text-fg"
+              role="radio"
+              aria-checked={view === value}
+              aria-label={label}
+              title={label}
+              onClick={() => update({ view: value === "detailed" ? null : value })}
+              className={cx(
+                "inline-flex w-8 items-center justify-center rounded-[5px] transition-colors",
+                view === value ? "bg-bg-muted text-fg" : "text-fg-subtle hover:text-fg",
+              )}
             >
-              <X className="size-3.5" />
+              <Icon className="size-4" />
             </button>
-          ) : null}
-        </div>
-        <div className="flex gap-2">
-          <Select
-            label="Collection"
-            className="min-w-0 flex-1 lg:w-52 lg:flex-none"
-            value={collectionSlug ?? ""}
-            onChange={(v) => update({ collection: v || null, sort: null })}
-          >
-            <option value="">All collections</option>
-            {collections.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </Select>
-          <FiltersMenu
-            count={filterCount}
-            verdict={verdict}
-            evalType={evalType}
-            agent={agent}
-            kind={kind}
-            counts={facetCounts}
-            onChange={(changes) => update(changes)}
-          />
-          <Select
-            label="Sort"
-            className="w-auto shrink-0 max-md:hidden"
-            value={collection && !params.get("sort") ? "curated" : sort}
-            onChange={(v) => update({ sort: v === "recommended" || v === "curated" ? null : v })}
-          >
-            {collection ? <option value="curated">Collection order</option> : null}
-            {(Object.keys(SORT_LABELS) as Sort[]).map((k) => (
-              <option key={k} value={k}>
-                {SORT_LABELS[k]}
-              </option>
-            ))}
-          </Select>
-          <div role="radiogroup" aria-label="View" className="flex h-10 shrink-0 rounded-md border border-border p-0.5 max-md:hidden">
-            {(
-              [
-                ["detailed", "Detailed view", Rows3],
-                ["compact", "Compact view", LayoutList],
-              ] as const
-            ).map(([value, label, Icon]) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={view === value}
-                aria-label={label}
-                title={label}
-                onClick={() => update({ view: value === "detailed" ? null : value })}
-                className={cx(
-                  "inline-flex w-9 items-center justify-center rounded-[5px] transition-colors",
-                  view === value ? "bg-bg-muted text-fg" : "text-fg-subtle hover:text-fg",
-                )}
-              >
-                <Icon className="size-4" />
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
 
@@ -366,31 +316,17 @@ export function LibraryView({ skills, categories, collections, writable, embedde
             <span className="sr-only">(remove filter)</span>
           </button>
         ))}
-        {query || chips.length ? (
+        {query || chips.length || category || verdict || favorites || collection ? (
           <button type="button" onClick={clearAll} className="ml-1 text-[14px] font-medium text-accent hover:underline">
             Clear all
           </button>
         ) : null}
-        <Select
-          label="Sort"
-          className="ml-auto md:hidden"
-          value={collection && !params.get("sort") ? "curated" : sort}
-          onChange={(v) => update({ sort: v === "recommended" || v === "curated" ? null : v })}
-          size="sm"
-        >
-          {collection ? <option value="curated">Collection order</option> : null}
-          {(Object.keys(SORT_LABELS) as Sort[]).map((k) => (
-            <option key={k} value={k}>
-              {SORT_LABELS[k]}
-            </option>
-          ))}
-        </Select>
       </div>
 
       {embedded && collection ? <p className="mt-3 max-w-2xl text-[14px] leading-6 text-fg-muted">{collection.description}</p> : null}
 
       {results.length === 0 ? (
-        <Empty favorites={favorites} refined={Boolean(query || chips.length)} writable={writable} />
+        <Empty favorites={favorites} refined={Boolean(query || chips.length || category || verdict || collection)} writable={writable} />
       ) : (
         <>
           <div className="mt-6">
@@ -428,50 +364,8 @@ export function LibraryView({ skills, categories, collections, writable, embedde
   );
 }
 
-function CategoryTab({ active, onClick, count, children }: { active: boolean; onClick: () => void; count: number; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-current={active ? "true" : undefined}
-      className={cx(
-        "inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 text-[14px] transition-colors",
-        active ? "border-fg font-medium text-fg" : "border-transparent text-fg-muted hover:text-fg",
-      )}
-    >
-      {children}
-      <span className={cx("text-[12px] tabular-nums", active ? "text-fg-muted" : "text-fg-subtle")}>{count}</span>
-    </button>
-  );
-}
-
-/** Mouse affordance for hidden category tabs. Keyboard users reach every tab with Tab, which scrolls it into view. */
-function TabScroller({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
-  const Icon = side === "left" ? ChevronLeft : ChevronRight;
-  return (
-    <div
-      className={cx(
-        "pointer-events-none absolute inset-y-0 flex w-20 items-center",
-        side === "left" ? "left-0 justify-start bg-gradient-to-r" : "right-0 justify-end bg-gradient-to-l",
-        "from-bg from-40% to-transparent",
-      )}
-    >
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden
-        onClick={onClick}
-        className="pointer-events-auto grid size-7 place-items-center rounded-full border border-border bg-bg text-fg-muted shadow-sm transition-colors hover:text-fg"
-      >
-        <Icon className="size-4" />
-      </button>
-    </div>
-  );
-}
-
 function FiltersMenu({
   count,
-  verdict,
   evalType,
   agent,
   kind,
@@ -480,7 +374,6 @@ function FiltersMenu({
 }: {
   count: number;
   counts: Record<"verdict" | "eval" | "agent" | "kind", Record<string, number>>;
-  verdict: Recommendation | null;
   evalType: EvaluationType | null;
   agent: Agent | null;
   kind: Kind | null;
@@ -506,10 +399,9 @@ function FiltersMenu({
   }, [open]);
 
   const groups: Array<{ key: keyof typeof counts; title: string; value: string | null; options: Array<[string, string]> }> = [
-    { key: "verdict", title: "Verdict", value: verdict, options: RECOMMENDATIONS.map((r) => [r, RECOMMENDATION_LABELS[r].label]) },
     { key: "eval", title: "Evidence", value: evalType, options: EVALUATION_TYPES.map((t) => [t, EVIDENCE_SHORT[t]]) },
     { key: "agent", title: "Works with", value: agent, options: AGENTS.filter((a) => a !== "other").map((a) => [a, AGENT_LABELS[a]]) },
-    { key: "kind", title: "Type", value: kind, options: KINDS.map((k) => [k, KIND_LABELS[k]]) },
+    { key: "kind", title: "Format", value: kind, options: KINDS.map((k) => [k, KIND_LABELS[k]]) },
   ];
 
   return (
@@ -520,8 +412,8 @@ function FiltersMenu({
         aria-expanded={open}
         aria-controls="library-filters"
         className={cx(
-          "inline-flex h-10 items-center gap-2 rounded-md border px-3 text-[14px] transition-colors hover:border-border-strong hover:text-fg",
-          count ? "border-border-strong text-fg" : "border-border text-fg-muted",
+          "inline-flex h-9 items-center gap-2 rounded-md border px-3 text-[14px] transition-colors hover:border-border-strong hover:text-fg",
+          count ? "border-accent/40 bg-accent/[0.06] text-fg" : "border-border text-fg-muted",
         )}
       >
         <SlidersHorizontal className="size-3.5" aria-hidden />
@@ -531,7 +423,7 @@ function FiltersMenu({
       {open ? (
         <div
           id="library-filters"
-          className="absolute right-0 top-full z-40 mt-2 grid w-[min(46rem,calc(100vw-2rem))] grid-cols-2 gap-x-6 gap-y-5 rounded-xl border border-border bg-bg p-5 shadow-[0_16px_48px_rgb(0_0_0/0.12)] md:grid-cols-4 max-md:-right-px max-md:left-auto"
+          className="absolute left-0 top-full z-40 mt-2 grid w-[min(36rem,calc(100vw-2rem))] grid-cols-2 gap-x-6 gap-y-5 rounded-xl border border-border bg-bg p-5 shadow-[0_16px_48px_rgb(0_0_0/0.12)] md:grid-cols-3 max-md:fixed max-md:inset-x-4 max-md:top-auto max-md:w-auto"
         >
           {groups.map((g) => (
             <fieldset key={g.key} className="min-w-0">
@@ -574,43 +466,6 @@ function FiltersMenu({
   );
 }
 
-function Select({
-  label,
-  value,
-  onChange,
-  className,
-  children,
-  size = "md",
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  className?: string;
-  children: ReactNode;
-  size?: "sm" | "md";
-}) {
-  return (
-    <label className={cx("relative min-w-0", className)}>
-      <span className="sr-only">{label}</span>
-      <select
-        aria-label={label}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={cx(
-          "w-full appearance-none truncate rounded-md border bg-bg pl-3 pr-8 transition-colors hover:border-border-strong hover:text-fg focus:outline-none focus-visible:outline-2 focus-visible:outline-ring",
-          size === "sm" ? "h-8 text-[12px]" : "h-10 text-[14px]",
-          value && value !== "recommended" && value !== "curated" ? "border-border-strong text-fg" : "border-border text-fg-muted",
-        )}
-      >
-        {children}
-      </select>
-      <svg aria-hidden viewBox="0 0 12 12" className="pointer-events-none absolute right-3 top-1/2 size-3 -translate-y-1/2 text-fg-subtle">
-        <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </label>
-  );
-}
-
 function Empty({ favorites, refined, writable }: { favorites: boolean; refined: boolean; writable: boolean }) {
   return (
     <div className="border-t border-border py-20 text-center">
@@ -627,6 +482,112 @@ function Empty({ favorites, refined, writable }: { favorites: boolean; refined: 
           <ButtonLink href="/new" size="sm" variant="primary">
             Add skill
           </ButtonLink>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+type ChipOption = { value: string; label: string; count?: number; icon?: ReactNode; divider?: boolean };
+
+/**
+ * A toolbar chip that opens a single-choice menu. Shows its name until a value is
+ * picked, then the value. Closes on choice, Escape or a click outside.
+ */
+function ChipMenu({
+  name,
+  icon,
+  value,
+  options,
+  onChange,
+  align = "left",
+  clearLabel,
+}: {
+  name: string;
+  icon: ReactNode;
+  value: string | null;
+  options: ChipOption[];
+  onChange: (value: string | null) => void;
+  align?: "left" | "right";
+  /** The option that clears the choice, e.g. "All categories". Omit when a value is always set. */
+  clearLabel?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const id = `chip-${name.toLowerCase().replace(/\W+/g, "-")}`;
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const selected = options.find((o) => o.value === value);
+  const active = Boolean(clearLabel && selected);
+  const all: ChipOption[] = clearLabel ? [{ value: "", label: clearLabel }, ...options] : options;
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`${name}: ${selected ? selected.label : clearLabel ?? ""}`}
+        className={cx(
+          "inline-flex h-9 items-center gap-2 rounded-md border px-3 text-[14px] transition-colors hover:border-border-strong hover:text-fg",
+          active ? "border-accent/40 bg-accent/[0.06] text-fg" : "border-border text-fg-muted",
+        )}
+      >
+        <span aria-hidden className="flex shrink-0 items-center [&_svg]:size-3.5">
+          {active && selected?.icon ? selected.icon : icon}
+        </span>
+        <span className="max-w-48 truncate">{active || !clearLabel ? selected?.label ?? name : name}</span>
+        <ChevronDown aria-hidden className={cx("size-3.5 shrink-0 text-fg-subtle transition-transform", open && "rotate-180")} />
+      </button>
+      {open ? (
+        <div
+          id={id}
+          role="menu"
+          aria-label={name}
+          className={cx(
+            "absolute top-full z-40 mt-2 w-64 rounded-xl border border-border bg-bg p-1.5 shadow-[0_16px_48px_rgb(0_0_0/0.12)]",
+            align === "right" ? "right-0" : "left-0",
+          )}
+        >
+          {all.map((o) => {
+            const checked = (o.value || null) === (value || null);
+            return (
+              <div key={o.value || "__all"}>
+                {o.divider ? <div role="separator" className="mx-2 my-1.5 border-t border-border" /> : null}
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={checked}
+                  disabled={o.count === 0 && !checked}
+                  onClick={() => {
+                    onChange(o.value || null);
+                    setOpen(false);
+                  }}
+                  className={cx(
+                    "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[14px] transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+                    checked ? "bg-bg-muted text-fg" : "text-fg-muted hover:bg-bg-subtle hover:text-fg",
+                  )}
+                >
+                  {o.icon ? <span aria-hidden className="flex shrink-0 items-center [&_svg]:size-3.5">{o.icon}</span> : null}
+                  <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                  {o.count !== undefined ? <span className="text-[12px] tabular-nums text-fg-subtle">{o.count}</span> : null}
+                  <Check aria-hidden className={cx("size-3.5 shrink-0 text-accent", !checked && "invisible")} />
+                </button>
+              </div>
+            );
+          })}
         </div>
       ) : null}
     </div>

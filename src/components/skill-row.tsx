@@ -2,7 +2,7 @@ import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { AGENT_LABELS, EVALUATION_LABELS, type SkillMeta } from "@/lib/types";
 import { FavoriteButton } from "./favorite-button";
-import { RatingMeter, RecommendationLabel } from "./skill-bits";
+import { VerdictChip } from "./skill-bits";
 import { cx } from "./ui";
 
 export type RowSkill = SkillMeta;
@@ -20,15 +20,14 @@ export function plainSummary(s: Pick<SkillMeta, "summary" | "description">): str
  * trade-offs line up vertically and skills can be compared down the list.
  */
 export const ROW_GRID = "lg:grid-cols-[minmax(0,1.1fr)_12.5rem_minmax(0,1fr)_2.25rem]";
-const COMPACT_GRID = "sm:grid-cols-[minmax(0,1fr)_11rem_7.5rem_2.25rem]";
+const COMPACT_GRID = "sm:grid-cols-[minmax(0,1fr)_12rem_2.25rem]";
 
 export function SkillRowHeader({ variant }: { variant: RowVariant }) {
   if (variant === "compact") {
     return (
       <div aria-hidden className={cx("hidden gap-x-8 border-b border-border pb-3 text-[12px] text-fg-subtle sm:grid", COMPACT_GRID)}>
         <span>Skill</span>
-        <span>Verdict</span>
-        <span>Ratings</span>
+        <span>Rating</span>
         <span />
       </div>
     );
@@ -36,7 +35,7 @@ export function SkillRowHeader({ variant }: { variant: RowVariant }) {
   return (
     <div aria-hidden className={cx("hidden gap-x-10 border-b border-border pb-3 text-[12px] text-fg-subtle lg:grid", ROW_GRID)}>
       <span>Skill</span>
-      <span>Evaluation</span>
+      <span>Rating</span>
       <span>Strength and limitation</span>
       <span />
     </div>
@@ -71,8 +70,7 @@ export function SkillRow({ skill: s, category, note, writable, variant = "detail
           </Link>
           <span className="ml-2 text-[14px] text-fg-subtle">{s.author.name}</span>
         </div>
-        <RecommendationLabel recommendation={e.recommendation} className="max-sm:hidden" />
-        <RatingMeter ratings={e.ratings} showCount={false} className="relative z-10 max-sm:hidden" />
+        <VerdictChip evaluation={e} className="relative z-10 max-sm:hidden" />
         {favorite}
       </li>
     );
@@ -101,11 +99,8 @@ export function SkillRow({ skill: s, category, note, writable, variant = "detail
       </div>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:block">
-        <RecommendationLabel recommendation={e.recommendation} />
-        <div className="lg:mt-2.5">
-          <RatingMeter ratings={e.ratings} className="relative z-10" />
-        </div>
-        <p className="text-[12px] text-fg-subtle lg:mt-1.5">{EVALUATION_LABELS[e.type].label}</p>
+        <VerdictChip evaluation={e} className="relative z-10" />
+        <p className="text-[12px] text-fg-subtle lg:mt-2">{EVALUATION_LABELS[e.type].label}</p>
       </div>
 
       {pro || con ? (

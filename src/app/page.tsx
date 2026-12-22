@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { HeroSearch } from "@/components/hero-search";
 import { HeroShader } from "@/components/hero-shader";
 import { LibraryView, type LibraryItem } from "@/components/library-view";
-import { RatingMeter, RecommendationLabel } from "@/components/skill-bits";
-import { recommendationRank } from "@/lib/analyze";
+import { VerdictChip } from "@/components/skill-bits";
+import { skillScore } from "@/lib/score";
 import { getCategories, getCuration, isWritable, listSkills } from "@/lib/store";
 import { EVALUATION_LABELS } from "@/lib/types";
 
@@ -19,7 +19,7 @@ export default async function HomePage() {
       const members = f.skills.map((slug) => bySlug.get(slug)).filter((s): s is LibraryItem => Boolean(s));
       if (!members.length) return null;
       // The lead is the strongest-rated member; its findings explain why the feature matters.
-      const lead = [...members].sort((a, b) => recommendationRank(a.evaluation.recommendation) - recommendationRank(b.evaluation.recommendation))[0]!;
+      const lead = [...members].sort((a, b) => (skillScore(b.evaluation) ?? -1) - (skillScore(a.evaluation) ?? -1))[0]!;
       const href = members.length === 1 ? `/skills/${members[0]!.slug}` : `/skills?source=${encodeURIComponent(f.source ?? "")}`;
       return { ...f, members, lead, href };
     })
@@ -82,8 +82,7 @@ export default async function HomePage() {
                   <p className="mt-4 text-[16px] leading-7 text-fg">{f.tagline}</p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-fg/[0.07] pt-5">
-                    <RecommendationLabel recommendation={e.recommendation} />
-                    <RatingMeter ratings={e.ratings} className="relative z-10" />
+                    <VerdictChip evaluation={e} className="relative z-10" />
                     <span className="text-[12px] text-fg-subtle">{EVALUATION_LABELS[e.type].label}</span>
                   </div>
                   {bundle ? <p className="mt-2 text-[12px] text-fg-subtle">Findings for {f.lead.name}, the bundle’s best-rated skill</p> : null}

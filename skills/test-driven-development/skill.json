@@ -3,7 +3,7 @@
   "name": "test-driven-development",
   "description": "Use when implementing any feature or bugfix, before writing implementation code",
   "summary": "Strict red-green-refactor: write a failing test, watch it fail, write the minimum code, watch it pass. Includes a list of rationalizations agents use to skip tests and red flags that mean start over.",
-  "category": "qa",
+  "category": "testing-security",
   "tags": [
     "tdd",
     "testing"

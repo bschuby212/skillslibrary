@@ -10,7 +10,7 @@ import { CopyButton } from "@/components/copy-button";
 import { DeleteSkillButton } from "@/components/delete-button";
 import { FavoriteButton } from "@/components/favorite-button";
 import { Markdown } from "@/components/markdown";
-import { EvaluationTypeLabel, FlagList, RatingBreakdown, RatingMeter, RecommendationLabel, RiskLabel, formatDate } from "@/components/skill-bits";
+import { EvaluationTypeLabel, FlagList, RatingBreakdown, RecommendationLabel, RiskLabel, VerdictChip, formatDate } from "@/components/skill-bits";
 import { plainSummary } from "@/components/skill-row";
 import { Tabs } from "@/components/tabs";
 import { ButtonLink, Dot, buttonClass, cx } from "@/components/ui";
@@ -162,8 +162,7 @@ export default async function SkillPage({ params }: Params) {
 
           <Section id="evaluation" title="Evaluation" first>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <RecommendationLabel recommendation={evaluation.recommendation} className="text-[20px] [&>span:first-child]:size-2.5" />
-              <RatingMeter ratings={evaluation.ratings} />
+              <VerdictChip evaluation={evaluation} size="lg" />
             </div>
             {evaluation.rationale ? <p className="mt-4 max-w-2xl text-[16px] leading-7 text-fg/90">{evaluation.rationale}</p> : null}
             <p className="mt-3 text-[14px] text-fg-subtle">
@@ -338,8 +337,7 @@ export default async function SkillPage({ params }: Params) {
                       <p className="mt-1 text-[14px] leading-6 text-fg-muted">{alt.pro ? <>Stands out for: {alt.pro.charAt(0).toLowerCase() + alt.pro.slice(1)}</> : alt.summary}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:block sm:space-y-2">
-                      <RecommendationLabel recommendation={alt.recommendation} />
-                      <RatingMeter ratings={alt.ratings} showCount={false} className="relative z-10 sm:flex" />
+                      <VerdictChip evaluation={alt} className="relative z-10" />
                     </div>
                   </li>
                 ))}

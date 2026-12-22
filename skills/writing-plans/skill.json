@@ -3,7 +3,7 @@
   "name": "writing-plans",
   "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
   "summary": "Turns a spec into an implementation plan of right-sized tasks with exact files, steps and verification, written so a fresh agent (or subagent) can execute it without the original context.",
-  "category": "developer-workflows",
+  "category": "product-strategy",
   "tags": [
     "planning",
     "subagents"

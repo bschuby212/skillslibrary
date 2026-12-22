@@ -3,7 +3,7 @@
   "name": "algorithmic-art",
   "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
   "summary": "Has the agent write an 'algorithmic philosophy' first, then implement it in p5.js with seeded randomness and an interactive parameter panel, so outputs are reproducible and explorable rather than one-off.",
-  "category": "creative-development",
+  "category": "motion",
   "tags": [
     "generative-art",
     "p5.js",

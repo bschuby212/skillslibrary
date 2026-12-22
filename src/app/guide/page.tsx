@@ -88,7 +88,7 @@ export default function GuidePage() {
           </Section>
 
           <Section id="verdicts" title="Reading a verdict">
-            <p>Quiver doesn’t give skills numeric scores. Each verdict is one of five recommendations, with a short explanation:</p>
+            <p>Each verdict is one of five recommendations, with a short explanation:</p>
             <Table rows={RECOMMENDATIONS.map((r) => [RECOMMENDATION_LABELS[r].label, RECOMMENDATION_LABELS[r].criteria])} />
             <p>Every verdict also says where its evidence came from:</p>
             <Table rows={EVALUATION_TYPES.map((t) => [EVALUATION_LABELS[t].label, EVALUATION_LABELS[t].meaning])} />
@@ -102,13 +102,18 @@ export default function GuidePage() {
             <p>
               Alongside the verdict, each skill is rated on six criteria. A rating is <strong>Strong</strong>, <strong>Adequate</strong> or <strong>Weak</strong>, or
               left as <strong>Not assessed</strong>. It always names its evidence (an independent test, community reports, instruction review or git history) and
-              gives a one-line reason. There are no numbers and no averages.
+              gives a one-line reason.
             </p>
             <Table rows={RATING_CRITERIA.map((c) => [RATING_LABELS[c].label, RATING_LABELS[c].question])} />
             <p>
               Output quality and reliability can’t be judged by reading instructions, so they stay Not assessed until a skill has been executed or real users have
-              reported on it. That’s why most skills show four of six criteria rated. In lists, the six bars show the levels in this order; an empty bar means not
-              assessed.
+              reported on it.
+            </p>
+            <p>
+              The <strong>score</strong> (0 to 5, the colored chip) combines both. The verdict sets its range: 4.5 to 5 for Highly recommended, 3.5 to 4.4 for
+              Recommended, 2.5 to 3.4 for Situational, and lower for the rest, so a score never contradicts its verdict. The six ratings set where it falls inside that
+              range, and a criterion nobody could assess counts below Adequate, so an untested skill can’t outscore a tested one by having less evidence. Hover a
+              chip to see the ratings behind it. Treat the decimal as a way to rank skills, not as a measurement.
             </p>
             <p>
               Security and agent compatibility are kept out of the ratings on purpose and shown separately, so strong ratings can’t hide a risky install. The full

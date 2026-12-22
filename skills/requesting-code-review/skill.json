@@ -3,7 +3,7 @@
   "name": "requesting-code-review",
   "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
   "summary": "Dispatches a reviewer subagent with a structured prompt after major tasks and before merging, then acts on its findings.",
-  "category": "developer-workflows",
+  "category": "testing-security",
   "tags": [
     "code-review",
     "subagents"

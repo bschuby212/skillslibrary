@@ -3,7 +3,7 @@
   "name": "systematic-debugging",
   "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
   "summary": "Four phases for bugs and test failures: root-cause investigation, pattern analysis, hypothesis testing, then implementation. Forbids proposing fixes before the cause is understood.",
-  "category": "developer-workflows",
+  "category": "testing-security",
   "tags": [
     "debugging"
   ],

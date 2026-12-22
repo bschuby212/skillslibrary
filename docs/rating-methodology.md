@@ -1,11 +1,12 @@
 # Rating methodology
 
-Quiver gives each skill two kinds of judgment:
+Quiver gives each skill three kinds of judgment:
 
 1. A **verdict**: Highly recommended, Recommended, Situational, Experimental or Not recommended, with a written rationale.
 2. **Criterion ratings**: six criteria, each rated Strong, Adequate or Weak, or left as *Not assessed*.
+3. A **score** from 0 to 5, shown as a colored chip, calculated from the first two (see [Score](#score)).
 
-There are no numeric scores. Each rating records the evidence it rests on (its basis) and a one-line note explaining it. `npm run validate` rejects a rating whose basis doesn't exist, such as a "tested" rating with no executed test.
+Each rating records the evidence it rests on (its basis) and a one-line note explaining it. `npm run validate` rejects a rating whose basis doesn't exist, such as a "tested" rating with no executed test.
 
 Security and agent compatibility are kept out of the ratings on purpose. They are shown separately, so a strong set of ratings can't hide a security concern or a narrow compatibility list.
 
@@ -55,9 +56,37 @@ Computed from the skill folder's git history at the pinned revision, on the eval
 - **Weak:** unchanged for over a year, or a single-maintainer repository unchanged for over six months.
 - **Adequate:** everything else.
 
+## Score
+
+The score turns the verdict and the six ratings into one number, so skills can be compared at a glance. It is calculated, never entered by hand (`src/lib/score.ts`).
+
+**The verdict sets the range.** A score can't contradict its verdict:
+
+| Verdict | Range | Chip |
+| --- | --- | --- |
+| Highly recommended | 4.5-5.0 | Dark green |
+| Recommended | 3.5-4.4 | Green |
+| Situational | 2.5-3.4 | Amber |
+| Experimental | 1.5-2.4 | Orange |
+| Not recommended | 0.5-1.4 | Red |
+
+**The criteria set the position inside the range.** Each criterion gets points: Strong 5, Adequate 3.5, Weak 1.5. A criterion nobody could assess gets 2.5, below Adequate, so missing evidence can never raise a score. In practice that means an untested skill can't outrank a tested one just because there was less to judge. The weights are:
+
+| Criterion | Weight |
+| --- | --- |
+| Usefulness | 25% |
+| Output quality | 25% |
+| Reliability | 15% |
+| Maintenance | 15% |
+| Ease of use | 10% |
+| Documentation | 10% |
+
+The weighted points (1.5 to 5) are scaled onto the bottom-to-top of the verdict's range (0.9 wide) and rounded to one decimal. Security and compatibility stay out of the score, as they do out of the ratings.
+
+**Read it as a ranking aid, not a measurement.** One decimal separates skills within a verdict; it doesn't mean the evidence is that precise. The verdict and its rationale remain the main judgment.
+
 ## What the levels are not
 
-- They aren't averaged or summed into a score.
 - They aren't a substitute for the verdict. A skill can be Recommended with a Weak output-quality rating when the rationale explains why. For example, skill-scanner's script misses prose-level threats, but its agent review step covers them.
 - A rating based on instruction review isn't feedback from users. The basis is shown next to every rating.
 

@@ -3,7 +3,7 @@
   "name": "verification-before-completion",
   "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
   "summary": "Requires the agent to run the verification command and read its output before claiming anything is done, fixed or passing. Evidence before assertions.",
-  "category": "qa",
+  "category": "testing-security",
   "tags": [
     "verification",
     "testing"

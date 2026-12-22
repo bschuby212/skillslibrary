@@ -18,7 +18,7 @@ Open http://localhost:3000. Changes you make in the app (adding, editing, favori
 
 ## What's in it
 
-- **Library:** search, category tabs, a Filters menu (verdict, evidence, agent, type) with live counts, collections, sorting, and detailed or compact rows. Each row shows the verdict, a six-bar rating meter, and the skill's main strength and limitation.
+- **Library:** one list with search and five chip menus: Category (seven groups, plus Favorites), Rating (the five verdicts), Collection, Filters (evidence, agent, format) and Sort. Menus show live counts and disable options with no results. Rows are detailed or compact. Each row shows a rating chip (the verdict's icon and color, plus a score out of 5) and the skill's main strength and limitation.
 - **Skill pages:**
   - Main column: evaluation (verdict, rationale and per-criterion ratings with their evidence), pros and cons, usage, testing results, community feedback, alternatives, security, technical details, the original `SKILL.md`, and evaluation history.
   - Side column: install commands for each supported agent, requirements and key facts.
@@ -27,7 +27,7 @@ Open http://localhost:3000. Changes you make in the app (adding, editing, favori
 ## How skills are judged
 
 - **Verdict:** Highly recommended, Recommended, Situational, Experimental or Not recommended, with a written reason.
-- **Ratings:** six criteria (usefulness, output quality, reliability, ease of use, documentation, maintenance). Each is rated Strong, Adequate or Weak, or left Not assessed, and always names its evidence: an independent test, community reports, instruction review or git history. There are no numeric scores. Output quality and reliability can only be rated from a test or user reports. See [docs/rating-methodology.md](docs/rating-methodology.md).
+- **Ratings:** six criteria (usefulness, output quality, reliability, ease of use, documentation, maintenance). Each is rated Strong, Adequate or Weak, or left Not assessed, and always names its evidence: an independent test, community reports, instruction review or git history. A **score** from 0 to 5, shown as a colored chip, is calculated from the verdict and these ratings. Output quality and reliability can only be rated from a test or user reports. See [docs/rating-methodology.md](docs/rating-methodology.md).
 - **Evidence types stay separate.** Community feedback, independent execution and Claude's instruction-level assessment are labelled differently, and never presented as each other.
 
 `npm run validate` enforces these rules. It fails if a rating claims evidence that isn't recorded.

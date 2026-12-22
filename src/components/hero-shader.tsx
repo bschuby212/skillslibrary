@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Hero backdrop: slow, domain-warped sheets of violet light on near-black
- * indigo. Light gathers on the right so the copy sits on calm space. Rendered
- * at half resolution (the field is soft) with dithering against banding.
+ * Hero backdrop: an animated halftone. A grid of violet dots on near-black
+ * indigo, each sized by a slowly flowing noise field, so light moves across
+ * the hero as printed dots rather than fog. Light gathers on the right so the
+ * copy sits on calm space. Rendered at full resolution so dot edges stay crisp.
  *
  * - Renders a single still frame under prefers-reduced-motion.
  * - Pauses when scrolled out of view or when the tab is hidden.
@@ -24,7 +25,9 @@ uniform float u_time;
 uniform float u_dpr;
 
 float hash21(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
 }
 
 float noise(vec2 p) {
@@ -38,46 +41,50 @@ float noise(vec2 p) {
 float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
-  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 4; i++) {
     v += a * noise(p);
-    p = rot * p * 2.02 + 3.1;
+    p = p * 2.03 + vec2(1.7, 9.2);
     a *= 0.5;
   }
   return v;
 }
 
+// Light gathers to the right, so the copy on the left sits on a calm field.
+// On narrow, tall heroes the copy spans the width, so the light keeps to the right edge.
+float glowAt(vec2 uv, float aspect) {
+  float from = aspect < 1.0 ? 0.74 : 0.4;
+  return smoothstep(from, 1.0, uv.x) * (0.6 + 0.4 * smoothstep(0.0, 0.9, uv.y));
+}
+
 void main() {
-  vec2 uv = gl_FragCoord.xy / u_res;
+  float cell = (u_res.x / u_dpr < 700.0 ? 6.0 : 7.0) * u_dpr;
+  vec2 px = gl_FragCoord.xy;
+  vec2 center = (floor(px / cell) + 0.5) * cell;
+  vec2 uv = center / u_res;
   float aspect = u_res.x / u_res.y;
-  vec2 p = vec2(uv.x * aspect, uv.y) * 1.25;
-  float t = u_time * 0.035;
+  vec2 p = vec2(uv.x * aspect, uv.y);
+  float t = u_time * 0.045;
 
-  // Domain warping: soft, folding sheets of light.
-  vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - t));
-  vec2 r = vec2(fbm(p + 2.6 * q + vec2(1.7, 9.2) + t * 1.4), fbm(p + 2.6 * q + vec2(8.3, 2.8) - t * 1.1));
-  float f = fbm(p + 2.2 * r);
+  // A slowly flowing field, sampled once per dot.
+  vec2 q = vec2(fbm(p * 2.0 + vec2(t, -0.6 * t)), fbm(p * 2.0 + vec2(-0.7 * t, t) + 3.1));
+  float f = fbm(p * 2.8 + q * 1.6 + vec2(0.4 * t, 0.0));
+  float v = smoothstep(0.32, 0.64, f) * glowAt(uv, aspect);
 
-  vec3 base = vec3(0.035, 0.03, 0.09);
-  vec3 deep = vec3(0.12, 0.09, 0.36);
-  vec3 brand = vec3(0.30, 0.26, 0.84);
-  vec3 lilac = vec3(0.74, 0.70, 1.0);
+  // Dot area follows the field; edges are anti-aliased over one device pixel.
+  float r = min(0.5 * cell * sqrt(v) * 1.08, 0.42 * cell);
+  float d = length(px - center);
+  float ink = 1.0 - smoothstep(r - 0.8, r + 0.8, d);
+  float pin = (1.0 - smoothstep(0.5 * u_dpr, 0.5 * u_dpr + 0.8, d)) * 0.5;
 
-  vec3 col = base;
-  col = mix(col, deep, smoothstep(0.25, 0.75, f));
-  col = mix(col, brand, smoothstep(0.4, 0.9, f * length(q) * 1.6) * 0.9);
-  // Thin bright folds where the warped field crests.
-  float crest = smoothstep(0.6, 0.95, r.x * f * 1.7);
-  col = mix(col, lilac, crest * 0.65);
+  vec3 bg = vec3(0.043, 0.035, 0.125);
+  vec3 lo = vec3(0.40, 0.29, 0.96);
+  vec3 hi = vec3(0.88, 0.85, 1.0);
+  vec3 dotCol = mix(lo, hi, smoothstep(0.5, 1.0, v));
 
-  // Light lives on the right; the copy side stays calm and dark.
-  float side = smoothstep(0.15, 0.95, uv.x + (uv.y - 0.5) * 0.15);
-  col = mix(base, col, 0.25 + 0.75 * side);
-
-  // Gentle vignette and dithering against banding.
-  vec2 v = uv - 0.5;
-  col *= 1.0 - 0.45 * dot(v, v);
-  col += (hash21(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0 * 2.0;
+  vec2 puv = px / u_res;
+  vec3 col = bg + lo * 0.10 * glowAt(puv, aspect);        // a faint wash behind the dots
+  col += vec3(0.11, 0.09, 0.24) * pin;            // a fine grid where the field is empty
+  col = mix(col, dotCol, ink);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -130,7 +137,7 @@ export function HeroShader({ className }: { className?: string }) {
     let pausedAt = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {

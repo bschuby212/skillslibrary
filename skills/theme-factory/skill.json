@@ -3,7 +3,7 @@
   "name": "theme-factory",
   "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
   "summary": "Ten preset color and font themes plus a process for generating new ones, applied consistently to slides, docs, reports and HTML pages. Useful for quick, coherent artifact styling rather than product design systems.",
-  "category": "design-systems",
+  "category": "ui-visual-design",
   "tags": [
     "theming",
     "typography",

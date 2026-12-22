@@ -3,7 +3,7 @@
   "name": "webapp-testing",
   "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
   "summary": "Teaches an agent to test local web apps with Python Playwright: a decision tree for static vs. dynamic apps, a helper that manages dev-server lifecycle, and a reconnaissance-then-action pattern that inspects the rendered DOM before choosing selectors.",
-  "category": "qa",
+  "category": "testing-security",
   "tags": [
     "playwright",
     "testing",

@@ -15,6 +15,8 @@ import {
   type Recommendation,
   type RiskLevel,
 } from "@/lib/types";
+import { Ban, FlaskConical, Scale, ThumbsUp, Trophy, type LucideIcon } from "lucide-react";
+import { skillScore } from "@/lib/score";
 import { Dot, cx } from "./ui";
 
 /**
@@ -37,7 +39,7 @@ const RECOMMENDATION_MARK: Record<Recommendation, string> = {
   "not-recommended": "bg-danger",
 };
 
-/** The verdict, as words. Never a number: the evidence rarely supports that precision. */
+/** The verdict, as words. The number lives in ScoreChip. */
 export function RecommendationLabel({ recommendation, className }: { recommendation?: Recommendation; className?: string }) {
   if (!recommendation) return <span className={cx("text-[14px] text-fg-subtle", className)}>Not yet evaluated</span>;
   return (
@@ -50,46 +52,105 @@ export function RecommendationLabel({ recommendation, className }: { recommendat
 
 /* ----------------------------------------------------------------- Ratings */
 
-const LEVEL_HEIGHT: Record<RatingLevel, string> = { strong: "h-full", adequate: "h-[62%]", weak: "h-[30%]" };
-const LEVEL_COLOR: Record<RatingLevel, string> = { strong: "bg-accent", adequate: "bg-accent/70", weak: "bg-warn" };
-
-export function ratedCount(ratings: Ratings): number {
-  return RATING_CRITERIA.filter((c) => ratings[c]).length;
-}
-
 function describe(ratings: Ratings): string {
   return RATING_CRITERIA.map((c) => `${RATING_LABELS[c].label}: ${ratings[c] ? RATING_LEVEL_LABELS[ratings[c].level].toLowerCase() : "not assessed"}`).join(", ");
 }
 
+/** One chip per verdict: a Lucide icon and a color, the same five everywhere. */
+export const VERDICT_STYLE: Record<Recommendation, { icon: LucideIcon; chip: string; solid: string }> = {
+  "highly-recommended": {
+    icon: Trophy,
+    chip: "bg-emerald-600/12 text-emerald-800 ring-emerald-600/25 dark:bg-emerald-400/15 dark:text-emerald-200 dark:ring-emerald-400/30",
+    solid: "bg-emerald-700 text-white dark:bg-emerald-400 dark:text-emerald-950",
+  },
+  recommended: {
+    icon: ThumbsUp,
+    chip: "bg-green-600/10 text-green-800 ring-green-600/20 dark:bg-green-400/12 dark:text-green-200 dark:ring-green-400/25",
+    solid: "bg-green-600 text-white dark:bg-green-400 dark:text-green-950",
+  },
+  situational: {
+    icon: Scale,
+    chip: "bg-amber-500/15 text-amber-900 ring-amber-600/25 dark:bg-amber-300/15 dark:text-amber-200 dark:ring-amber-300/30",
+    solid: "bg-amber-400 text-amber-950 dark:bg-amber-300",
+  },
+  experimental: {
+    icon: FlaskConical,
+    chip: "bg-orange-500/12 text-orange-800 ring-orange-600/25 dark:bg-orange-400/15 dark:text-orange-200 dark:ring-orange-400/30",
+    solid: "bg-orange-600 text-white dark:bg-orange-400 dark:text-orange-950",
+  },
+  "not-recommended": {
+    icon: Ban,
+    chip: "bg-red-600/10 text-red-800 ring-red-600/25 dark:bg-red-400/15 dark:text-red-200 dark:ring-red-400/30",
+    solid: "bg-red-600 text-white dark:bg-red-400 dark:text-red-950",
+  },
+};
+
+/** The icon's color alone, for menus and lists. */
+export const VERDICT_ICON_COLOR: Record<Recommendation, string> = {
+  "highly-recommended": "text-emerald-700 dark:text-emerald-300",
+  recommended: "text-green-600 dark:text-green-300",
+  situational: "text-amber-600 dark:text-amber-300",
+  experimental: "text-orange-600 dark:text-orange-300",
+  "not-recommended": "text-red-600 dark:text-red-300",
+};
+
 /**
- * Six bars, one per criterion, in a fixed order. Height is the level; an empty
- * track means "not assessed". Reads like a signature, so skills compare at a glance.
+ * The rating of a skill: its verdict's icon and color, the verdict, and the
+ * Quiver score (0-5). Hovering shows the six ratings behind the score;
+ * docs/rating-methodology.md explains the formula.
  */
-export function RatingMeter({ ratings, className, showCount = true }: { ratings: Ratings; className?: string; showCount?: boolean }) {
-  const count = ratedCount(ratings);
+export function VerdictChip({
+  evaluation,
+  size = "sm",
+  showLabel = true,
+  showScore = true,
+  className,
+}: {
+  evaluation: { recommendation?: Recommendation; ratings: Ratings };
+  size?: "sm" | "lg";
+  showLabel?: boolean;
+  showScore?: boolean;
+  className?: string;
+}) {
+  const { recommendation, ratings } = evaluation;
+  if (!recommendation) return <span className={cx("text-[13px] text-fg-subtle", className)}>Not yet rated</span>;
+  const style = VERDICT_STYLE[recommendation];
+  const Icon = style.icon;
+  const score = showScore ? skillScore(evaluation) : null;
+  const label = RECOMMENDATION_LABELS[recommendation].label;
   return (
-    <span className={cx("group/meter relative inline-flex items-center gap-2.5", className)}>
-      <span role="img" aria-label={`Ratings. ${describe(ratings)}.`} className="flex h-4 items-end gap-[3px]">
-        {RATING_CRITERIA.map((c) => {
-          const r = ratings[c];
-          return (
-            <span key={c} className="relative flex h-full w-[5px] items-end overflow-hidden rounded-[1.5px] bg-border">
-              {r ? <span className={cx("w-full rounded-[1.5px]", LEVEL_HEIGHT[r.level], LEVEL_COLOR[r.level])} /> : null}
-            </span>
-          );
-        })}
+    <span className={cx("group/meter relative inline-flex", className)}>
+      <span
+        role="img"
+        aria-label={`${label}${score !== null ? `, score ${score.toFixed(1)} out of 5` : ""}. ${describe(ratings)}.`}
+        title={showLabel ? undefined : label}
+        className={cx(
+          "inline-flex items-center whitespace-nowrap rounded-md font-medium ring-1 ring-inset",
+          size === "lg" ? "h-9 gap-2 px-3 text-[15px]" : "h-[26px] gap-1.5 px-2 text-[12.5px]",
+          style.chip,
+        )}
+      >
+        <Icon aria-hidden className={size === "lg" ? "size-4" : "size-3.5"} strokeWidth={2.25} />
+        {showLabel ? <span>{label}</span> : null}
+        {score !== null ? (
+          <span className={cx("font-semibold tabular-nums", showLabel && "border-l border-current/25 pl-1.5", size === "lg" && showLabel && "pl-2")}>{score.toFixed(1)}</span>
+        ) : null}
       </span>
-      {showCount ? <span className="text-[12px] tabular-nums text-fg-subtle">{count} of 6 rated</span> : null}
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-0 top-full z-30 mt-2 hidden w-60 rounded-lg border border-border bg-bg p-3 text-[12px] shadow-[0_8px_30px_rgb(0_0_0/0.08)] group-hover/meter:block"
+        className="pointer-events-none absolute left-0 top-full z-30 mt-2 hidden w-64 rounded-lg border border-border bg-bg p-3 text-[12px] font-normal shadow-[0_8px_30px_rgb(0_0_0/0.08)] group-hover/meter:block"
       >
+        <span className="mb-1.5 block font-medium text-fg">
+          {label}
+          {score !== null ? ` · ${score.toFixed(1)} of 5` : ""}
+        </span>
         {RATING_CRITERIA.map((c) => (
           <span key={c} className="flex justify-between gap-3 py-0.5">
             <span className="text-fg-muted">{RATING_LABELS[c].label}</span>
             <span className={ratings[c] ? "text-fg" : "text-fg-subtle"}>{ratings[c] ? RATING_LEVEL_LABELS[ratings[c].level] : "Not assessed"}</span>
           </span>
         ))}
+        <span className="mt-1.5 block border-t border-border pt-1.5 text-fg-subtle">The verdict sets the score's range; these ratings set the position.</span>
       </span>
     </span>
   );
