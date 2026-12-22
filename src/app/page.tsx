@@ -5,13 +5,14 @@ import { HeroSearch } from "@/components/hero-search";
 import { HeroShader } from "@/components/hero-shader";
 import { LibraryView, type LibraryItem } from "@/components/library-view";
 import { VerdictChip } from "@/components/skill-bits";
-import { skillScore } from "@/lib/score";
+import { libraryScores } from "@/lib/score";
 import { getCategories, getCuration, isWritable, listSkills } from "@/lib/store";
 import { EVALUATION_LABELS } from "@/lib/types";
 
 export default async function HomePage() {
   const [skills, categories, curation] = await Promise.all([listSkills(), getCategories(), getCuration()]);
-  const items: LibraryItem[] = skills.map(({ content: _content, ...meta }) => meta);
+  const scores = libraryScores(skills);
+  const items: LibraryItem[] = skills.map(({ content: _content, ...meta }) => ({ ...meta, score: scores.get(meta.slug) ?? null }));
   const bySlug = new Map(items.map((s) => [s.slug, s]));
 
   const featured = curation.featured
@@ -19,7 +20,7 @@ export default async function HomePage() {
       const members = f.skills.map((slug) => bySlug.get(slug)).filter((s): s is LibraryItem => Boolean(s));
       if (!members.length) return null;
       // The lead is the strongest-rated member; its findings explain why the feature matters.
-      const lead = [...members].sort((a, b) => (skillScore(b.evaluation) ?? -1) - (skillScore(a.evaluation) ?? -1))[0]!;
+      const lead = [...members].sort((a, b) => (b.score ?? -1) - (a.score ?? -1))[0]!;
       const href = members.length === 1 ? `/skills/${members[0]!.slug}` : `/skills?source=${encodeURIComponent(f.source ?? "")}`;
       return { ...f, members, lead, href };
     })
@@ -30,16 +31,19 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-3 pt-3 sm:px-4 sm:pt-6 lg:px-10">
         <div className="relative isolate overflow-hidden rounded-[20px] bg-[#0b0920] text-white">
           <HeroShader className="absolute inset-0 -z-10 size-full" />
-          <div className="px-6 pb-12 pt-20 sm:px-12 sm:pb-16 sm:pt-28 lg:px-16 lg:pb-20 lg:pt-32">
-            <h1 className="text-[40px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[56px] lg:text-[64px]">
-              <span className="block">Better skills.</span>
-              <span className="block">Better outcomes.</span>
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-[16px] leading-7 text-white/80 text-pretty sm:text-[20px] sm:leading-8">
-              A curated library of agent skills for designers and developers. Every skill is traced to its source, checked
-              for safety, and given an honest verdict on whether it is worth installing.
-            </p>
-            <HeroSearch count={items.length} />
+          {/* Heading, copy and search are one block, centred vertically in the hero. */}
+          <div className="flex min-h-[34rem] items-center px-6 py-16 sm:min-h-[36rem] sm:px-12 lg:min-h-[38rem] lg:px-16">
+            <div className="w-full max-w-[43rem]">
+              <h1 className="text-[40px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[56px] lg:text-[64px]">
+                <span className="block">Better skills.</span>
+                <span className="block">Better outcomes.</span>
+              </h1>
+              <p className="mt-6 text-[16px] leading-7 text-white/80 text-pretty sm:text-[20px] sm:leading-8">
+                A curated library of agent skills for designers and developers. Every skill is traced to its source, checked
+                for safety, and given an honest verdict on whether it is worth installing.
+              </p>
+              <HeroSearch count={items.length} />
+            </div>
           </div>
         </div>
       </section>
@@ -63,7 +67,7 @@ export default async function HomePage() {
               return (
                 <li
                   key={f.title}
-                  className="group relative flex flex-col rounded-2xl bg-[color-mix(in_oklch,var(--accent)_4%,var(--bg))] p-6 transition-colors hover:bg-[color-mix(in_oklch,var(--accent)_7%,var(--bg))] sm:p-8 dark:bg-bg-subtle dark:hover:bg-bg-muted"
+                  className="group relative flex flex-col rounded-2xl hover:z-20 bg-[color-mix(in_oklch,var(--accent)_4%,var(--bg))] p-6 transition-colors hover:bg-[color-mix(in_oklch,var(--accent)_7%,var(--bg))] sm:p-8 dark:bg-bg-subtle dark:hover:bg-bg-muted"
                 >
                   <div className="flex items-start justify-between gap-6">
                     <div className="min-w-0">
@@ -82,15 +86,15 @@ export default async function HomePage() {
                   <p className="mt-4 text-[16px] leading-7 text-fg">{f.tagline}</p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-fg/[0.07] pt-5">
-                    <VerdictChip evaluation={e} className="relative z-10" />
+                    <VerdictChip skill={f.lead} score={f.lead.score} className="relative z-10" />
                     <span className="text-[12px] text-fg-subtle">{EVALUATION_LABELS[e.type].label}</span>
                   </div>
                   {bundle ? <p className="mt-2 text-[12px] text-fg-subtle">Findings for {f.lead.name}, the bundle’s best-rated skill</p> : null}
 
                   <ul className="mt-4 space-y-2 text-[14px] leading-6">
                     {e.pros[0] ? (
-                      <li className="flex gap-2.5">
-                        <Plus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-accent" strokeWidth={2.25} />
+                      <li className="flex gap-2.5 text-fg">
+                        <Plus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={2.5} />
                         <span>
                           <span className="sr-only">Strength: </span>
                           {e.pros[0].text}
@@ -98,8 +102,8 @@ export default async function HomePage() {
                       </li>
                     ) : null}
                     {e.cons[0] ? (
-                      <li className="flex gap-2.5 text-fg-muted">
-                        <Minus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-fg-subtle" strokeWidth={2.25} />
+                      <li className="flex gap-2.5 text-fg">
+                        <Minus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-red-600 dark:text-red-400" strokeWidth={2.5} />
                         <span>
                           <span className="sr-only">Limitation: </span>
                           {e.cons[0].text}

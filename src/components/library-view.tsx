@@ -3,7 +3,6 @@
 import { ArrowDownWideNarrow, Check, ChevronDown, LayoutList, Library, Rows3, Search, Shapes, SlidersHorizontal, Star, ThumbsUp, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { skillScore } from "@/lib/score";
 import {
   AGENTS,
   AGENT_LABELS,
@@ -23,7 +22,8 @@ import { SkillRow, SkillRowHeader, type RowVariant } from "./skill-row";
 import { VERDICT_ICON_COLOR, VERDICT_STYLE } from "./skill-bits";
 import { ButtonLink, cx, inputClass } from "./ui";
 
-export type LibraryItem = SkillMeta;
+/** A skill without its SKILL.md body, with its library-wide score (lib/score.ts). */
+export type LibraryItem = SkillMeta & { score: number | null };
 
 type Props = {
   skills: LibraryItem[];
@@ -151,7 +151,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
   const results = useMemo(() => {
     const order = collection ? collection.items.map((i) => i.skill) : null;
     const list = skills.filter((s) => matches(s));
-    const score = (s: LibraryItem) => skillScore(s.evaluation) ?? -1;
+    const score = (s: LibraryItem) => s.score ?? -1;
     // Highest score first; at the same score, stronger evidence first (tested or community beats instruction review).
     const evidence = (s: LibraryItem) => ({ combined: 0, tested: 1, community: 2, analysis: 3, none: 4 })[s.evaluation.type];
     return list.sort((a, b) => {

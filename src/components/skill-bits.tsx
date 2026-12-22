@@ -16,7 +16,7 @@ import {
   type RiskLevel,
 } from "@/lib/types";
 import { Ban, FlaskConical, Scale, ThumbsUp, Trophy, type LucideIcon } from "lucide-react";
-import { skillScore } from "@/lib/score";
+import { scorecard, type ScoreInput } from "@/lib/score";
 import { Dot, cx } from "./ui";
 
 /**
@@ -96,34 +96,33 @@ export const VERDICT_ICON_COLOR: Record<Recommendation, string> = {
 
 /**
  * The rating of a skill: its verdict's icon and color, the verdict, and the
- * Quiver score (0-5). Hovering shows the six ratings behind the score;
- * docs/rating-methodology.md explains the formula.
+ * Quiver score (0-5). Hovering shows the points behind the score;
+ * docs/rating-methodology.md explains the scorecard.
  */
 export function VerdictChip({
-  evaluation,
+  skill,
+  score,
   size = "sm",
-  showLabel = true,
-  showScore = true,
   className,
 }: {
-  evaluation: { recommendation?: Recommendation; ratings: Ratings };
+  skill: ScoreInput;
+  /** The library-wide score from libraryScores, so no two skills show the same number. */
+  score?: number | null;
   size?: "sm" | "lg";
-  showLabel?: boolean;
-  showScore?: boolean;
   className?: string;
 }) {
-  const { recommendation, ratings } = evaluation;
+  const recommendation = skill.evaluation.recommendation;
   if (!recommendation) return <span className={cx("text-[13px] text-fg-subtle", className)}>Not yet rated</span>;
+  const card = scorecard(skill)!;
+  const shown = score ?? card.score;
   const style = VERDICT_STYLE[recommendation];
   const Icon = style.icon;
-  const score = showScore ? skillScore(evaluation) : null;
   const label = RECOMMENDATION_LABELS[recommendation].label;
   return (
     <span className={cx("group/meter relative inline-flex", className)}>
       <span
         role="img"
-        aria-label={`${label}${score !== null ? `, score ${score.toFixed(1)} out of 5` : ""}. ${describe(ratings)}.`}
-        title={showLabel ? undefined : label}
+        aria-label={`${label}, score ${shown.toFixed(2)} out of 5, from ${card.points} of 100 points.`}
         className={cx(
           "inline-flex items-center whitespace-nowrap rounded-md font-medium ring-1 ring-inset",
           size === "lg" ? "h-9 gap-2 px-3 text-[15px]" : "h-[26px] gap-1.5 px-2 text-[12.5px]",
@@ -131,26 +130,28 @@ export function VerdictChip({
         )}
       >
         <Icon aria-hidden className={size === "lg" ? "size-4" : "size-3.5"} strokeWidth={2.25} />
-        {showLabel ? <span>{label}</span> : null}
-        {score !== null ? (
-          <span className={cx("font-semibold tabular-nums", showLabel && "border-l border-current/25 pl-1.5", size === "lg" && showLabel && "pl-2")}>{score.toFixed(1)}</span>
-        ) : null}
+        <span>{label}</span>
+        <span className={cx("border-l border-current/25 font-semibold tabular-nums", size === "lg" ? "pl-2" : "pl-1.5")}>{shown.toFixed(2)}</span>
       </span>
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-0 top-full z-30 mt-2 hidden w-64 rounded-lg border border-border bg-bg p-3 text-[12px] font-normal shadow-[0_8px_30px_rgb(0_0_0/0.08)] group-hover/meter:block"
+        className="pointer-events-none absolute left-0 top-full z-30 mt-2 hidden w-72 rounded-lg border border-border bg-bg p-3 text-[12px] font-normal shadow-[0_8px_30px_rgb(0_0_0/0.08)] group-hover/meter:block"
       >
-        <span className="mb-1.5 block font-medium text-fg">
-          {label}
-          {score !== null ? ` · ${score.toFixed(1)} of 5` : ""}
+        <span className="mb-2 flex items-baseline justify-between">
+          <span className="font-medium text-fg">{label}</span>
+          <span className="tabular-nums text-fg">
+            {card.points} <span className="text-fg-subtle">/ 100 points</span>
+          </span>
         </span>
-        {RATING_CRITERIA.map((c) => (
-          <span key={c} className="flex justify-between gap-3 py-0.5">
-            <span className="text-fg-muted">{RATING_LABELS[c].label}</span>
-            <span className={ratings[c] ? "text-fg" : "text-fg-subtle"}>{ratings[c] ? RATING_LEVEL_LABELS[ratings[c].level] : "Not assessed"}</span>
+        {[...card.lines, ...card.penalties].map((l) => (
+          <span key={l.label} className="flex justify-between gap-3 py-0.5">
+            <span className="text-fg-muted">{l.label}</span>
+            <span className={cx("tabular-nums", l.points < 0 ? "text-red-600 dark:text-red-400" : "text-fg")}>
+              {l.max ? `${l.points} / ${l.max}` : l.points}
+            </span>
           </span>
         ))}
-        <span className="mt-1.5 block border-t border-border pt-1.5 text-fg-subtle">The verdict sets the score's range; these ratings set the position.</span>
+        <span className="mt-1.5 block border-t border-border pt-1.5 text-fg-subtle">The verdict sets the score's range; the points set its place in it.</span>
       </span>
     </span>
   );

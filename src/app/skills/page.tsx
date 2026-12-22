@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LibraryView, type LibraryItem } from "@/components/library-view";
+import { libraryScores } from "@/lib/score";
 import { getCategories, getCuration, isWritable, listSkills } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Library" };
@@ -9,7 +10,8 @@ export default async function LibraryPage() {
   const [skills, categories, curation] = await Promise.all([listSkills(), getCategories(), getCuration()]);
 
   // Ship metadata only; SKILL.md bodies stay on the server.
-  const items: LibraryItem[] = skills.map(({ content: _content, ...meta }) => meta);
+  const scores = libraryScores(skills);
+  const items: LibraryItem[] = skills.map(({ content: _content, ...meta }) => ({ ...meta, score: scores.get(meta.slug) ?? null }));
 
   return (
     <Suspense>

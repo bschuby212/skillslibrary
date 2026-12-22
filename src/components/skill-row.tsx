@@ -5,7 +5,7 @@ import { FavoriteButton } from "./favorite-button";
 import { VerdictChip } from "./skill-bits";
 import { cx } from "./ui";
 
-export type RowSkill = SkillMeta;
+export type RowSkill = SkillMeta & { score?: number | null };
 export type RowVariant = "detailed" | "compact";
 
 /** First sentence of the human-written summary; raw SKILL.md descriptions are a fallback only. */
@@ -63,21 +63,21 @@ export function SkillRow({ skill: s, category, note, writable, variant = "detail
 
   if (variant === "compact") {
     return (
-      <li className={cx("group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 gap-y-1 border-b border-border py-3.5", COMPACT_GRID)}>
+      <li className={cx("group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 gap-y-1 border-b border-border py-3.5 hover:z-20 focus-within:z-20", COMPACT_GRID)}>
         <div className="min-w-0">
           <Link href={`/skills/${s.slug}`} className="text-[14px] font-medium after:absolute after:inset-0 hover:underline">
             {s.name}
           </Link>
           <span className="ml-2 text-[14px] text-fg-subtle">{s.author.name}</span>
         </div>
-        <VerdictChip evaluation={e} className="relative z-10 max-sm:hidden" />
+        <VerdictChip skill={s} score={s.score} className="relative z-10 max-sm:hidden" />
         {favorite}
       </li>
     );
   }
 
   return (
-    <li className={cx("group relative isolate grid gap-x-10 gap-y-4 border-b border-border py-6", ROW_GRID)}>
+    <li className={cx("group relative isolate grid gap-x-10 gap-y-4 border-b border-border py-6 hover:z-20 focus-within:z-20", ROW_GRID)}>
       <span aria-hidden className="pointer-events-none absolute -inset-x-4 inset-y-0 -z-10 rounded-xl bg-bg-subtle opacity-0 transition-opacity group-hover:opacity-100" />
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-4">
@@ -99,15 +99,15 @@ export function SkillRow({ skill: s, category, note, writable, variant = "detail
       </div>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:block">
-        <VerdictChip evaluation={e} className="relative z-10" />
+        <VerdictChip skill={s} score={s.score} className="relative z-10" />
         <p className="text-[12px] text-fg-subtle lg:mt-2">{EVALUATION_LABELS[e.type].label}</p>
       </div>
 
       {pro || con ? (
         <ul className="space-y-2 text-[14px] leading-6">
           {pro ? (
-            <li className="flex gap-2.5">
-              <Plus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-accent" strokeWidth={2.25} />
+            <li className="flex gap-2.5 text-fg">
+              <Plus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={2.5} />
               <span className="line-clamp-2">
                 <span className="sr-only">Strength: </span>
                 {pro}
@@ -115,8 +115,8 @@ export function SkillRow({ skill: s, category, note, writable, variant = "detail
             </li>
           ) : null}
           {con ? (
-            <li className="flex gap-2.5 text-fg-muted">
-              <Minus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-fg-subtle" strokeWidth={2.25} />
+            <li className="flex gap-2.5 text-fg">
+              <Minus aria-hidden className="mt-[5px] size-3.5 shrink-0 text-red-600 dark:text-red-400" strokeWidth={2.5} />
               <span className="line-clamp-2">
                 <span className="sr-only">Limitation: </span>
                 {con}

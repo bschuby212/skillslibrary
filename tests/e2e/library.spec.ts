@@ -2,10 +2,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { libraryScores } from "../../src/lib/score";
 
 // The same throwaway data copy the server reads (see playwright.config.ts).
 const DATA_DIR = path.join(os.tmpdir(), "quiver-e2e-data");
-type Skill = { name: string; category: string; addedAt: string; repo?: { skillUpdatedAt?: string }; evaluation: { type: string; recommendation?: string; evaluatedAt?: string; testing?: { executed?: boolean }; ratings: Record<string, { level?: string } | undefined> } };
+type Skill = { slug: string; name: string; category: string; addedAt: string; repo?: { skillUpdatedAt?: string }; evaluation: { type: string; recommendation?: string; evaluatedAt?: string; testing?: { executed?: boolean }; ratings: Record<string, { level?: string } | undefined> } };
 const loadSkills = (): Skill[] =>
   readdirSync(path.join(DATA_DIR, "skills")).map((slug) => JSON.parse(readFileSync(path.join(DATA_DIR, "skills", slug, "skill.json"), "utf8")) as Skill);
 
@@ -46,7 +47,7 @@ test.describe("library", () => {
     await page.goto("/skills");
     const first = rows(page).first();
     await expect(first.getByRole("link").first()).toBeVisible();
-    await expect(first.getByRole("img", { name: /^Recommended, score \d\.\d out of 5/ })).toBeVisible();
+    await expect(first.getByRole("img", { name: /^Recommended, score \d\.\d\d out of 5/ })).toBeVisible();
     await expect(first.getByText("Strength:")).toBeAttached();
     await expect(first.getByText("Limitation:")).toBeAttached();
   });
@@ -74,7 +75,7 @@ test.describe("library", () => {
     await expect(page).toHaveURL(/verdict=situational/);
     const situational = loadSkills().filter((s) => s.evaluation.recommendation === "situational").length;
     await expect(rows(page)).toHaveCount(Math.min(situational, 12));
-    await expect(rows(page).first().getByRole("img", { name: /^Situational, score/ })).toBeVisible();
+    await expect(rows(page).first().getByRole("img", { name: /^Situational, score \d\.\d\d/ })).toBeVisible();
   });
 
   test("filters show counts, disable dead ends and narrow results", async ({ page }) => {
@@ -110,16 +111,9 @@ test.describe("library", () => {
 
   test("every sort order puts skills in the documented order", async ({ page }) => {
     // An independent statement of each order, checked against the rendered first page.
-    // The score, restated from docs/rating-methodology.md.
-    const BAND: Record<string, number> = { "highly-recommended": 4.5, recommended: 3.5, situational: 2.5, experimental: 1.5, "not-recommended": 0.5 };
-    const WEIGHT: Record<string, number> = { usefulness: 0.25, outputQuality: 0.25, reliability: 0.15, easeOfUse: 0.1, documentation: 0.1, maintainability: 0.15 };
-    const POINTS: Record<string, number> = { strong: 5, adequate: 3.5, weak: 1.5 };
-    const score = (s: Skill) => {
-      const rec = s.evaluation.recommendation;
-      if (!rec) return -1;
-      const pts = Object.entries(WEIGHT).reduce((sum, [c, w]) => sum + w * (s.evaluation.ratings[c]?.level ? POINTS[s.evaluation.ratings[c]!.level!]! : 2.5), 0);
-      return Math.round((BAND[rec]! + 0.9 * ((pts - 1.5) / 3.5)) * 10) / 10;
-    };
+    // The scorer is unit-tested on its own (tests/unit/score.test.ts); here it gives the expected order.
+    const scores = libraryScores(loadSkills() as unknown as Parameters<typeof libraryScores>[0]);
+    const score = (s: Skill) => scores.get(s.slug) ?? -1;
     const EVIDENCE = ["combined", "tested", "community", "analysis", "none"];
     const byName = (a: Skill, b: Skill) => a.name.localeCompare(b.name);
     const LABEL: Record<string, string> = { recommended: "Best rated", evaluated: "Recently evaluated", recent: "Recently added", updated: "Recently updated", name: "Name" };

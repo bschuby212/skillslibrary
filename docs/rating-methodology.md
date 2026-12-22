@@ -58,32 +58,43 @@ Computed from the skill folder's git history at the pinned revision, on the eval
 
 ## Score
 
-The score turns the verdict and the six ratings into one number, so skills can be compared at a glance. It is calculated, never entered by hand (`src/lib/score.ts`).
+The score is one number per skill, so skills can be compared at a glance. It is calculated, never entered by hand (`src/lib/score.ts`), and its unit tests check every rule below.
 
-**The verdict sets the range.** A score can't contradict its verdict:
+### Points
 
-| Verdict | Range | Chip |
+Each skill earns up to 100 points, only from what Quiver has recorded about it:
+
+| Part | Points | How it's earned |
 | --- | --- | --- |
-| Highly recommended | 4.5-5.0 | Dark green |
-| Recommended | 3.5-4.4 | Green |
-| Situational | 2.5-3.4 | Amber |
-| Experimental | 1.5-2.4 | Orange |
-| Not recommended | 0.5-1.4 | Red |
+| Ratings | 50 | Usefulness 12, output quality 12, reliability 8, ease of use 6, documentation 6, maintenance 6. A criterion rated Strong earns all of its points, Adequate 65% and Weak 25%. Not assessed earns 40%, below Adequate, so missing evidence never raises a score. |
+| Evidence | 15 | Tested plus user reports 15, tested 12, user reports 7, instruction review only 3. |
+| User reports | 10 | Independent reports only, not the author's own posts. Positive counts 1, mixed or neutral ½ and negative 0, smoothed toward the middle: (favourable + 2) ÷ (reports + 4) × 10. A skill with no reports earns 5. |
+| Maintenance | 15 | 9 for how recently the skill changed: full if within a month of the stats check, falling to none after a year. 6 for the repository's contributors, on a log scale where 100 earns all 6. An archived repository earns none. |
+| Adoption | 10 | GitHub stars on a log scale. 100,000 stars earns all 10, and 10,000 earns 8. |
 
-**The criteria set the position inside the range.** Each criterion gets points: Strong 5, Adequate 3.5, Weak 1.5. A criterion nobody could assess gets 2.5, below Adequate, so missing evidence can never raise a score. In practice that means an untested skill can't outrank a tested one just because there was less to judge. The weights are:
+Deductions: suspicious −20, outdated −8, redundant −5, poorly documented −5, unlicensed −3. Medium security risk is −3 and high is −10.
 
-| Criterion | Weight |
-| --- | --- |
-| Usefulness | 25% |
-| Output quality | 25% |
-| Reliability | 15% |
-| Maintenance | 15% |
-| Ease of use | 10% |
-| Documentation | 10% |
+Adoption counts for at most 10 of 100, so popularity can lift a score a little but can't carry a weak skill.
 
-The weighted points (1.5 to 5) are scaled onto the bottom-to-top of the verdict's range (0.9 wide) and rounded to one decimal. Security and compatibility stay out of the score, as they do out of the ratings.
+### From points to score
 
-**Read it as a ranking aid, not a measurement.** One decimal separates skills within a verdict; it doesn't mean the evidence is that precise. The verdict and its rationale remain the main judgment.
+The verdict sets the range, so a score never contradicts its verdict:
+
+| Verdict | Score | Chip |
+| --- | --- | --- |
+| Highly recommended | 4.50-5.00 | Trophy, dark green |
+| Recommended | 3.50-4.49 | Thumbs up, green |
+| Situational | 2.50-3.49 | Scales, amber |
+| Experimental | 1.50-2.49 | Flask, orange |
+| Not recommended | 0.50-1.49 | Ban sign, red |
+
+The points set the position inside that range. 45 points or fewer sits at the bottom, and 85 or more at the top, because nearly every skill lands between the two. The score is shown to two decimals.
+
+**No two skills show the same score.** Skills are ranked by their exact points. When two would round to the same number, the one with fewer points is shown 0.01 lower, never below its range. The order on screen always follows the points.
+
+Hover any score to see its points line by line.
+
+**Read it as a ranking aid, not a measurement.** The second decimal separates skills; it doesn't mean the evidence is that precise. The verdict and its rationale remain the main judgment.
 
 ## What the levels are not
 

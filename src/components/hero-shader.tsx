@@ -52,7 +52,7 @@ float fbm(vec2 p) {
 // Light gathers to the right, so the copy on the left sits on a calm field.
 // On narrow, tall heroes the copy spans the width, so the light keeps to the right edge.
 float glowAt(vec2 uv, float aspect) {
-  float from = aspect < 1.0 ? 0.74 : 0.4;
+  float from = aspect < 1.0 ? 0.74 : 0.5;
   return smoothstep(from, 1.0, uv.x) * (0.6 + 0.4 * smoothstep(0.0, 0.9, uv.y));
 }
 

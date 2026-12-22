@@ -87,6 +87,9 @@ These came from your feedback, not from my own QA. They're listed so the record 
 | --- | --- |
 | Two hero shaders rejected, plus "you don't have to use this logo over and over" | Replaced with an abstract light field that doesn't use the logo. The logo now appears only in the navigation. |
 | "Try a different shader format for our hero" | The soft light field was replaced with an animated halftone: a grid of violet dots sized by a slowly moving field. It stays clear of the copy and has a narrower bright edge on phones. Dots are capped so they never merge. Checked at 1440px and 390px across two frames. |
+| "Make sure the ratings are actually unique … give real points" | The score is now a 100-point scorecard: ratings 50, evidence 15, independent user reports 10, maintenance 15 and stars 10, minus deductions for flags and risk. It is shown to two decimals inside the verdict's range. Scores now run from 2.50 to 4.47 instead of mostly 4.1-4.2. All 44 differ, which a unit test checks. Hovering a score shows its points. |
+| Green plus, red minus, black copy for strengths and limitations | Applied on library rows, featured cards and skill pages, in light and dark |
+| Hero: one unit, centered vertically, body copy on three lines | The heading, copy and search are now one block, centered in the hero. The copy is 43rem wide, which fits three lines at 1100px and wider. Phones need five lines at that text size. |
 | The first redesign was a generic landing page: too long, redundant sections, decorative numbering, a spreadsheet-like Collections page | The homepage was cut to the hero, featured skills and a way into the library. Collections became a library filter. |
 | The simplified version overcorrected and buried ratings, pros and cons | Recovery redesign. Verdicts, rating meters, pros and cons are on every row and at the top of every detail page. |
 
@@ -225,7 +228,7 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 | Check | Result |
 | --- | --- |
-| `npx vitest run` | 62 passed, in 8 files (22 December) |
+| `npx vitest run` | 64 passed, in 8 files (22 December) |
 | `npx playwright test` | 57 passed (22 December) |
 | `npm run validate` | 44 skills, 0 errors, 0 warnings |
 | `npm run typecheck` (app and e2e projects) | No errors |

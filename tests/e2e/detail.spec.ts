@@ -39,7 +39,7 @@ test.describe("skill detail", () => {
     await page.goto("/skills/frontend-design");
     await expect(page.getByText(/With\/without comparison in headless Claude Code/)).toBeVisible();
     await expect(page.getByRole("link", { name: /pill-shaped buttons on about half of generated pages/ })).toHaveAttribute("href", "https://github.com/anthropics/skills/issues/1808");
-    await expect(page.getByRole("img", { name: /^Recommended, score \d\.\d out of 5/ }).first()).toBeVisible();
+    await expect(page.getByRole("img", { name: /^Recommended, score \d\.\d\d out of 5/ }).first()).toBeVisible();
   });
 
   test("copy install puts the selected agent's command on the clipboard", async ({ page, context }) => {

@@ -110,10 +110,11 @@ export default function GuidePage() {
               reported on it.
             </p>
             <p>
-              The <strong>score</strong> (0 to 5, the colored chip) combines both. The verdict sets its range: 4.5 to 5 for Highly recommended, 3.5 to 4.4 for
-              Recommended, 2.5 to 3.4 for Situational, and lower for the rest, so a score never contradicts its verdict. The six ratings set where it falls inside that
-              range, and a criterion nobody could assess counts below Adequate, so an untested skill can’t outscore a tested one by having less evidence. Hover a
-              chip to see the ratings behind it. Treat the decimal as a way to rank skills, not as a measurement.
+              The <strong>score</strong> (0 to 5, on the colored chip) comes from a 100-point scorecard. The ratings give up to 50 points, the kind of evidence 15,
+              independent user reports 10, maintenance 15 and GitHub stars 10. Flags and security risk take points away. The verdict sets the range: 4.50 to 5 for
+              Highly recommended, 3.50 to 4.49 for Recommended, 2.50 to 3.49 for Situational, and lower for the rest. So a score never contradicts its verdict,
+              and the points set where it falls inside the range. No two skills show the same score. Hover a chip to see its points line by line, and treat the
+              decimals as a way to rank skills, not as a measurement.
             </p>
             <p>
               Security and agent compatibility are kept out of the ratings on purpose and shown separately, so strong ratings can’t hide a risky install. The full

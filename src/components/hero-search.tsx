@@ -24,7 +24,7 @@ export function HeroSearch({ count }: { count: number }) {
   }
 
   return (
-    <form action="/skills" role="search" onSubmit={onSubmit} className="mt-9 max-w-[34rem]">
+    <form action="/skills" role="search" onSubmit={onSubmit} className="mt-9">
       <label htmlFor="hero-search" className="sr-only">
         Search skills
       </label>

@@ -17,8 +17,9 @@ import { ButtonLink, Dot, buttonClass, cx } from "@/components/ui";
 import { VerifyButton } from "@/components/verify-button";
 import { installTabs } from "@/lib/install";
 import { scanContent } from "@/lib/scan";
+import { libraryScores } from "@/lib/score";
 import { getCategories, getSkill, isWritable, listSkills } from "@/lib/store";
-import { AGENT_LABELS, KIND_LABELS, PLATFORM_LABELS, type Ratings, type Recommendation, type Skill } from "@/lib/types";
+import { AGENT_LABELS, KIND_LABELS, PLATFORM_LABELS, type Skill } from "@/lib/types";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -42,6 +43,7 @@ export default async function SkillPage({ params }: Params) {
   const writable = isWritable();
   const category = categories.find((c) => c.slug === skill.category);
   const evaluation = skill.evaluation;
+  const scores = libraryScores(library);
   const alternatives = skill.alternatives
     .map((alt) => {
       const inLibrary = library.find((s) => s.slug === alt);
@@ -50,8 +52,7 @@ export default async function SkillPage({ params }: Params) {
         slug: alt,
         name: inLibrary.name,
         author: inLibrary.author.name,
-        recommendation: inLibrary.evaluation.recommendation as Recommendation | undefined,
-        ratings: inLibrary.evaluation.ratings as Ratings,
+        skill: inLibrary,
         pro: inLibrary.evaluation.pros[0]?.text,
         summary: plainSummary(inLibrary),
         href: `/skills/${alt}`,
@@ -162,7 +163,7 @@ export default async function SkillPage({ params }: Params) {
 
           <Section id="evaluation" title="Evaluation" first>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <VerdictChip evaluation={evaluation} size="lg" />
+              <VerdictChip skill={skill} score={scores.get(skill.slug)} size="lg" />
             </div>
             {evaluation.rationale ? <p className="mt-4 max-w-2xl text-[16px] leading-7 text-fg/90">{evaluation.rationale}</p> : null}
             <p className="mt-3 text-[14px] text-fg-subtle">
@@ -324,7 +325,7 @@ export default async function SkillPage({ params }: Params) {
             <Section id="alternatives" title="Alternatives">
               <ul className="border-t border-border">
                 {alternatives.map((alt) => (
-                  <li key={alt.slug} className="group relative grid gap-x-8 gap-y-2 border-b border-border py-5 sm:grid-cols-[minmax(0,1fr)_11rem]">
+                  <li key={alt.slug} className="group relative grid gap-x-8 gap-y-2 border-b border-border py-5 hover:z-20 focus-within:z-20 sm:grid-cols-[minmax(0,1fr)_11rem]">
                     <div className="min-w-0">
                       <p className="text-[16px] font-semibold">
                         <Link href={alt.href} className="after:absolute after:inset-0 group-hover:underline">
@@ -337,7 +338,7 @@ export default async function SkillPage({ params }: Params) {
                       <p className="mt-1 text-[14px] leading-6 text-fg-muted">{alt.pro ? <>Stands out for: {alt.pro.charAt(0).toLowerCase() + alt.pro.slice(1)}</> : alt.summary}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:block sm:space-y-2">
-                      <VerdictChip evaluation={alt} className="relative z-10" />
+                      <VerdictChip skill={alt.skill} score={scores.get(alt.slug)} className="relative z-10" />
                     </div>
                   </li>
                 ))}
@@ -534,7 +535,7 @@ function PointList({ kind, points }: { kind: "pros" | "cons"; points: Skill["eva
   return (
     <div>
       <h3 className="flex items-center gap-2 text-[16px] font-semibold">
-        <span aria-hidden className={cx("inline-flex size-5 items-center justify-center rounded-full", kind === "pros" ? "bg-accent/10 text-accent" : "bg-fg/[0.06] text-fg-muted")}>
+        <span aria-hidden className={cx("inline-flex size-5 items-center justify-center rounded-full", kind === "pros" ? "bg-emerald-600/10 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-400" : "bg-red-600/10 text-red-600 dark:bg-red-400/15 dark:text-red-400")}>
           <Icon className="size-3" strokeWidth={2.5} />
         </span>
         {kind === "pros" ? "Pros" : "Cons"}
@@ -542,8 +543,8 @@ function PointList({ kind, points }: { kind: "pros" | "cons"; points: Skill["eva
       {points.length ? (
         <ul className="mt-4 space-y-3">
           {points.map((p) => (
-            <li key={p.text} className="flex gap-3 text-[16px] leading-7 text-fg/90">
-              <span aria-hidden className={cx("mt-[13px] h-px w-3 shrink-0", kind === "pros" ? "bg-accent" : "bg-fg-subtle")} />
+            <li key={p.text} className="flex gap-3 text-[16px] leading-7 text-fg">
+              <Icon aria-hidden className={cx("mt-[6px] size-4 shrink-0", kind === "pros" ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400")} strokeWidth={2.5} />
               <span>
                 {p.text}
                 {p.source ? (

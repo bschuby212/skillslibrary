@@ -27,7 +27,7 @@ Open http://localhost:3000. Changes you make in the app (adding, editing, favori
 ## How skills are judged
 
 - **Verdict:** Highly recommended, Recommended, Situational, Experimental or Not recommended, with a written reason.
-- **Ratings:** six criteria (usefulness, output quality, reliability, ease of use, documentation, maintenance). Each is rated Strong, Adequate or Weak, or left Not assessed, and always names its evidence: an independent test, community reports, instruction review or git history. A **score** from 0 to 5, shown as a colored chip, is calculated from the verdict and these ratings. Output quality and reliability can only be rated from a test or user reports. See [docs/rating-methodology.md](docs/rating-methodology.md).
+- **Ratings:** six criteria (usefulness, output quality, reliability, ease of use, documentation, maintenance). Each is rated Strong, Adequate or Weak, or left Not assessed, and always names its evidence: an independent test, community reports, instruction review or git history. A **score** from 0 to 5, to two decimals, is shown on the colored rating chip. It comes from a 100-point scorecard: the ratings, the kind of evidence, independent user reports, maintenance and GitHub stars, minus deductions for flags and security risk. The verdict sets its range, and no two skills show the same score. Output quality and reliability can only be rated from a test or user reports. See [docs/rating-methodology.md](docs/rating-methodology.md).
 - **Evidence types stay separate.** Community feedback, independent execution and Claude's instruction-level assessment are labelled differently, and never presented as each other.
 
 `npm run validate` enforces these rules. It fails if a rating claims evidence that isn't recorded.
