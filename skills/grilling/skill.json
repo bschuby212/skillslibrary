@@ -94,6 +94,13 @@
       },
       {
         "text": "Always proposes an answer, so you can just confirm"
+      },
+      {
+        "text": "Widely praised on Hacker News for turning a vague request into a reviewable spec before any code",
+        "source": {
+          "label": "HN discussion",
+          "url": "https://news.ycombinator.com/item?id=49853409"
+        }
       }
     ],
     "cons": [
@@ -138,6 +145,87 @@
         "summary": "Grilling sessions often re-ask about things already settled, such as decisions stated in the GitHub issue being triaged. Open.",
         "byAuthor": false,
         "date": "2026-09-22"
+      },
+      {
+        "title": "Hacker News comment by pbowyer",
+        "url": "https://news.ycombinator.com/item?id=48012581",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Calls /grill-me and /grill-with-docs \"excellent\"; working out what's needed is about 5x faster.",
+        "byAuthor": false,
+        "date": "2026-05-04"
+      },
+      {
+        "title": "Hacker News comment by HyperL0gi",
+        "url": "https://news.ycombinator.com/item?id=48277956",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "grill-me produces a detailed spec that's easier to review than a large PR.",
+        "byAuthor": false,
+        "date": "2026-05-26"
+      },
+      {
+        "title": "Hacker News comment by theptip",
+        "url": "https://news.ycombinator.com/item?id=49060902",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Uses grill-me \"with great success\" for lightweight up-front planning.",
+        "byAuthor": false,
+        "date": "2026-07-26"
+      },
+      {
+        "title": "Hacker News comment by valzam",
+        "url": "https://news.ycombinator.com/item?id=49853409",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "A step change in output quality: 10+ questions on complex features, and Claude then follows every decision.",
+        "byAuthor": false,
+        "date": "2026-09-26"
+      },
+      {
+        "title": "Hacker News comment by diegof79",
+        "url": "https://news.ycombinator.com/item?id=49851420",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Now prefers grill-me to plan mode for reviewing and clarifying choices; forked it to use Claude's question tool.",
+        "byAuthor": false,
+        "date": "2026-09-25"
+      },
+      {
+        "title": "Hacker News comment by 0xbadcafebee",
+        "url": "https://news.ycombinator.com/item?id=50499326",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "grill-with-docs is great for deep alignment; long sessions reveal more uncertainty than expected.",
+        "byAuthor": false,
+        "date": "2026-11-14"
+      },
+      {
+        "title": "Hacker News comment by matsemann",
+        "url": "https://news.ycombinator.com/item?id=49594642",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "The idea of forcing clarifying questions is good, but finds the public version \"very mumbo-jumbo\".",
+        "byAuthor": false,
+        "date": "2026-09-07"
+      },
+      {
+        "title": "Hacker News comment by AlexErrant",
+        "url": "https://news.ycombinator.com/item?id=50123445",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "A manually invoked /grill-me must come first in the prompt, and the rest of the prompt is injected twice, wasting context.",
+        "byAuthor": false,
+        "date": "2026-10-16"
+      },
+      {
+        "title": "Hacker News comment by mjmvisser",
+        "url": "https://news.ycombinator.com/item?id=50992969",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "The skill is only a few sentences; had Claude write their own rather than install untrusted text.",
+        "byAuthor": false,
+        "date": "2026-12-21"
       }
     ],
     "ratings": {
@@ -160,6 +248,11 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Dec 9, 2026; 2 contributors to the skill, 8 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "community",
+        "note": "Many independent Hacker News reports say it turns vague requests into specs that agents then follow, one calling it a step change; a few find the public version wordy or write their own. No controlled comparison yet."
       }
     },
     "testing": {
@@ -168,13 +261,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Added 9 Hacker News reports; verdict unchanged."
       }
     ]
   }

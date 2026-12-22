@@ -98,6 +98,13 @@
       },
       {
         "text": "Ends in a written design you can review"
+      },
+      {
+        "text": "Several Hacker News users single out its up-front questions as the part of Superpowers that most improves results",
+        "source": {
+          "label": "HN discussion",
+          "url": "https://news.ycombinator.com/item?id=48846955"
+        }
       }
     ],
     "cons": [
@@ -136,6 +143,60 @@
         "summary": "In an interactive Codex Desktop session (Superpowers 6.4.1), the skill's approval gates were skipped after it was read. Open.",
         "byAuthor": false,
         "date": "2026-09-23"
+      },
+      {
+        "title": "Hacker News comment by tao_oat",
+        "url": "https://news.ycombinator.com/item?id=47624894",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Calls the brainstorming skill great for fleshing out a rough idea, and says its subagent review of its own spec caught things they would have missed. Dislikes Superpowers splitting spec and plan into separate steps.",
+        "byAuthor": false,
+        "date": "2026-04-03"
+      },
+      {
+        "title": "Hacker News comment by spgorbatiuk",
+        "url": "https://news.ycombinator.com/item?id=48508445",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Recommends /brainstorming in particular: it makes Claude ask thoughtful questions before it gets to a solution.",
+        "byAuthor": false,
+        "date": "2026-06-12"
+      },
+      {
+        "title": "Hacker News comment by CharlesW",
+        "url": "https://news.ycombinator.com/item?id=48846955",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "With current models the brainstorming skill is \"incredibly helpful\"; the results become thorough specs, plans and ADRs.",
+        "byAuthor": false,
+        "date": "2026-07-09"
+      },
+      {
+        "title": "Hacker News comment by s-macke",
+        "url": "https://news.ycombinator.com/item?id=49840282",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Used the brainstorming skill to plan a large video-generation project; having the AI ask the questions made the process much easier.",
+        "byAuthor": false,
+        "date": "2026-09-25"
+      },
+      {
+        "title": "Hacker News comment by teliskr",
+        "url": "https://news.ycombinator.com/item?id=49856911",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Feeds 10-30 minutes of requirements into brainstorming, which asks questions to fill the gaps; consistently happy with the results.",
+        "byAuthor": false,
+        "date": "2026-09-26"
+      },
+      {
+        "title": "Hacker News comment by troupo",
+        "url": "https://news.ycombinator.com/item?id=49090482",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Names brainstorming as one of the few prompts that are genuinely useful, while calling most agent skills \"lucky charms\".",
+        "byAuthor": false,
+        "date": "2026-07-28"
       }
     ],
     "ratings": {
@@ -158,6 +219,11 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Dec 11, 2026; 8 contributors to the skill, 44 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "community",
+        "note": "Five of eight independent reports praise its up-front questions and the specs that come out of them; the rest criticise Superpowers' wider process or skills in general. No controlled comparison yet."
       }
     },
     "testing": {
@@ -166,13 +232,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Added 6 Hacker News reports; verdict unchanged."
       }
     ]
   }

@@ -55,7 +55,7 @@ Briefs, oldest first:
 | License, security considerations | 1, 2 | Done | Facts list; Security section with the automated scan |
 | Date added and last verified, with a Mark verified action | 1 | Done | Facts list |
 | Pros and cons, prominent | 2, 9 | Restored | Its own section directly after Evaluation |
-| Community feedback with sources, kept separate from Claude's assessment | 2, 9 | Partial | 78 GitHub issue reports linked across 35 skills; maintainer posts marked. Reddit, X and Hacker News blocked here |
+| Community feedback with sources, kept separate from Claude's assessment | 2, 9 | Partial | 78 GitHub issue reports across 35 skills and 57 Hacker News comments across 16 skills; maintainer posts marked. Reddit and X still not searched |
 | Independent testing results | 2 | Partial | With/without tests for fourteen skills (seven on two tasks) plus two detector/scanner runs; the rest are labelled "Not executed: instruction-level review" |
 | GitHub statistics | 2 | Done | Commits, contributors and activity from git history; stars, forks and open issues from the GitHub API (21 Dec 2026) |
 | Alternatives | 2 | Done | Section showing each alternative's verdict, ratings and standout strength |
@@ -84,7 +84,7 @@ Briefs, oldest first:
 | Rating system with documented methodology, no arbitrary numbers | 2, 9 | Restored | Levels with an evidence basis per criterion; methodology doc; validator rules with unit tests |
 | Research all 32 repositories | 4 | Done | Coverage table in [research-process.md](research-process.md), including the four repositories that hold no skills |
 | Search beyond the list | 2, 4 | Done | Five more repositories found; their candidates are listed in the research doc |
-| Reddit, X and GitHub issue feedback | 2, 4 | Partial | GitHub issues done (78 reports across 35 skills). Reddit, X and Hacker News are blocked by this environment's network, and that is disclosed on every skill |
+| Reddit, X and GitHub issue feedback | 2, 4 | Partial | GitHub issues done (78 reports across 35 skills). Hacker News done: 57 comments across 16 skills. Reddit can't be allowed from this session (it must be added in the environment's settings), and X search needs a login or a paid API key |
 | Independent testing in isolation, with and without the skill | 2, 4 | Partial | Fourteen skills compared with and without in isolated headless runs. Seven of them were tested on two tasks (2 or 3 runs per condition); the other seven on one task |
 | Flag redundant, suspicious or poorly documented skills | 1 | Done | Review flags, risk levels and security notes; overlaps listed as alternatives on each skill |
 | No automatic execution of untrusted code | 1, 2, 3 | Done | The app never runs install commands. Testing used an isolated sandbox with an empty environment |

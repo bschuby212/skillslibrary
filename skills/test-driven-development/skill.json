@@ -149,6 +149,33 @@
         "summary": "A test whose setup silently never creates its condition passes all of the skill's gates. Open.",
         "byAuthor": false,
         "date": "2026-08-05"
+      },
+      {
+        "title": "Hacker News comment by creesch",
+        "url": "https://news.ycombinator.com/item?id=47945141",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Agents don't follow good practice by default; Superpowers \"makes a world of difference\", and having them follow TDD helps a lot.",
+        "byAuthor": false,
+        "date": "2026-04-29"
+      },
+      {
+        "title": "Hacker News comment by mschwarz",
+        "url": "https://news.ycombinator.com/item?id=47782107",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Ran a multi-day agent session executing a large spec with Superpowers' TDD approach plus milestone reviews.",
+        "byAuthor": false,
+        "date": "2026-04-15"
+      },
+      {
+        "title": "Hacker News comment by throwatdem12311",
+        "url": "https://news.ycombinator.com/item?id=49609031",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "A single CLAUDE.md line asking for TDD works for them; finds skills like Superpowers don't really help.",
+        "byAuthor": false,
+        "date": "2026-09-08"
       }
     ],
     "ratings": {
@@ -195,7 +222,7 @@
       ],
       "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-21",
@@ -208,6 +235,12 @@
         "type": "analysis",
         "recommendation": "situational",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "situational",
+        "note": "Added 3 Hacker News reports; verdict unchanged."
       }
     ]
   }

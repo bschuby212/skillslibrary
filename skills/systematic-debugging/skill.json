@@ -116,6 +116,15 @@
         "summary": "Reports two misdiagnoses of an intermittent CI hang (trusting the last log line, and treating one green run as a fix) and asks the skill to cover hangs and intermittent failures. Open.",
         "byAuthor": false,
         "date": "2026-12-11"
+      },
+      {
+        "title": "Hacker News comment by james_ross",
+        "url": "https://news.ycombinator.com/item?id=48704351",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Used the Superpowers debugging skill on their flakiest Playwright test; it found a race condition, then a dozen similar ones, and the e2e failures stopped.",
+        "byAuthor": false,
+        "date": "2026-06-28"
       }
     ],
     "ratings": {
@@ -166,7 +175,7 @@
       ],
       "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-21",
@@ -179,6 +188,12 @@
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "situational",
+        "note": "Added 1 Hacker News report; verdict unchanged."
       }
     ]
   }

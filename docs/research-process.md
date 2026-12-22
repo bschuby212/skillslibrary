@@ -190,7 +190,8 @@ Each skill page gets one line under *Testing results*. The briefs, outputs, grad
 
 ### What could not be checked
 
-- **Reddit, X and Hacker News.** Still blocked by this environment's network, so no feedback from them is linked. A request to create an environment that allows them was rejected by the environment service without a reason.
+- **Hacker News** (22 December). Searched with the public Hacker News search API (hn.algolia.com) for each skill's repository and name. Kept only comments that name the skill distinctively, read each one, and linked 57 across 16 skills, each with its own date and sentiment. Comments about Superpowers as a whole were filed under the skill they discuss; where none was named, under writing-plans, its planning core. Verdicts were reviewed and none changed; four skills gained an Adequate output-quality rating based on user reports.
+- **Reddit and X.** Still not searched. Reddit can't be allowed from inside a session; it has to be added in the environment's network settings. X's search needs a signed-in browser or a paid API key.
 - **SwiftUI and Expo skills.** No Xcode or simulator on Linux.
 - **A screen-reader pass.** Not possible in this container.
 

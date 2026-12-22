@@ -135,6 +135,13 @@
           "label": "pbakaus/impeccable#857",
           "url": "https://github.com/pbakaus/impeccable/issues/857"
         }
+      },
+      {
+        "text": "Hacker News users say designs from it and similar skills still converge on the same look unless you direct them closely",
+        "source": {
+          "label": "HN discussion",
+          "url": "https://news.ycombinator.com/item?id=49059235"
+        }
       }
     ],
     "community": [
@@ -164,6 +171,78 @@
         "summary": "`npx impeccable update` failed with HTTP 404 because the bundle URL redirected to a release that didn't exist. Closed.",
         "byAuthor": false,
         "date": "2026-09-27"
+      },
+      {
+        "title": "Hacker News comment by mr_mitm",
+        "url": "https://news.ycombinator.com/item?id=46987538",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Found Impeccable very useful for visual design and UI/UX on a personal finance app.",
+        "byAuthor": false,
+        "date": "2026-02-12"
+      },
+      {
+        "title": "Hacker News comment by siliconc0w",
+        "url": "https://news.ycombinator.com/item?id=50381456",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Still uses a few skills even as models improve; \"impeccable is great for de-sloping design\".",
+        "byAuthor": false,
+        "date": "2026-11-05"
+      },
+      {
+        "title": "Hacker News comment by atraac",
+        "url": "https://news.ycombinator.com/item?id=50933685",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Removed every other skill and kept only Impeccable; it redesigned a large part of the project and argued well for its changes.",
+        "byAuthor": false,
+        "date": "2026-12-17"
+      },
+      {
+        "title": "Hacker News comment by jjcm",
+        "url": "https://news.ycombinator.com/item?id=50397728",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Compared Impeccable with Flawless and their own Diffui on one prompt: Impeccable steered furthest from AI tells (eyebrows, circle indicators) but used the most tokens (6.5M) and wasn't necessarily the best starting point. The commenter builds a competing skill.",
+        "byAuthor": false,
+        "date": "2026-11-06"
+      },
+      {
+        "title": "Hacker News comment by chandureddyvari",
+        "url": "https://news.ycombinator.com/item?id=47739625",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Uses Impeccable in Codex to make up for weaker UI taste, but says it still doesn't match Claude Code's polish.",
+        "byAuthor": false,
+        "date": "2026-04-12"
+      },
+      {
+        "title": "Hacker News comment by mstkllah",
+        "url": "https://news.ycombinator.com/item?id=49059235",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Impeccable, ui-ux-pro-max and similar skills help with inconsistencies, accessibility and streamlining, but the designs converge unless you are very explicit.",
+        "byAuthor": false,
+        "date": "2026-07-26"
+      },
+      {
+        "title": "Hacker News comment by bargainbin",
+        "url": "https://news.ycombinator.com/item?id=49533455",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Impeccable only catches eyebrow chips, not the plain eyebrow labels Claude adds to every section.",
+        "byAuthor": false,
+        "date": "2026-09-02"
+      },
+      {
+        "title": "Hacker News comment by aleksiy123",
+        "url": "https://news.ycombinator.com/item?id=49059109",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Asks whether anyone has got Hallmark or Impeccable to work: \"it still pretty much looks like slop\".",
+        "byAuthor": false,
+        "date": "2026-07-26"
       }
     ],
     "ratings": {
@@ -214,13 +293,19 @@
       ],
       "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "tested",
         "recommendation": "recommended",
         "note": "Detector-only test; agent playbooks not run and no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "recommended",
+        "note": "Added 8 Hacker News reports; verdict unchanged."
       }
     ]
   }

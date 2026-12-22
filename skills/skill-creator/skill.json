@@ -135,6 +135,33 @@
         "summary": "The description optimizer checks only length, so it can produce a description the packager rejects for containing angle brackets. Open.",
         "byAuthor": false,
         "date": "2026-12-18"
+      },
+      {
+        "title": "Hacker News comment by ChairmanLmao",
+        "url": "https://news.ycombinator.com/item?id=48048455",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "skill-creator spins up about six subagents with and without the new skill and judges the difference.",
+        "byAuthor": false,
+        "date": "2026-05-07"
+      },
+      {
+        "title": "Hacker News comment by threecheese",
+        "url": "https://news.ycombinator.com/item?id=48436793",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Gives skill-creator an outline and refines until the output is right instead of writing skills by hand.",
+        "byAuthor": false,
+        "date": "2026-06-07"
+      },
+      {
+        "title": "Hacker News comment by pglevy",
+        "url": "https://news.ycombinator.com/item?id=49598091",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Uses the evaluation method from skill-creator for their team's skill collection.",
+        "byAuthor": false,
+        "date": "2026-09-07"
       }
     ],
     "ratings": {
@@ -157,6 +184,11 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Apr 20, 2026; 5 contributors to the skill, 17 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "community",
+        "note": "Independent reports describe using its with/without subagent evaluation and its refinement loop to build working skills. No controlled comparison yet."
       }
     },
     "testing": {
@@ -165,13 +197,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Added 3 Hacker News reports; verdict unchanged."
       }
     ]
   }

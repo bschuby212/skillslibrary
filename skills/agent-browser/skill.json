@@ -136,6 +136,42 @@
         "summary": "When attached to the user's own Chrome, tab commands bring tabs to the front, so the agent can't work in the background without disrupting the user. 12 reactions, 14 comments; open.",
         "byAuthor": false,
         "date": "2026-04-16"
+      },
+      {
+        "title": "Hacker News comment by ejholmes",
+        "url": "https://news.ycombinator.com/item?id=47210372",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "\"Much better than the Playwright MCP\"; also handles persistent sessions as a CLI.",
+        "byAuthor": false,
+        "date": "2026-03-01"
+      },
+      {
+        "title": "Hacker News comment by esafak",
+        "url": "https://news.ycombinator.com/item?id=49347126",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "\"agent-browser works fine\" and can use Browser Use as a provider.",
+        "byAuthor": false,
+        "date": "2026-08-18"
+      },
+      {
+        "title": "Hacker News comment by mschwarz",
+        "url": "https://news.ycombinator.com/item?id=50385555",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Its skill is good for exploratory testing and finds things they would never have thought to test.",
+        "byAuthor": false,
+        "date": "2026-11-05"
+      },
+      {
+        "title": "Hacker News comment by snake_doc",
+        "url": "https://news.ycombinator.com/item?id=50504605",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Lists agent-browser among browser harnesses that are battle-tested in production.",
+        "byAuthor": false,
+        "date": "2026-11-15"
       }
     ],
     "ratings": {
@@ -158,6 +194,11 @@
         "level": "strong",
         "basis": "git-history",
         "note": "Last changed Nov 13, 2026; 24 contributors to the skill, 123 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "community",
+        "note": "Independent reports describe it as working well in practice and better than the Playwright MCP for agent use; GitHub issues show some installation problems. No controlled comparison yet."
       }
     },
     "testing": {
@@ -166,13 +207,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "situational",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "situational",
+        "note": "Added 4 Hacker News reports; verdict unchanged."
       }
     ]
   }

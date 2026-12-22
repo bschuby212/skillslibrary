@@ -101,6 +101,13 @@
       },
       {
         "text": "Assumes the Superpowers execution workflow"
+      },
+      {
+        "text": "Hacker News users report the Superpowers plan-and-review loop uses a lot of tokens",
+        "source": {
+          "label": "HN discussion",
+          "url": "https://news.ycombinator.com/item?id=47715804"
+        }
       }
     ],
     "community": [
@@ -130,6 +137,69 @@
         "summary": "A plan named a typecheck command that didn't work in the repository; self-review never ran it, so the broken command was copied into every subagent brief. Open.",
         "byAuthor": false,
         "date": "2026-12-03"
+      },
+      {
+        "title": "Hacker News comment by Jeremy1026",
+        "url": "https://news.ycombinator.com/item?id=47035495",
+        "platform": "hacker-news",
+        "sentiment": "neutral",
+        "summary": "Walkthrough: Claude asked clarifying questions, used writing-plans to produce a plan document, and the user edited it before implementation.",
+        "byAuthor": false,
+        "date": "2026-02-16"
+      },
+      {
+        "title": "Hacker News comment by dimator",
+        "url": "https://news.ycombinator.com/item?id=50719385",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Superpowers' checkpoints with clear specs and plans remove much of the flailing, churn and repeated prompting.",
+        "byAuthor": false,
+        "date": "2026-12-01"
+      },
+      {
+        "title": "Hacker News comment by vanillameow",
+        "url": "https://news.ycombinator.com/item?id=47715804",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Burned $50 in a day with Superpowers' plan-and-review workflow: \"burns tokens like crazy\", but with very good results.",
+        "byAuthor": false,
+        "date": "2026-04-10"
+      },
+      {
+        "title": "Hacker News comment by prpl",
+        "url": "https://news.ycombinator.com/item?id=47655974",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Gets close, but over-indexes on testing and doesn't go far enough on design templates, planning, style guides and reviews.",
+        "byAuthor": false,
+        "date": "2026-04-06"
+      },
+      {
+        "title": "Hacker News comment by egeozcan",
+        "url": "https://news.ycombinator.com/item?id=47663672",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Even with Superpowers, Opus leaves things dangling after many review rounds; they use a second model to catch the gaps.",
+        "byAuthor": false,
+        "date": "2026-04-06"
+      },
+      {
+        "title": "Hacker News comment by StanAngeloff",
+        "url": "https://news.ycombinator.com/item?id=47661215",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Lately has to name a Superpowers skill explicitly before Claude will use it.",
+        "byAuthor": false,
+        "date": "2026-04-06"
+      },
+      {
+        "title": "Hacker News comment by kaydub",
+        "url": "https://news.ycombinator.com/item?id=49960854",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Argues current models no longer need skill suites: \"superpowers are dead these days, stop using them\".",
+        "byAuthor": false,
+        "date": "2026-10-05"
       }
     ],
     "ratings": {
@@ -160,13 +230,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "recommended",
+        "note": "Added 7 Hacker News reports; verdict unchanged."
       }
     ]
   }

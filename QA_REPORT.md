@@ -14,7 +14,7 @@ Read this report with the [requirements inventory](docs/requirements-inventory.m
 ### Research pass of 2026-12-21
 
 - **Stars, forks and open issues** are now filled for all 22 source repositories from the GitHub API. Detail pages say which figures come from git history and which from the API.
-- **Community feedback:** 78 GitHub issue reports are linked across 35 skills, with sources. Maintainer posts are marked as from the author. Reddit, X and Hacker News are still blocked.
+- **Community feedback:** 78 GitHub issue reports are linked across 35 skills, and 57 Hacker News comments linked across 16 skills (searched with the public Hacker News search API on 22 December, keeping only comments that name the skill; none are from a skill's author). Maintainer posts are marked as from the author. Reddit and X are still not searched: Reddit is blocked by this environment, and X search needs a login or a paid API key.
 - **With/without tests** ran for seven skills, two runs per condition: frontend-design, impeccable, review-animations, systematic-debugging, make-interfaces-feel-better, property-based-testing and differential-review. In five of them the baseline caught every planted problem too, so the skill's gain was in method and reporting, not results. A second, harder round (3 runs per condition) found one clear gain: make-interfaces-feel-better fixed 8.7 of 9 subtle problems on average, against 5.0 without. systematic-debugging moved to Situational after showing no gain at twice the cost in both rounds. Three more skills were then tested on the same fixtures: emil-design-eng matched make-interfaces-feel-better (8.7 of 9) at lower cost, web-design-guidelines fixed 7 of 9 in every run, and test-driven-development changed the order of work (failing tests first) but not the result. On 22 December four more were tested: on a landing page anti-ui-slop, hallmark and ui-ux-pro-max all ranked above the baseline in a blinded review ; a fairer rerun that gave the baseline the same shell access left anti-ui-slop on top, and a fully blind review by a separate agent confirmed it (1st and 2nd of ten), so anti-ui-slop moved to Recommended; that review put hallmark above no skill and ui-ux-pro-max below it, and Vercel's React rules gave no gain on a dashboard where the model already found all nine problems. Fourteen skills now have with/without tests. Results and limits are on each detail page and in [docs/research-process.md](docs/research-process.md).
 - **Data errors fixed:** doc-coauthoring was listed as Apache-2.0 with its content mirrored, but it has no license file or field. It is now Unknown and not mirrored. security-threat-model's source repository is deprecated, and it is now flagged Outdated.
 - **Verdict change:** supabase-postgres-best-practices moved from Recommended to Situational.
@@ -237,7 +237,7 @@ Measured on the production build on this machine. These are lab numbers, not fie
 
 ## Remaining limitations
 
-- **Community evidence comes from GitHub issues only.** Reddit, X and Hacker News are blocked here. GitHub stars, forks and open issues are now filled (see *Changed since this report*).
+- **Community evidence comes from GitHub issues and Hacker News.** Reddit is blocked here, and X search needs a login or a paid API key. GitHub stars, forks and open issues are now filled (see *Changed since this report*).
 - **No skill is rated "Highly recommended".** That verdict would claim proven value, and 40 skills have only an instruction-level review while the other 2 were only partly executed. This is my judgment, not a rule the validator enforces.
 - **X import was verified live on 21 Dec 2026** against both posts you sent, once X's embed hosts were allowed. Fixed along the way: links ran into the preceding word and showed t.co addresses; the post text now shows each link's real target.
 - **No loading skeleton.** Pages render from local files quickly. A route-level skeleton caused soft 404s, so it was removed.
@@ -247,6 +247,6 @@ Measured on the production build on this machine. These are lab numbers, not fie
 ## Recommended next steps
 
 1. **Widen the with/without tests.** Four skills were tested on one task each, with two runs per condition. More tasks per skill would allow Strong ratings, and planning skills (writing-plans, brainstorming) are untested.
-2. **Collect Reddit, X and Hacker News feedback** from a machine whose network allows it. GitHub issue reports are already linked.
+2. **Collect Reddit and X feedback** once Reddit is allowed in the environment's settings and an X API key is available. GitHub issue and Hacker News reports are already linked.
 3. **Add a scheduled refresh** that runs `refresh:stats` and `validate` and opens a pull request with any changes, if you want ongoing upkeep.
 4. **Do a screen-reader pass** on the detail page and the filters menu.

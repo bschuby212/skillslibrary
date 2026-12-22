@@ -118,6 +118,24 @@
         "summary": "The skill's default review base is HEAD~1, so an agent following it alone reviews only the last commit of multi-commit work; other Superpowers skills forbid that default. Open.",
         "byAuthor": false,
         "date": "2026-09-27"
+      },
+      {
+        "title": "Hacker News comment by NinjaTrance",
+        "url": "https://news.ycombinator.com/item?id=50784696",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Recommends Superpowers for its testing and code review when reviewing C++/CUDA output.",
+        "byAuthor": false,
+        "date": "2026-12-06"
+      },
+      {
+        "title": "Hacker News comment by Nursie",
+        "url": "https://news.ycombinator.com/item?id=49852894",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Gets review results as good as or better than colleagues using Superpowers just by asking Claude to review a PR and rank findings by severity.",
+        "byAuthor": false,
+        "date": "2026-09-26"
       }
     ],
     "ratings": {
@@ -148,13 +166,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "situational",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "situational",
+        "note": "Added 2 Hacker News reports; verdict unchanged."
       }
     ]
   }

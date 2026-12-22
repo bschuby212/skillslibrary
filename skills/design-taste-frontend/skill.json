@@ -131,6 +131,15 @@
         "summary": "A team's pre-install security review hit scanner warnings about library/sites.json, external references and agent execution behavior, which stopped them installing it. Open.",
         "byAuthor": false,
         "date": "2026-12-07"
+      },
+      {
+        "title": "Hacker News comment by Wpnx330",
+        "url": "https://news.ycombinator.com/item?id=49294522",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Uses Taste Skill as the preventive half of a two-tool setup (with Impeccable as the detector) on their own sites.",
+        "byAuthor": false,
+        "date": "2026-08-14"
       }
     ],
     "ratings": {
@@ -161,13 +170,19 @@
       "scenarios": [],
       "date": "2026-12-20"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "situational",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "community",
+        "recommendation": "situational",
+        "note": "Added 1 Hacker News report; verdict unchanged."
       }
     ]
   }

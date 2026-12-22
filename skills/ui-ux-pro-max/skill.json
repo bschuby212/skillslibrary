@@ -151,6 +151,15 @@
         "summary": "A user can't tell how the advanced version differs from the basic one, and finds no usage examples. Open.",
         "byAuthor": false,
         "date": "2026-02-11"
+      },
+      {
+        "title": "Hacker News comment by mstkllah",
+        "url": "https://news.ycombinator.com/item?id=49059235",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "ui-ux-pro-max and similar skills help with inconsistencies and accessibility, but the designs converge unless you are very explicit.",
+        "byAuthor": false,
+        "date": "2026-07-26"
       }
     ],
     "ratings": {
@@ -214,6 +223,12 @@
         "type": "analysis",
         "recommendation": "situational",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "situational",
+        "note": "Added 1 Hacker News report; verdict unchanged."
       }
     ]
   }

@@ -166,6 +166,33 @@
         "summary": "Installing with the skills CLI also copied the repository's website, docs and package.json. Closed.",
         "byAuthor": false,
         "date": "2026-05-21"
+      },
+      {
+        "title": "Hacker News comment by opwizardx",
+        "url": "https://news.ycombinator.com/item?id=49085262",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "Hallmark tackles sameness directly by logging past builds and failing a run that repeats recent structures, though its own docs admit the nav-rotation rule is the one most often broken.",
+        "byAuthor": false,
+        "date": "2026-07-28"
+      },
+      {
+        "title": "Hacker News comment by loopmonster",
+        "url": "https://news.ycombinator.com/item?id=49058918",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "Most screenshots in the README look like typical AI-generated sites; only two stand apart.",
+        "byAuthor": false,
+        "date": "2026-07-26"
+      },
+      {
+        "title": "Hacker News comment by aleksiy123",
+        "url": "https://news.ycombinator.com/item?id=49059109",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "On the Hallmark launch thread: results \"still pretty much look like slop\".",
+        "byAuthor": false,
+        "date": "2026-07-26"
       }
     ],
     "ratings": {
@@ -229,6 +256,12 @@
         "type": "analysis",
         "recommendation": "situational",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "situational",
+        "note": "Added 3 Hacker News reports; verdict unchanged."
       }
     ]
   }

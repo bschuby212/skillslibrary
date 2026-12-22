@@ -131,6 +131,13 @@
           "label": "anthropics/skills#1562",
           "url": "https://github.com/anthropics/skills/issues/1562"
         }
+      },
+      {
+        "text": "Some Hacker News users find it too short to matter",
+        "source": {
+          "label": "HN discussion",
+          "url": "https://news.ycombinator.com/item?id=49330455"
+        }
       }
     ],
     "community": [
@@ -160,6 +167,60 @@
         "summary": "A user couldn't tell whether to use frontend-design or web-artifacts-builder, because both descriptions mention artifacts.",
         "byAuthor": false,
         "date": "2026-01-23"
+      },
+      {
+        "title": "Hacker News comment by simonw",
+        "url": "https://news.ycombinator.com/item?id=46254183",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "The frontend-design skill \"seems pretty good\" for getting better HTML and CSS.",
+        "byAuthor": false,
+        "date": "2025-12-13"
+      },
+      {
+        "title": "Hacker News comment by sama004",
+        "url": "https://news.ycombinator.com/item?id=47074167",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "For Claude Code, the frontend-design skill \"helps a lot\".",
+        "byAuthor": false,
+        "date": "2026-02-19"
+      },
+      {
+        "title": "Hacker News comment by lherron",
+        "url": "https://news.ycombinator.com/item?id=48507451",
+        "platform": "hacker-news",
+        "sentiment": "positive",
+        "summary": "Decent design results need Opus plus the frontend-design skill.",
+        "byAuthor": false,
+        "date": "2026-06-12"
+      },
+      {
+        "title": "Hacker News comment by ageitgey",
+        "url": "https://news.ycombinator.com/item?id=48475829",
+        "platform": "hacker-news",
+        "sentiment": "mixed",
+        "summary": "The skill tries to avoid the default look, but pointing Claude at a real design system's documentation works better.",
+        "byAuthor": false,
+        "date": "2026-06-10"
+      },
+      {
+        "title": "Hacker News comment by rafram",
+        "url": "https://news.ycombinator.com/item?id=49330455",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "\"Placebo at best\": very short and barely focused on design.",
+        "byAuthor": false,
+        "date": "2026-08-17"
+      },
+      {
+        "title": "Hacker News comment by cat-whisperer",
+        "url": "https://news.ycombinator.com/item?id=49651296",
+        "platform": "hacker-news",
+        "sentiment": "negative",
+        "summary": "frontend-design and Impeccable \"ship someone else's taste\" and hand you a 95% website that isn't yours.",
+        "byAuthor": false,
+        "date": "2026-09-10"
       }
     ],
     "ratings": {
@@ -210,13 +271,19 @@
       ],
       "date": "2026-12-21"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "recommended",
+        "note": "Added 6 Hacker News reports; verdict unchanged."
       }
     ]
   }
