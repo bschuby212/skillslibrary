@@ -96,8 +96,8 @@
   "verifiedAt": "2026-12-21",
   "evaluation": {
     "type": "tested",
-    "recommendation": "situational",
-    "rationale": "The countable finish gate and the separate-context critique are genuinely useful ideas, and they showed in testing: its two landing pages ranked first and second of ten in a first review, and stayed first and second when the no-skill and frontend-design runs were given the same shell access. Still one task, two runs and one reviewer who had seen its pages before the second ranking, and most of its playbooks are adapted from Impeccable, so the recommendation is unchanged until a fully blind review confirms it.",
+    "recommendation": "recommended",
+    "rationale": "The countable finish gate and the separate-context critique showed in testing: its two landing pages ranked first and second of ten in three separate reviews, including one where every condition had the same tools and one by a reviewer who knew nothing about how the pages were made. It is still one task, and most of its playbooks are adapted from Impeccable, so pick one of the two rather than both.",
     "pros": [
       {
         "text": "A countable finish gate (one accent hue, one radius scale, zero emoji in chrome) turns taste into checks"
@@ -109,7 +109,7 @@
         "text": "Forbids invented customers, testimonials and statistics"
       },
       {
-        "text": "In a blinded test its two landing pages ranked first and second of ten, each built around an interactive, product-specific hero, with no accessibility violations"
+        "text": "In testing its two landing pages ranked first and second of ten in three reviews, one of them fully blind, with no accessibility violations"
       }
     ],
     "cons": [
@@ -151,7 +151,7 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "On one landing-page task its pages ranked 1st and 2nd of 10 in two reviews, the second with every condition given the same shell access; no axe violations. One task, two runs, one reviewer."
+        "note": "On one landing-page task its pages ranked 1st and 2nd of 10 in three reviews, the last fully blind, with no axe violations. Adequate rather than Strong because it is one scenario."
       },
       "reliability": {
         "level": "adequate",
@@ -170,12 +170,19 @@
         "Other skills on the same task: hallmark 3rd and 6th, ui-ux-pro-max 4th and 8th, frontend-design 5th and 7th.",
         "Cost: $1.00 per run, 40-41 turns.",
         "Fairer rerun the same day: the no-skill and frontend-design conditions were run again with the same shell access, and all ten shell-equipped pages were ranked together. Order: anti-ui-slop 1st and 2nd, frontend-design 3rd and 5th, hallmark 4th and 8th, ui-ux-pro-max 6th and 10th, no skill 7th and 9th ($0.63-0.74 per run; no accessibility violations and none of the generic patterns this time). Six of the pages were recognisable from the first review, so this ranking was only blind for the four new ones.",
-        "Limits: one task and two runs; one reviewer, who had seen these pages before the fairer ranking."
+        "Fully blind review: a separate reviewing agent, given only the shuffled first-screen screenshots (desktop and phone) and the brief, ranked the same ten pages: anti-ui-slop 1st and 2nd, frontend-design 3rd and 6th, hallmark 4th and 5th, no skill 7th and 8th, ui-ux-pro-max 9th and 10th. It judged first screens only, and is a model rather than a human designer.",
+        "Limits: one task and two runs; first screens only; two of the three rankings were by reviewers who knew or had seen some pages."
       ],
       "date": "2026-12-22"
     },
     "evaluatedAt": "2026-12-22",
     "history": [
+      {
+        "date": "2026-12-22",
+        "type": "tested",
+        "recommendation": "situational",
+        "note": "Before the fully blind review; its pages had ranked first in two reviews by a reviewer who had seen them."
+      },
       {
         "date": "2026-12-21",
         "type": "analysis",
