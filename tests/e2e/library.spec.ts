@@ -64,11 +64,11 @@ test.describe("library", () => {
     const arrow = (side: "left" | "right") => nav.locator(`div:has(> button[aria-hidden="true"]).${side}-0 button`);
     await expect(last).not.toBeInViewport();
     await expect(arrow("left")).toHaveCount(0);
-    for (let i = 0; i < 6 && (await arrow("right").count()); i++) {
-      await arrow("right").click();
-      await page.waitForTimeout(450);
-    }
-    await expect(last).toBeInViewport();
+    // Smooth scrolling can lag under load, so keep pressing the arrow until the last tab shows.
+    await expect(async () => {
+      if (await arrow("right").count()) await arrow("right").click();
+      await expect(last).toBeInViewport({ timeout: 600 });
+    }).toPass({ timeout: 15_000 });
     await expect(arrow("right")).toHaveCount(0);
     await expect(arrow("left")).toHaveCount(1);
 

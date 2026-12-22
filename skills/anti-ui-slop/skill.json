@@ -97,7 +97,7 @@
   "evaluation": {
     "type": "tested",
     "recommendation": "situational",
-    "rationale": "The countable finish gate and the separate-context critique are genuinely useful ideas, and in a blinded test its two landing pages ranked first and second of ten, above every other skill tested on the task. But most of its playbooks are adapted from Impeccable, it nudges toward a paid reference service, and its runs had a shell to check their own render that the baseline did not, so the result is promising rather than proven. Choose it over Impeccable if you want the hard counts and contract-first process.",
+    "rationale": "The countable finish gate and the separate-context critique are genuinely useful ideas, and they showed in testing: its two landing pages ranked first and second of ten in a first review, and stayed first and second when the no-skill and frontend-design runs were given the same shell access. Still one task, two runs and one reviewer who had seen its pages before the second ranking, and most of its playbooks are adapted from Impeccable, so the recommendation is unchanged until a fully blind review confirms it.",
     "pros": [
       {
         "text": "A countable finish gate (one accent hue, one radius scale, zero emoji in chrome) turns taste into checks"
@@ -151,7 +151,7 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "On one landing-page task both pages ranked above every other condition in a blinded review, with no axe violations and no generic patterns flagged; one task, two runs, one reviewer."
+        "note": "On one landing-page task its pages ranked 1st and 2nd of 10 in two reviews, the second with every condition given the same shell access; no axe violations. One task, two runs, one reviewer."
       },
       "reliability": {
         "level": "adequate",
@@ -166,10 +166,11 @@
         "With the skill: ranked 1st and 2nd of 10 in the blinded review: a yellow page with an interactive project ledger, and a pale-blue page with a full-width cost split and sliders. No axe violations; the toggle worked; no mobile overflow.",
         "Detector: only mild padding flags (4 and 6), none of the generic patterns.",
         "Both runs ran the skill's count-finish script and fixed what it reported.",
-        "Without a skill (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
+        "Without a skill and without a shell (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
         "Other skills on the same task: hallmark 3rd and 6th, ui-ux-pro-max 4th and 8th, frontend-design 5th and 7th.",
         "Cost: $1.00 per run, 40-41 turns.",
-        "Limits: one task and two runs; one reviewer; the skill's runs could use a shell to run its scripts and screenshot their own page, while the baseline runs could not, so part of the gain may come from seeing the render rather than from the skill's guidance; the baseline runs were from an earlier round with the same prompt."
+        "Fairer rerun the same day: the no-skill and frontend-design conditions were run again with the same shell access, and all ten shell-equipped pages were ranked together. Order: anti-ui-slop 1st and 2nd, frontend-design 3rd and 5th, hallmark 4th and 8th, ui-ux-pro-max 6th and 10th, no skill 7th and 9th ($0.63-0.74 per run; no accessibility violations and none of the generic patterns this time). Six of the pages were recognisable from the first review, so this ranking was only blind for the four new ones.",
+        "Limits: one task and two runs; one reviewer, who had seen these pages before the fairer ranking."
       ],
       "date": "2026-12-22"
     },
