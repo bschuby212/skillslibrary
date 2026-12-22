@@ -103,6 +103,9 @@
       },
       {
         "text": "In testing, both skill-assisted pages ranked above both baseline pages in a blinded review, with fewer generated-UI tells"
+      },
+      {
+        "text": "In a later test with equal tool access, its pages ranked 3rd and 5th of ten, ahead of both no-skill pages"
       }
     ],
     "cons": [
@@ -200,7 +203,7 @@
         "Impeccable's detector: 1 and 3 findings with the skill (cramped padding only) versus 7 and 4 without (icon-tile feature cards in both, plus an eyebrow chip, an italic serif hero and a hover contrast failure in one).",
         "axe WCAG AA: 0 and 4 contrast failures with the skill, 4 and 1 without. The billing toggle changed prices and nothing overflowed at 375 px in all four pages.",
         "Cost: $0.73–0.82 and 154–184 s per run with the skill, versus $0.59–0.61 and 116–123 s without.",
-        "Later round, same task, ten pages ranked blind together: anti-ui-slop 1st and 2nd, hallmark 3rd and 6th, ui-ux-pro-max 4th and 8th, frontend-design 5th and 7th, without a skill 9th and 10th. Those three skills' runs could also screenshot their own pages.",
+        "Later round, same task, with frontend-design and no-skill runs given the same shell access as three other design skills: frontend-design ranked 3rd and 5th of 10, behind anti-ui-slop (1st and 2nd) and ahead of hallmark (4th and 8th), ui-ux-pro-max (6th and 10th) and no skill (7th and 9th), at $0.89-0.98 per run against $0.63-0.74. One reviewer, blind only to the four reran pages.",
         "Limits: one task, 2 runs per condition, and the visual judge is a Claude model like the generator.",
         "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a different task, building a pricing page from a fixed brief, both skill runs passed axe and had no sideways scrolling at 390px, while both runs without the skill failed both. One skill run still added an unsupported 'Most freelancers pick Pro' claim."
       ],

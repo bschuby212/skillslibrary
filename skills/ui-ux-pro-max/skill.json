@@ -85,7 +85,7 @@
   "evaluation": {
     "type": "combined",
     "recommendation": "situational",
-    "rationale": "Broad, well-tested data tooling (the repo ships many Python tests). In a blinded test its landing pages ranked 4th and 8th of ten: one bold and specific, one closer to a familiar SaaS layout, which fits the worry that catalog-driven picks trend toward an averaged look. Both had no accessibility violations, and it was the cheapest of the design skills tested. Useful as reference, less consistent as art direction.",
+    "rationale": "Broad, well-tested data tooling (the repo ships many Python tests). In testing it gave no clear design gain: once the no-skill runs had the same shell access, its pages ranked 6th and 10th of ten against their 7th and 9th, one of them a familiar SaaS layout, which fits the worry that catalog-driven picks trend toward an averaged look. Both pages had no accessibility violations. Useful as reference, weak as art direction.",
     "pros": [
       {
         "text": "Large structured catalog with priorities (accessibility first)"
@@ -119,6 +119,9 @@
       },
       {
         "text": "In a blinded test its two pages ranked 4th and 8th of ten: one run gave a familiar SaaS layout"
+      },
+      {
+        "text": "In testing, with the same shell access, its pages ranked no better than pages made without a skill"
       }
     ],
     "community": [
@@ -174,7 +177,7 @@
       "outputQuality": {
         "level": "adequate",
         "basis": "tested",
-        "note": "On one landing-page task its pages ranked 4th and 8th of 10 in a blinded review, both above the baseline pages, with no axe violations. One task, two runs, one reviewer."
+        "note": "On one landing-page task, with every condition given the same shell access, its pages ranked 6th and 10th of 10, against 7th and 9th without a skill; no axe violations. One task, two runs, one reviewer."
       },
       "reliability": {
         "level": "adequate",
@@ -189,10 +192,11 @@
         "With the skill: ranked 4th (a mint page with an interactive split of one invoice) and 8th (a saturated blue page with an invoice slider in a familiar SaaS layout) of 10. No axe violations; the toggle worked; no mobile overflow.",
         "Detector: only mild padding flags (3 and 2), none of the generic patterns.",
         "Both runs queried the skill's search script for a design system before writing.",
-        "Without a skill (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
+        "Without a skill and without a shell (earlier round, same prompt): ranked 9th and 10th of 10, with the detector flagging icon-tile rows, an eyebrow pill and an italic serif accent; $0.59-0.61 per run.",
         "Other skills on the same task: anti-ui-slop 1st and 2nd, hallmark 3rd and 6th, frontend-design 5th and 7th.",
         "Cost: $0.82-0.83 per run, 20-21 turns.",
-        "Limits: one task and two runs; one reviewer; the skill's runs could use a shell to run its scripts and screenshot their own page, while the baseline runs could not, so part of the gain may come from seeing the render rather than from the skill's guidance; the baseline runs were from an earlier round with the same prompt."
+        "Fairer rerun the same day: the no-skill and frontend-design conditions were run again with the same shell access, and all ten shell-equipped pages were ranked together. Order: anti-ui-slop 1st and 2nd, frontend-design 3rd and 5th, hallmark 4th and 8th, ui-ux-pro-max 6th and 10th, no skill 7th and 9th ($0.63-0.74 per run; no accessibility violations and none of the generic patterns this time). Six of the pages were recognisable from the first review, so this ranking was only blind for the four new ones.",
+        "Limits: one task and two runs; one reviewer, who had seen these pages before the fairer ranking."
       ],
       "date": "2026-12-22"
     },
