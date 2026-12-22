@@ -31,7 +31,7 @@ test.describe("library", () => {
 
     await page.locator("#library-search").fill("zzzz-no-match");
     await expect(page.getByText("No skills match")).toBeVisible();
-    await page.getByRole("button", { name: "Clear all" }).click();
+    await page.getByRole("button", { name: "Clear search" }).click();
     await expect(rows(page)).toHaveCount(12);
     await expect(page).not.toHaveURL(/q=/);
   });

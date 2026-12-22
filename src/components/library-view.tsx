@@ -217,9 +217,16 @@ export function LibraryView({ skills, categories, collections, writable, embedde
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, author, tag or task"
-          className={cx(inputClass, "h-11 pl-9 pr-9 text-[15px]")}
+          placeholder="Search name, author or tag"
+          className={cx(inputClass, "h-11 pl-9 text-[15px] [&::-webkit-search-cancel-button]:appearance-none", query ? "pr-32" : "pr-24")}
         />
+        {/* The result count sits inside the field as a quiet trailing hint, and updates as you filter. */}
+        <span
+          aria-hidden
+          className={cx("pointer-events-none absolute top-1/2 -translate-y-1/2 text-[14px] tabular-nums text-fg-subtle", query ? "right-11" : "right-3.5")}
+        >
+          {results.length} {results.length === 1 ? "skill" : "skills"}
+        </span>
         {query ? (
           <button
             type="button"
@@ -300,10 +307,11 @@ export function LibraryView({ skills, categories, collections, writable, embedde
         </div>
       </div>
 
-      <div className="mt-4 flex min-h-7 flex-wrap items-center gap-x-2 gap-y-2 text-[14px] text-fg-muted" aria-live="polite">
-        <span className="mr-1">
-          <span className="font-medium text-fg tabular-nums">{results.length}</span> {results.length === 1 ? "skill" : "skills"}
-        </span>
+      <p className="sr-only" aria-live="polite">
+        {results.length} {results.length === 1 ? "skill" : "skills"}
+      </p>
+      {chips.length || category || verdict || favorites || collection ? (
+      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px] text-fg-muted">
         {chips.map((chip) => (
           <button
             key={chip.label}
@@ -322,6 +330,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
           </button>
         ) : null}
       </div>
+      ) : null}
 
       {embedded && collection ? <p className="mt-3 max-w-2xl text-[14px] leading-6 text-fg-muted">{collection.description}</p> : null}
 
