@@ -82,7 +82,7 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "situational",
     "rationale": "Vendor-maintained and broad, but users report correctness errors in its reference docs, including an RLS example that fails as written, and that its references don't load for greenfield scaffolding. Use it as a review checklist and verify its SQL before copying it.",
     "pros": [
@@ -94,6 +94,9 @@
       },
       {
         "text": "References load per topic, so the core file is short"
+      },
+      {
+        "text": "In testing it made the schema fixes more consistent, for example keyset pagination and identity keys in every run, at little extra cost"
       }
     ],
     "cons": [
@@ -169,24 +172,43 @@
         "note": "Last changed Jul 30, 2026; 4 contributors to the skill, 11 to the repository."
       },
       "outputQuality": {
-        "level": "weak",
-        "basis": "community",
-        "note": "Users report 13 correctness issues in the reference docs (#83) and an RLS example that fails with permission denied (#619; the example is unchanged at the pinned commit)."
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Slightly more complete and more consistent fixes than without it in a 3-run test. Users still report correctness issues in some reference docs (#83, #619)."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Consistent across 3 runs; too few runs and one fixture to say more."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 3 runs per condition, each in a throwaway folder with only the skill installed, no web access and no subagents. Fixtures, answer keys and outputs are in docs/testing/2026-12-22-batch5. Task: review and fix a multi-tenant Supabase schema, its main queries and its server-side data access before launch. Fixes were checked in the changed files against 15 concrete criteria.",
+      "scenarios": [
+        "The skill loaded in 3 of 3 runs.",
+        "With the skill: 14, 13 and 14 of 15 fixes. Every run used identity or bigint keys and keyset pagination.",
+        "Without the skill: 13, 11 and 14 of 15. One run kept offset pagination and skipped the board's composite index; two kept serial keys.",
+        "Both conditions, every run: enabled RLS on the unprotected table, removed the using (true) policy, wrapped auth.uid() in a select, set search_path on security-definer functions, and removed the N+1 query and row-by-row inserts.",
+        "No run in either condition added a trigram or full-text index for the title search.",
+        "Cost: $0.51–0.55 per run with the skill, $0.43–0.54 without.",
+        "Limits: 3 runs per condition on one fixture, and nothing was run against a real database; fixes were judged by reading them. The reference-doc errors users reported did not show up in this test."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "situational",
+        "note": "With/without test, 3 runs each: small, consistent gain in fixes; output quality moved from weak (community) to adequate (tested); verdict unchanged."
       }
     ]
   }

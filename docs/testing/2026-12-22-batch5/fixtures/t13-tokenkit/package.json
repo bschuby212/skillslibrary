@@ -1,0 +1,1 @@
+{ "name": "tokenkit", "version": "0.9.0", "description": "Small helpers for sessions, tokens, passwords and encryption in Node apps.", "main": "src/index.js", "license": "MIT" }

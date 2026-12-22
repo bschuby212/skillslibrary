@@ -82,7 +82,7 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "recommended",
     "rationale": "Insists on repo evidence and explicit assumptions, which avoids the generic checklist output typical of security prompts, and only triggers when asked. Its repository is now marked deprecated, and no maintained copy was found, so expect no further updates.",
     "pros": [
@@ -94,6 +94,9 @@
       },
       {
         "text": "Short core with reference templates"
+      },
+      {
+        "text": "In testing every report followed the same AppSec structure: attacker model, entry points, likelihood and impact, review focus"
       }
     ],
     "cons": [
@@ -109,6 +112,9 @@
           "label": "openai/skills#559",
           "url": "https://github.com/openai/skills/issues/559"
         }
+      },
+      {
+        "text": "In testing it found the same threats as a plain request, at about 40% more cost"
       }
     ],
     "community": [
@@ -142,21 +148,43 @@
         "level": "weak",
         "basis": "analysis",
         "note": "The repository README marks it deprecated in favor of openai/plugins, where no copy of this skill was found (checked 21 Dec 2026)."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Same threats found as without it, in a more complete AppSec structure."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Consistent structure across 3 runs."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 3 runs per condition, each in a throwaway folder with only the skill installed, no web access and no subagents. Fixtures, answer keys and outputs are in docs/testing/2026-12-22-batch5. Task: threat model a small multi-tenant Supabase app with 9 real abuse paths, without changing code.",
+      "scenarios": [
+        "The skill loaded in 3 of 3 runs.",
+        "With the skill: 9, 8 and 9 of 9 abuse paths. Every report had an attacker model, entry points, a threat table with likelihood and impact, criticality calibration and focus paths for review.",
+        "Without the skill: 9 of 9 in all 3 runs, as a numbered threat list with fixes.",
+        "Cost: $0.44–0.47 per run with the skill, $0.32–0.34 without.",
+        "Limits: one small repository whose threats are fairly visible; the skill's structure may matter more on a large codebase."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-22",
     "history": [
       {
         "date": "2026-12-20",
         "type": "analysis",
         "recommendation": "recommended",
         "note": "Instruction-level review only; no community feedback linked."
+      },
+      {
+        "date": "2026-12-22",
+        "type": "combined",
+        "recommendation": "recommended",
+        "note": "With/without test, 3 runs each: same findings, more structured reports; verdict unchanged."
       }
     ]
   }

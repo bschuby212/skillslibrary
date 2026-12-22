@@ -83,7 +83,7 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-20",
   "evaluation": {
-    "type": "analysis",
+    "type": "tested",
     "recommendation": "situational",
     "rationale": "Excellent framing that overlaps with good API design, but most valuable for people designing libraries and configs.",
     "pros": [
@@ -103,6 +103,9 @@
       },
       {
         "text": "Long (293 lines)"
+      },
+      {
+        "text": "In testing it found nothing a run without it missed, at about twice the cost"
       }
     ],
     "community": [],
@@ -126,15 +129,38 @@
         "level": "adequate",
         "basis": "git-history",
         "note": "Last changed Sep 16, 2026; 4 contributors to the skill, 65 to the repository."
+      },
+      "outputQuality": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Found every planted footgun in 3 of 3 runs, but so did every run without the skill."
+      },
+      "reliability": {
+        "level": "adequate",
+        "basis": "tested",
+        "note": "Consistent results across 3 runs; too few runs and one fixture to say more."
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "With/without comparison in headless Claude Code, 3 runs per condition, each in a throwaway folder with only the skill installed, no web access and no subagents. Fixtures, answer keys and outputs are in docs/testing/2026-12-22-batch5. Task: review a small Node auth and crypto library with 11 planted footguns before its 1.0 release, without changing code.",
+      "scenarios": [
+        "The skill loaded in 3 of 3 runs.",
+        "With the skill: all 11 planted footguns found in 3 of 3 runs, 13–20 findings per report, each with a concrete fix.",
+        "Without the skill: all 11 found in 3 of 3 runs, 14–17 findings per report, including the same extras (a missing await on checkPassword accepting any password, csrf: true doing nothing).",
+        "With the skill: 18–19 turns, $0.71–0.93 per run. Without: 4–5 turns, $0.37–0.48.",
+        "Limits: one fixture with well-known footguns; a strong model found them all without help, so the test could not show a gain. Subtler API designs may differ."
+      ],
+      "date": "2026-12-22"
     },
-    "evaluatedAt": "2026-12-20",
-    "history": []
+    "evaluatedAt": "2026-12-22",
+    "history": [
+      {
+        "date": "2026-12-22",
+        "type": "tested",
+        "recommendation": "situational",
+        "note": "With/without test, 3 runs each: no measurable gain on a planted-footgun review; verdict unchanged."
+      }
+    ]
   }
 }
