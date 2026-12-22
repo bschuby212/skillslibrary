@@ -15,7 +15,7 @@ import {
   type Recommendation,
   type RiskLevel,
 } from "@/lib/types";
-import { Ban, FlaskConical, Scale, ThumbsUp, Trophy, type LucideIcon } from "lucide-react";
+import { Ban, CircleAlert, CircleCheck, CircleDashed, CircleDot, FlaskConical, Scale, ThumbsUp, Trophy, type LucideIcon } from "lucide-react";
 import { scorecard, type ScoreInput } from "@/lib/score";
 import { Dot, cx } from "./ui";
 
@@ -157,41 +157,33 @@ export function VerdictChip({
   );
 }
 
-function LevelScale({ level }: { level?: RatingLevel }) {
-  const filled = level === "strong" ? 3 : level === "adequate" ? 2 : level === "weak" ? 1 : 0;
-  return (
-    <span aria-hidden className="flex gap-[3px]">
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className={cx(
-            "h-1.5 w-5 rounded-full",
-            i < filled ? (level === "weak" ? "bg-warn" : "bg-accent") : "bg-border",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
+const LEVEL_STYLE: Record<RatingLevel | "none", { icon: LucideIcon; className: string }> = {
+  strong: { icon: CircleCheck, className: "text-emerald-700 dark:text-emerald-400" },
+  adequate: { icon: CircleDot, className: "text-amber-700 dark:text-amber-400" },
+  weak: { icon: CircleAlert, className: "text-red-600 dark:text-red-400" },
+  none: { icon: CircleDashed, className: "text-fg-subtle" },
+};
 
-/** Full breakdown for the detail page: level, evidence basis and the reason. */
+/** Full breakdown for the detail page: level, evidence basis and the reason. No meters or rules; spacing does the grouping. */
 export function RatingBreakdown({ ratings }: { ratings: Ratings }) {
   return (
-    <dl className="divide-y divide-border border-y border-border">
+    <dl className="grid gap-x-12 gap-y-7 sm:grid-cols-2">
       {RATING_CRITERIA.map((c) => {
         const r: Rating | undefined = ratings[c];
+        const style = LEVEL_STYLE[r?.level ?? "none"];
+        const Icon = style.icon;
         return (
-          <div key={c} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[10rem_1fr]">
-            <dt className="text-[14px] font-medium">{RATING_LABELS[c].label}</dt>
-            <dd className="min-w-0">
-              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <LevelScale level={r?.level} />
-                <span className={cx("text-[14px]", r ? "text-fg" : "text-fg-subtle")}>{r ? RATING_LEVEL_LABELS[r.level] : "Not assessed"}</span>
-                {r ? <span className="text-[12px] text-fg-subtle">{RATING_BASIS_LABELS[r.basis]}</span> : null}
+          <div key={c} className="min-w-0">
+            <dt className="flex items-center justify-between gap-3">
+              <span className="text-[15px] font-medium text-fg">{RATING_LABELS[c].label}</span>
+              <span className={cx("inline-flex items-center gap-1.5 text-[14px] font-medium", style.className)}>
+                <Icon className="size-4" aria-hidden />
+                {r ? RATING_LEVEL_LABELS[r.level] : "Not assessed"}
               </span>
-              <span className="mt-1 block text-[14px] leading-6 text-fg-muted">
-                {r ? r.note : c === "outputQuality" || c === "reliability" ? "Rated only from a test or user reports; none yet." : "No evidence recorded yet."}
-              </span>
+            </dt>
+            <dd className="mt-1.5 text-[14px] leading-6 text-fg-muted">
+              {r ? r.note : c === "outputQuality" || c === "reliability" ? "Rated only from a test or user reports; none yet." : "No evidence recorded yet."}
+              {r ? <span className="mt-1 block text-[12px] text-fg-subtle">{RATING_BASIS_LABELS[r.basis]}</span> : null}
             </dd>
           </div>
         );

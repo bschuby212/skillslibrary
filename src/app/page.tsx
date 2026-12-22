@@ -1,3 +1,4 @@
+import { toListMeta } from "@/lib/list-item";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,7 +13,7 @@ import { EVALUATION_LABELS } from "@/lib/types";
 export default async function HomePage() {
   const [skills, categories, curation] = await Promise.all([listSkills(), getCategories(), getCuration()]);
   const scores = libraryScores(skills);
-  const items: LibraryItem[] = skills.map(({ content: _content, ...meta }) => ({ ...meta, score: scores.get(meta.slug) ?? null }));
+  const items: LibraryItem[] = skills.map((s) => ({ ...toListMeta(s), score: scores.get(s.slug) ?? null }));
   const bySlug = new Map(items.map((s) => [s.slug, s]));
 
   const featured = curation.featured

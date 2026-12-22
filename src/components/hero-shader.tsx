@@ -155,8 +155,13 @@ export function HeroShader({ className }: { className?: string }) {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    // The pattern drifts slowly, so 30 frames a second looks the same and halves the GPU work.
+    let last = 0;
     const loop = (now: number) => {
-      draw(now);
+      if (now - last >= 33) {
+        last = now;
+        draw(now);
+      }
       raf = requestAnimationFrame(loop);
     };
 

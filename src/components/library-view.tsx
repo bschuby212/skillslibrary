@@ -2,7 +2,8 @@
 
 import { ArrowDownWideNarrow, Check, ChevronDown, LayoutList, Library, Rows3, Search, Shapes, SlidersHorizontal, Star, ThumbsUp, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { isFavorite, useLocalFavorites } from "@/lib/local-favorites";
 import {
   AGENTS,
   AGENT_LABELS,
@@ -68,6 +69,9 @@ export function LibraryView({ skills, categories, collections, writable, embedde
   const verdict = params.get("verdict") as Recommendation | null;
   const evalType = params.get("eval") as EvaluationType | null;
   const sort = (params.get("sort") as Sort | null) ?? "recommended";
+  // On a read-only deployment favorites live in this browser, so they override the stored flag.
+  const localFavorites = useLocalFavorites();
+  const isFav = useCallback((s: LibraryItem) => (writable ? s.favorite : isFavorite(s.slug, s.favorite, localFavorites)), [writable, localFavorites]);
   const view: RowVariant = params.get("view") === "compact" ? "compact" : "detailed";
 
   const [query, setQuery] = useState(params.get("q") ?? "");
@@ -121,7 +125,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
     return (s: LibraryItem, except?: Facet) => {
       if (order && !order.includes(s.slug)) return false;
       if (category && s.category !== category) return false;
-      if (favorites && !s.favorite) return false;
+      if (favorites && !isFav(s)) return false;
       if (source && s.source.repo !== source) return false;
       if (except !== "agent" && agent && !s.agents.includes(agent)) return false;
       if (except !== "kind" && kind && s.kind !== kind) return false;
@@ -134,7 +138,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
         .toLowerCase();
       return q.split(/\s+/).every((term) => haystack.includes(term));
     };
-  }, [deferredQuery, collection, category, favorites, source, agent, kind, verdict, evalType, categoryMap]);
+  }, [deferredQuery, collection, category, favorites, isFav, source, agent, kind, verdict, evalType, categoryMap]);
 
   const facetCounts = useMemo(() => {
     const counts: Record<Facet, Record<string, number>> = { verdict: {}, eval: {}, agent: {}, kind: {} };
@@ -175,7 +179,7 @@ export function LibraryView({ skills, categories, collections, writable, embedde
     return m;
   }, [skills]);
   const visibleCategories = categories.filter((c) => (categoryCounts.get(c.slug) ?? 0) > 0 || c.slug === category);
-  const favoriteCount = skills.filter((s) => s.favorite).length;
+  const favoriteCount = skills.filter(isFav).length;
 
   const chips: Array<{ label: string; clear: Record<string, null> }> = [
     ...(evalType ? [{ label: EVALUATION_LABELS[evalType].label, clear: { eval: null } }] : []),

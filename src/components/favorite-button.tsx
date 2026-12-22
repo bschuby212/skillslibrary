@@ -3,23 +3,28 @@
 import { Star } from "lucide-react";
 import { useOptimistic, useTransition } from "react";
 import { toggleFavorite } from "@/app/actions";
+import { isFavorite, setLocalFavorite, useLocalFavorites } from "@/lib/local-favorites";
 import { buttonClass, cx } from "./ui";
 
 type Props = {
   slug: string;
   favorite: boolean;
-  disabled?: boolean;
+  /** When the server can't save, favorites are kept in this browser instead. */
+  local?: boolean;
   /** "icon" for list rows, "button" for the detail page toolbar. */
   variant?: "icon" | "button";
 };
 
-export function FavoriteButton({ slug, favorite, disabled, variant = "icon" }: Props) {
-  const [optimistic, setOptimistic] = useOptimistic(favorite);
+export function FavoriteButton({ slug, favorite, local = false, variant = "icon" }: Props) {
+  const overrides = useLocalFavorites();
+  const [serverOptimistic, setOptimistic] = useOptimistic(favorite);
+  const optimistic = local ? isFavorite(slug, favorite, overrides) : serverOptimistic;
   const [, startTransition] = useTransition();
 
   function toggle(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
+    if (local) return setLocalFavorite(slug, !optimistic);
     startTransition(async () => {
       setOptimistic(!optimistic);
       await toggleFavorite(slug);
@@ -30,7 +35,7 @@ export function FavoriteButton({ slug, favorite, disabled, variant = "icon" }: P
 
   if (variant === "button") {
     return (
-      <button type="button" onClick={toggle} disabled={disabled} aria-pressed={optimistic} className={buttonClass("secondary", "sm")}>
+      <button type="button" onClick={toggle} aria-pressed={optimistic} className={buttonClass("secondary", "sm")}>
         <Star className={cx(optimistic && "fill-accent text-accent")} />
         {optimistic ? "Favorited" : "Favorite"}
       </button>
@@ -41,13 +46,14 @@ export function FavoriteButton({ slug, favorite, disabled, variant = "icon" }: P
     <button
       type="button"
       onClick={toggle}
-      disabled={disabled}
+     
       aria-pressed={optimistic}
       aria-label={label}
       title={label}
       className={cx(
-        "relative z-10 inline-flex size-9 items-center justify-center rounded-md transition-colors hover:bg-bg-muted disabled:opacity-40",
-        optimistic ? "text-accent" : "text-fg-subtle hover:text-fg",
+        "relative z-10 inline-flex size-9 items-center justify-center rounded-md transition-colors hover:bg-bg-muted",
+        // An unfavorited star only shows on hover or focus on desktop, to keep rows quiet.
+        optimistic ? "text-accent" : "text-fg-subtle hover:text-fg lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 lg:focus-visible:opacity-100",
       )}
     >
       <Star className={cx("size-4", optimistic && "fill-current")} />

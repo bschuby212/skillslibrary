@@ -56,8 +56,8 @@ export function SkillRow({ skill: s, category, note, writable, variant = "detail
   const pro = e.pros[0]?.text;
   const con = e.cons[0]?.text;
   const favorite = (
-    <div className={cx("relative z-10 -my-1 justify-self-end", !s.favorite && "lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100 lg:group-focus-within:opacity-100")}>
-      <FavoriteButton slug={s.slug} favorite={s.favorite} disabled={!writable} />
+    <div className="relative z-10 -my-1 justify-self-end">
+      <FavoriteButton slug={s.slug} favorite={s.favorite} local={!writable} />
     </div>
   );
 

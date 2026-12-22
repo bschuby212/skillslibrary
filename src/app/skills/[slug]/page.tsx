@@ -131,7 +131,7 @@ export default async function SkillPage({ params }: Params) {
             <p className="mt-6 max-w-2xl text-[20px] leading-8 tracking-[-0.01em] text-fg/85">{skill.summary || skill.description}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-2">
-              <FavoriteButton slug={skill.slug} favorite={skill.favorite} disabled={!writable} variant="button" />
+              <FavoriteButton slug={skill.slug} favorite={skill.favorite} local={!writable} variant="button" />
               {skill.source.url ? (
                 <a href={skill.source.url} target="_blank" rel="noreferrer noopener" className={buttonClass("secondary", "sm")}>
                   View source

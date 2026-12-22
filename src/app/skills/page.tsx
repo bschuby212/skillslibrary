@@ -1,3 +1,4 @@
+import { toListMeta } from "@/lib/list-item";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LibraryView, type LibraryItem } from "@/components/library-view";
@@ -11,7 +12,7 @@ export default async function LibraryPage() {
 
   // Ship metadata only; SKILL.md bodies stay on the server.
   const scores = libraryScores(skills);
-  const items: LibraryItem[] = skills.map(({ content: _content, ...meta }) => ({ ...meta, score: scores.get(meta.slug) ?? null }));
+  const items: LibraryItem[] = skills.map((s) => ({ ...toListMeta(s), score: scores.get(s.slug) ?? null }));
 
   return (
     <Suspense>

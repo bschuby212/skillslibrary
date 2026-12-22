@@ -97,7 +97,19 @@ export async function addCategory(name: string): Promise<Category> {
 // ---------------------------------------------------------------------------
 // Skills
 
+// On a read-only deployment the files never change, so one read per server instance is enough.
+let readOnlyCache: Promise<Skill[]> | null = null;
+
 export async function listSkills(): Promise<Skill[]> {
+  if (isWritable()) return readAllSkills();
+  readOnlyCache ??= readAllSkills().catch((error: unknown) => {
+    readOnlyCache = null;
+    throw error;
+  });
+  return readOnlyCache;
+}
+
+async function readAllSkills(): Promise<Skill[]> {
   const entries = await fs.readdir(SKILLS_DIR, { withFileTypes: true }).catch(() => []);
   // One broken file shouldn't take the whole library down: skip it here, and
   // let its own page explain the problem.
