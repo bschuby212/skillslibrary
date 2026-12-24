@@ -116,6 +116,9 @@
       },
       {
         "text": "Narrow by design: on a general polish task it ignored non-motion problems the baseline fixed, such as a 16 px icon button"
+      },
+      {
+        "text": "In use on one project, it had little to say about canvas, WebGL or physics motion"
       }
     ],
     "community": [
@@ -140,9 +143,9 @@
     ],
     "ratings": {
       "usefulness": {
-        "level": "adequate",
-        "basis": "analysis",
-        "note": "Precise grading of motion code, but only when there is motion to review."
+        "level": "strong",
+        "basis": "tested",
+        "note": "On one real project it found touch-hover and reduced-motion gaps across 40 finished pages that earlier reviews had missed. One reviewer, no control run."
       },
       "easeOfUse": {
         "level": "strong",
@@ -184,12 +187,19 @@
         "Harder test, on motion it beat the baseline: all three runs moved the tab indicator to transforms and made the menu interruptible, which no baseline run did.",
         "Harder test, it left non-motion problems alone: no run enlarged the 16 px icon button (the baseline did in 3 of 3), and Escape handling was fixed in 2 of 3 runs versus 3 of 3.",
         "Harder test, cost: $0.49-0.57 per run, versus $0.53-0.61 without.",
-        "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a janky modal with 14 planted problems, both skill runs fixed all 14, as did both runs without it. It added an instant Escape dismissal and a structured Block verdict, with motion values nearly identical to emil-design-eng's."
+        "Independent replication, 2026-12-22 (docs/testing/2026-12-22): on a janky modal with 14 planted problems, both skill runs fixed all 14, as did both runs without it. It added an instant Escape dismissal and a structured Block verdict, with motion values nearly identical to emil-design-eng's.",
+        "Project use, 2026-12-24: its files were followed by hand on a 60-page showcase. It found ungated hover motion and missing reduced-motion handling in 40 finished pages. One reviewer and no control run, so weigh it less than the comparisons above."
       ],
-      "date": "2026-12-21"
+      "date": "2026-12-24"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-24",
     "history": [
+      {
+        "date": "2026-12-24",
+        "type": "combined",
+        "recommendation": "recommended",
+        "note": "Usefulness raised from adequate to strong after use on one real project."
+      },
       {
         "date": "2026-12-21",
         "type": "combined",

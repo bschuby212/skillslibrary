@@ -81,9 +81,9 @@
   "addedAt": "2026-12-20",
   "verifiedAt": "2026-12-21",
   "evaluation": {
-    "type": "community",
+    "type": "combined",
     "recommendation": "situational",
-    "rationale": "Strong structure for creative coding (seeded, parameterized, interactive), but niche and long.",
+    "rationale": "Strong structure for creative coding (seeded, parameterized, interactive), but niche and long. Used on one real project, its habit of writing the behavior before the code carried over to production canvas and WebGL work; its required viewer did not.",
     "pros": [
       {
         "text": "Seeded randomness makes results reproducible"
@@ -93,6 +93,9 @@
       },
       {
         "text": "Explicitly guards against copying existing artists"
+      },
+      {
+        "text": "In use on one project, writing the behavior before the code gave simulations rather than decoration"
       }
     ],
     "cons": [
@@ -108,6 +111,9 @@
           "label": "anthropics/skills#1897",
           "url": "https://github.com/anthropics/skills/issues/1897"
         }
+      },
+      {
+        "text": "In use on one project, the required viewer styling could not be shipped in client work"
       }
     ],
     "community": [
@@ -144,13 +150,23 @@
       }
     },
     "testing": {
-      "executed": false,
-      "summary": "Instruction-level review of SKILL.md and the files it references at the pinned commit. The skill was not executed in a test environment.",
-      "scenarios": [],
-      "date": "2026-12-20"
+      "executed": true,
+      "summary": "Used on one real project (a 20-concept showcase volume) by one reviewer. One seeded p5.js viewer was built as the skill asks, and four algorithms were carried into production canvas and WebGL pages. There was no comparison run without the skill.",
+      "scenarios": [
+        "Built one viewer with the skill's template: seeded diatom forms with parameter controls.",
+        "Carried four algorithms into production pages: a plate-vibration figure, diatoms, a pile textile and a comb-building hive.",
+        "Limits: one project, one reviewer and no control run, so this says little about the skill's effect on its own."
+      ],
+      "date": "2026-12-24"
     },
-    "evaluatedAt": "2026-12-21",
+    "evaluatedAt": "2026-12-24",
     "history": [
+      {
+        "date": "2026-12-24",
+        "type": "combined",
+        "recommendation": "situational",
+        "note": "Used on one real project; no control run. Ratings unchanged."
+      },
       {
         "date": "2026-12-20",
         "type": "analysis",
